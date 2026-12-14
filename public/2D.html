@@ -1233,12 +1233,12 @@
     <div class="project-section reverse" style="align-items: stretch;">
       <a href="/cabin-ready2d.html" style="display:block;">
         <div class="project-tile cabin-video-tile" style="cursor: pointer;">
-          <video autoplay muted loop playsinline width="1920" height="1280" poster="/images/cabin-ready/trailer-poster-preview.webp"
+          <video preload="metadata" muted loop playsinline width="1920" height="1280" poster="/images/cabin-ready/trailer-poster-preview.webp"
                  aria-label="Cabin Ready trailer: mechanics order seat covers from the cabin while the Cabin Taxi packs them at the same time">
             <source src="/videos/cabin-ready/cabin-ready-preview.mp4?v=1" type="video/mp4" />
           </video>
           <script>(function (v) { var l = 'de'; try { l = localStorage.getItem('lang') || 'de'; } catch (e) {}
-            function set(l) { var s = v.querySelector('source'); var n = '/videos/cabin-ready/cabin-ready-preview' + (l === 'en' ? '-en' : '') + '.mp4?v=1'; if (s.getAttribute('src') === n) return; var t = v.currentTime || 0; s.setAttribute('src', n); v.load(); if (t > 0.1) v.addEventListener('loadedmetadata', function () { try { v.currentTime = t; } catch (e) {} }, { once: true }); v.play().catch(function () {}); }
+            function set(l) { var s = v.querySelector('source'); var n = '/videos/cabin-ready/cabin-ready-preview' + (l === 'en' ? '-en' : '') + '.mp4?v=1'; if (s.getAttribute('src') === n) return; var t = v.currentTime || 0; s.setAttribute('src', n); v.load(); if (t > 0.1) v.addEventListener('loadedmetadata', function () { try { v.currentTime = t; } catch (e) {} }, { once: true }); }
             v.querySelector('source').addEventListener('error', function () { set('de'); });   // English file missing: German instead of a blank tile
             set(l); window.addEventListener('message', function (e) { if (e.data && e.data.type === 'lang-change') set(e.data.lang); });
           })(document.currentScript.previousElementSibling);</script>
@@ -1279,7 +1279,7 @@
                (the film re-framed for this shape, not a crop), the vertical (4:5)
                cut on a phone. Tile cut FIRST, so a browser that ignores `media`
                falls back to it everywhere. -->
-          <video autoplay muted loop playsinline width="1620" height="1080" poster="/images/unify/promo-poster-tile.webp?v=20261005i"
+          <video preload="metadata" muted loop playsinline width="1620" height="1080" poster="/images/unify/promo-poster-tile.webp?v=20261005i"
                  aria-label="Animation: a group chat drowning in timetable screenshots collapses into Unify's shared timetable, then the connect now card, character customisation, and the campus map with friends and course rooms">
             <source src="/videos/unify/unify-promo-tile.mp4?v=20261013a" media="(min-width: 641px)" type="video/mp4" />
             <source src="/videos/unify/unify-promo-mobile.mp4?v=20261013a" type="video/mp4" />
@@ -1297,7 +1297,7 @@
           <!-- The promo loop: the landscape cut above 640px, the vertical (4:5) one
                on a phone. Landscape FIRST, so a browser that ignores `media`
                (pre-2023 Chrome) falls back to it everywhere. -->
-          <video autoplay muted loop playsinline width="1920" height="1080" poster="/images/to.morrow/promo-poster.webp?v=20261102j"
+          <video preload="metadata" muted loop playsinline width="1920" height="1080" poster="/images/to.morrow/promo-poster.webp?v=20261102j"
                  aria-label="Animation: Aufgaben werden zwischen Heute, Morgen und Demnächst verschoben, dann wird eine Aufgabe live geschaltet">
             <source src="/videos/to.morrow/tomorrow-promo.mp4?v=20261102j" media="(min-width: 641px)" type="video/mp4" />
             <source src="/videos/to.morrow/tomorrow-promo-mobile.mp4?v=20261106a" type="video/mp4" />
@@ -1356,7 +1356,7 @@
              Desktop: 1340x1104 = the tile's own 680/560; phones (<=640px): its middle
              1064x1104, the old file's ratio, which the phone tile uses (.tile-tall-media). -->
           <div class="project-tile tile-tall-media" style="box-shadow: none; overflow: hidden; cursor: pointer; border-radius: 20.16px;">
-          <video class="cc-loop" autoplay loop muted playsinline preload="auto" poster="/images/cybercoffee/loop-poster.webp?v=20261023b" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+          <video class="cc-loop" loop muted playsinline preload="metadata" poster="/images/cybercoffee/loop-poster.webp?v=20261023b" style="width: 100%; height: 100%; object-fit: cover; display: block;">
             <source src="/videos/kaffeemaschine/cybercoffee-loop.mp4?v=20261023b" type="video/mp4" media="(min-width: 641px)">
             <source src="/videos/kaffeemaschine/cybercoffee-loop-mobile.mp4?v=20261023b" type="video/mp4">
           </video>
@@ -1402,7 +1402,7 @@
     <div class="project-section reverse" style="align-items: stretch;">
       <div class="project-tile tile-crop-sides" style="position: relative;">
         <a href="/vaccine2d.html" style="position: absolute; inset: 0; overflow: hidden; border-radius: 13.44px; background: #000; text-decoration: none;">
-          <video autoplay muted loop playsinline style="width: 100%; height: 100%; object-fit: cover; display: block; transform: translateY(-15px);">
+          <video preload="metadata" muted loop playsinline style="width: 100%; height: 100%; object-fit: cover; display: block; transform: translateY(-15px);">
             <source src="/videos/vaccine/vaccine_render_V1.mov" type="video/quicktime" />
             <source src="/videos/vaccine/vaccine_render_V1.mov" type="video/mp4" />
           </video>
@@ -1689,25 +1689,61 @@
   <script src="/js/page-chrome.js"></script>
 
   <script>
-    // Cybercoffee tile: the light/dark clip swap is CSS-only (dark-mobile.css
-    // toggles `display`), but `autoplay`/`loop` on both elements means the
-    // hidden one keeps decoding in the background — this pauses whichever one
-    // just went out of view and (re)plays whichever came into it. A
-    // MutationObserver on documentElement's data-theme is the one thing that
-    // fires on every trigger (the menu tap, a storage event from another tab,
-    // the pre-paint inline script) without depending on theme.js internals.
+    // Only the visible project preview nearest the viewport center can play.
     (function () {
-      var light = document.querySelector('.cc-vid-light');
-      var dark = document.querySelector('.cc-vid-dark');
-      if (!light || !dark) return;
-      function sync() {
-        var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        var show = isDark ? dark : light, hide = isDark ? light : dark;
-        hide.pause();
-        show.play().catch(function () {});
+      const previews = document.querySelectorAll('.project-tile video');
+      const positions = new Map();
+      let active = null;
+      let frame = 0;
+
+      function select(next) {
+        if (active && active !== next) {
+          if (!positions.has(active)) positions.set(active, active.currentTime);
+          active.pause();
+        }
+        active = next;
+        // A language change reloads the Cabin Ready source, even if it stays selected.
+        if (active && active.paused) active.play().catch(() => {});
       }
-      sync();
-      new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+      function update() {
+        frame = 0;
+        if (document.hidden) return select(null);
+        let nearest = null;
+        let distance = Infinity;
+        for (const video of previews) {
+          const rect = video.getBoundingClientRect();
+          if (rect.bottom <= 0 || rect.top >= innerHeight || !rect.height) continue;
+          const delta = Math.abs(rect.top + rect.height / 2 - innerHeight / 2);
+          if (delta < distance) {
+            nearest = video;
+            distance = delta;
+          }
+        }
+        select(nearest);
+      }
+
+      function schedule() {
+        if (!frame) frame = requestAnimationFrame(update);
+      }
+
+      window.addEventListener('scroll', schedule, { passive: true });
+      window.addEventListener('resize', schedule);
+      window.addEventListener('pageshow', schedule);
+      window.addEventListener('pagehide', () => select(null));
+      document.addEventListener('visibilitychange', () => document.hidden ? select(null) : schedule());
+      for (const video of previews) {
+        video.addEventListener('loadedmetadata', schedule);
+        // WebKit can reset an offscreen video to zero as it becomes visible.
+        video.addEventListener('playing', () => {
+          if (video !== active || !positions.has(video)) return;
+          const time = positions.get(video);
+          positions.delete(video);
+          if (time > 0) video.currentTime = time;
+        });
+      }
+      new ResizeObserver(schedule).observe(document.body);
+      schedule();
     })();
   </script>
 </body>

@@ -2986,16 +2986,22 @@
     .cr-axis-unit { font: 500 11.5px/16px 'Roboto Flex', sans-serif; font-size-adjust: none; color: var(--text-secondary); }
 
     /* ── #recherche: transparent square cards, thin neutral border (Lucas 14.12.: perfect squares) ── */
-    .research-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); }
+    .research-grid { container-type: inline-size; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); }
     .research-card { border: 1px solid var(--cr-line); border-radius: 14px; background: transparent; padding: clamp(16px, 2vw, 24px); min-width: 0; }
     .research-card svg { display: block; width: 30px; height: 30px; margin-bottom: 18px; color: var(--accent-orange); }
     .research-card h3 { font: 600 17px/1.3 'Roboto Flex', sans-serif; font-size-adjust: none; color: var(--text-primary); margin: 0 0 8px; overflow-wrap: anywhere; }
     .research-card p { font-size: 14px; line-height: 1.5; color: var(--text-secondary); overflow-wrap: anywhere; }
     .cr-ch .research-grid .research-card { display: flex; flex-direction: column; aspect-ratio: 1 / 1; padding: clamp(14px, 1.35vw, 18px); }
-    .cr-ch .research-grid .research-card svg { width: 26px; height: 26px; margin-bottom: clamp(10px, 1vw, 14px); flex-shrink: 0; }
+    .cr-ch .research-grid .research-card svg { width: 44.2px; height: 44.2px; margin: 0 auto clamp(10px, 1vw, 14px); flex-shrink: 0; }
     .cr-ch .research-grid .research-card h3 { font-size: clamp(14px, 1.15vw, 15.5px); line-height: 1.25; margin: 0 0 6px; }
     .cr-ch .research-grid .research-card p { font-size: clamp(12.5px, 1.0vw, 13.5px); line-height: 1.42; }
-    @media (max-width: 420px) { .cr-ch .research-grid .research-card { aspect-ratio: auto; padding: 18px; } }
+    @container (max-width: 875px) {
+      .cr-ch .research-grid .research-card { padding: 14px; }
+      .cr-ch .research-grid .research-card svg { margin-bottom: 10px; }
+    }
+    @media (max-width: 1000px) {
+      .cr-ch .research-grid .research-card { justify-content: center; }
+    }
     /* process before/after (13.12., Lucas: square cards like sketch 5, short text) */
     .cr-proc { --pc: 156px; display: grid; grid-template-columns: repeat(2, var(--pc)); justify-content: center; column-gap: 170px; row-gap: 44px; padding: clamp(24px, 3.4vw, 44px) 20px; border-radius: 24px; background: var(--accent-orange); margin-top: clamp(28px, 3.4vw, 44px); align-items: start; }
     .cr-proc-col { display: flex; flex-direction: column; align-items: center; gap: 14px; min-width: 0; }
@@ -3167,7 +3173,7 @@
     /* Daily time savings: 3 stacked frames in site style (Lucas 14.12., after pitch slide 6, time only) */
     .cr-ch .cr-tframes { display: grid; gap: 12px; margin-top: clamp(14px, 2vw, 22px); }
     .cr-tframe { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.3fr) auto; align-items: center; gap: 12px 24px; padding: clamp(16px, 2vw, 22px) clamp(18px, 2.4vw, 26px); border: 1px solid var(--cr-line); border-radius: 14px; background: transparent; }
-    .cr-tframe.is-main { border: 1px solid var(--accent-orange); } /* thin lines like the insights panel (Lucas 14.12.) */
+    .cr-tframe.is-main { border-color: var(--accent-orange); box-shadow: inset 0 0 0 0.5px var(--accent-orange); }
     .cr-tf-cat, .cr-tf-mid, .cr-tf-val { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
     .cr-tf-cat strong { font: 600 clamp(15px, 1.35vw, 17px)/1.3 'Roboto Flex', sans-serif; font-size-adjust: none; color: var(--text-primary); }
     .cr-tf-mid strong { font: 500 clamp(14.5px, 1.3vw, 16px)/1.3 'Roboto Flex', sans-serif; font-size-adjust: none; color: var(--text-primary); }
