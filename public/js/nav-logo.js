@@ -33,26 +33,35 @@
     return segs;
   }
 
-  // Four straight segments per side. Rotate the same triangle for Back,
-  // shifting the start by a quarter turn so the morph doesn't twist.
+  const baseRadius = 1.9; // shared with the bottom corners of the house
+
   function buildTriangle(left) {
-    const corners = [[16, 5], [26, 22.5], [6, 22.5]];
-    const points = corners.flatMap((a, i) => {
-      const b = corners[(i + 1) % 3];
-      return [0, 0.25, 0.5, 0.75].map(t => lerpPt(a, b, t));
+    // Preserve the apex. Fit a tangent arc between each slope and the base.
+    const tip = [16, 5], bottom = 22.5;
+    const angle = Math.atan2(bottom - tip[1], 10);
+    const inset = baseRadius / Math.tan(angle / 2);
+    const right = segArc(26 - inset, bottom - baseRadius, baseRadius, angle - Math.PI / 2, Math.PI / 2);
+    const leftArc = segArc(6 + inset, bottom - baseRadius, baseRadius, Math.PI / 2, 1.5 * Math.PI - angle);
+    const side = (a, b, count) => Array.from({ length: count }, (_, i) =>
+      segLine(lerpPt(a, b, i / count), lerpPt(a, b, (i + 1) / count)));
+    const up = [
+      ...side(tip, right.slice(0, 2), 3), right,
+      ...side(right.slice(-2), leftArc.slice(0, 2), 4), leftArc,
+      ...side(leftArc.slice(-2), tip, 3)
+    ];
+    // Rotate around the centre and realign the start so the morph doesn't twist.
+    if (!left) return up;
+    return up.map((_, i) => {
+      const segment = up[(i + 3) % up.length];
+      return segment.map((v, j) => j % 2 ? 32 - segment[j - 1] : segment[j + 1]);
     });
-    const vertices = left ? points.map((_, i) => {
-      const [x, y] = points[(i + 3) % 12];
-      return [y, 32 - x];
-    }) : points;
-    return vertices.map((p, i) => segLine(p, vertices[(i + 1) % 12]));
   }
 
   function buildHouse() {
     const peak = [16, 5.4], xL = 6.6, xR = 25.4, yEave = 12.3, yBot = 26.0;
     const rLen = Math.hypot(xR - peak[0], yEave - peak[1]);
     const ux = (xR - peak[0]) / rLen, uy = (yEave - peak[1]) / rLen;
-    const dS = 1.9, rB = 1.9, yMid = 19.3;
+    const dS = 1.9, rB = baseRadius, yMid = 19.3;
     const eR = [xR, yEave], eL = [xL, yEave];
     const shRIn = [xR - dS * ux, yEave - dS * uy], shROut = [xR, yEave + dS];
     const shLOut = [xL, yEave + dS], shLIn = [xL + dS * ux, yEave - dS * uy];

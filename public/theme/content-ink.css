@@ -1,0 +1,27 @@
+/* Shared light-surface copy for portfolio pages and the 3D information panels. */
+:root {
+  --content-ink: #37383E;
+  --caption-ink: #575B65;
+  --project-nav-ink: var(--text-secondary);
+}
+
+:root:not([data-theme-dark]) body {
+  --text-secondary: var(--content-ink);
+}
+
+.page-wrapper .project-nav {
+  --text-secondary: var(--project-nav-ink);
+}
+
+/* The older phone layouts promoted the lead paragraph to heading black. */
+.page-wrapper :is(.glance-lead, .cs-lead) {
+  color: var(--text-secondary);
+}
+
+.page-wrapper :is(figcaption, cite, .fact-src, .cmp-cap, .chart-note, .rule-note) {
+  --text-secondary: var(--caption-ink);
+}
+
+.page-wrapper .fact-src {
+  opacity: 1;
+}
