@@ -2990,24 +2990,6 @@
     .cr-ch .research-grid .research-card h3 { font-size: clamp(14px, 1.15vw, 15.5px); line-height: 1.25; margin: 0 0 6px; }
     .cr-ch .research-grid .research-card p { font-size: clamp(12.5px, 1.0vw, 13.5px); line-height: 1.42; }
     @media (max-width: 420px) { .cr-ch .research-grid .research-card { aspect-ratio: auto; padding: 18px; } }
-    /* sketch collage (13.12.): overlapping paper cut-outs */
-    .cr-sketches { position: relative; width: 100%; aspect-ratio: 16 / 8.6; }
-    /* Leave room inside the filter layer for the full shadow, including in Safari. */
-    .cr-sk {
-      --shadow-inset: 64px;
-      position: absolute;
-      box-sizing: content-box;
-      padding: var(--shadow-inset);
-      margin: calc(-1 * var(--shadow-inset));
-      transform: rotate(var(--r, 0deg));
-      filter: drop-shadow(0 6px 14px rgba(40, 50, 70, 0.22));
-      pointer-events: none;
-    }
-    .cr-sk img { display: block; width: 100%; height: auto; pointer-events: auto; }
-    @media (max-width: 700px) {
-      .cr-sketches { aspect-ratio: 4 / 2.3; }
-      .cr-sk { --shadow-inset: 36px; filter: drop-shadow(0 3px 8px rgba(40, 50, 70, 0.22)); }
-    }
     /* process before/after (13.12., Lucas: square cards like sketch 5, short text) */
     .cr-proc { --pc: 156px; display: grid; grid-template-columns: repeat(2, var(--pc)); justify-content: center; column-gap: 170px; row-gap: 44px; padding: clamp(24px, 3.4vw, 44px) 20px; border-radius: 24px; background: var(--cr-ink); margin-top: clamp(28px, 3.4vw, 44px); align-items: start; }
     .cr-proc-col { display: flex; flex-direction: column; align-items: center; gap: 14px; min-width: 0; }
@@ -3563,17 +3545,6 @@
       </div>
       <div class="dot-divider"></div>
       <p class="editorial-copy cr-eval-intro" data-i18n="cr-proto-intro">We started the app design by sketching several iterations and user flows on paper. Once the core flow was set, I moved into Claude Code and built a web prototype on a small PocketBase server so multiple phones could share one live session per aircraft. Every order appears across all connected devices right away, pulling cover part numbers directly from a seat table for the A350 and A380.</p>
-
-      <!-- 4-0 · sketch collage (Lucas 13.12.): paper-only cut-outs, overlapping, more to follow -->
-      <div class="cr-block">
-        <div class="cr-sketches" role="group" aria-label="Hand sketches from the design process" data-i18n-aria="cr-sk-group">
-          <div class="cr-sk" style="left:0;top:3%;width:50%;--r:-3deg;z-index:1"><img src="/images/cabin-ready/sketch-ar-flow.webp" width="1300" height="949" loading="lazy" alt="Hand sketch of a three-screen app flow on paper" data-i18n-alt="cr-sk-ar-flow-alt" /></div>
-          <div class="cr-sk" style="left:42%;top:0;width:50%;--r:2.5deg;z-index:2"><img src="/images/cabin-ready/sketch-ar-edit.webp" width="1300" height="945" loading="lazy" alt="Hand sketch of an editing flow with marked connections between three screens" data-i18n-alt="cr-sk-ar-edit-alt" /></div>
-          <div class="cr-sk" style="left:13%;top:40%;width:50%;--r:1.5deg;z-index:3"><img src="/images/cabin-ready/sketch-ar-edit2.webp" width="1300" height="897" loading="lazy" alt="Second hand sketch of the same editing flow" data-i18n-alt="cr-sk-ar-edit2-alt" /></div>
-          <div class="cr-sk" style="left:58%;top:44%;width:22%;--r:4deg;z-index:4"><img src="/images/cabin-ready/sketch-hull-a.webp" width="837" height="1074" loading="lazy" alt="Pencil sketch of an aircraft section with seat rows" data-i18n-alt="cr-sk-hull-a-alt" /></div>
-          <div class="cr-sk" style="left:77%;top:50%;width:21%;--r:-3deg;z-index:5"><img src="/images/cabin-ready/sketch-hull-b.webp" width="874" height="1100" loading="lazy" alt="Pencil sketch of an aircraft nose with seat rows" data-i18n-alt="cr-sk-hull-b-alt" /></div>
-        </div>
-      </div>
 
       <!-- design decisions (Lucas 13.12., after junhyungpark.com/hanwha): heading, visuals, takeaway -->
       <div class="cr-block cr-dec-head">
@@ -4156,12 +4127,6 @@
         "cr-time-old-l": "from spotting to refill",
         "cr-time-new-v": "15 min",
         "cr-time-new-l": "from spotting to refill",
-        "cr-sk-group": "Hand sketches from the design process",
-        "cr-sk-ar-flow-alt": "Hand sketch of a three-screen app flow on paper",
-        "cr-sk-ar-edit-alt": "Hand sketch of an editing flow with marked connections between three screens",
-        "cr-sk-ar-edit2-alt": "Second hand sketch of the same editing flow",
-        "cr-sk-hull-a-alt": "Pencil sketch of an aircraft section with seat rows",
-        "cr-sk-hull-b-alt": "Pencil sketch of an aircraft nose with seat rows",
         "cr-app-1-t": "Pick the aircraft",
         "cr-app-1": "Every job starts with the aircraft. Active sessions sit at the top, and any other aircraft in the fleet can be searched and activated.",
         "cr-app-1-aria": "Screen recording: selecting an active aircraft, viewing its seat map, and starting a new session.",

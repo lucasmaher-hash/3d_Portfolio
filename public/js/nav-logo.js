@@ -25,7 +25,7 @@
   };
 
   function buildCircle() {
-    const cx = 16, cy = 16, r = 9.0, segs = [];
+    const cx = 16, cy = 16, r = 10.8, segs = [];
     for (let i = 0; i < 12; i++) {
       const a0 = -Math.PI / 2 + (i * Math.PI) / 6;
       segs.push(segArc(cx, cy, r, a0, a0 + Math.PI / 6));
@@ -120,7 +120,7 @@
     // Reverse from the visible outline if the scroll direction changes mid-morph.
     const start = performance.now();
     function step(now) {
-      const t = Math.max(0, (now - start) / 420);
+      const t = Math.max(0, (now - start) / 840);
       if (t >= 1) return draw(to);
       const ease = 1 - Math.pow(1 - t, 3.6);
       draw(from.map((segment, i) => segment.map((n, j) => lerp(n, to[i][j], ease))));
