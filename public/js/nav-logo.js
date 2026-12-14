@@ -33,9 +33,8 @@
     return segs;
   }
 
-  const baseRadius = 1.9; // shared with the bottom corners of the house
-
   function buildTriangle(left) {
+    const baseRadius = 2.2;
     // Preserve the apex. Fit a tangent arc between each slope and the base.
     const tip = [16, 5], bottom = 22.5;
     const angle = Math.atan2(bottom - tip[1], 10);
@@ -61,7 +60,7 @@
     const peak = [16, 5.4], xL = 6.6, xR = 25.4, yEave = 12.3, yBot = 26.0;
     const rLen = Math.hypot(xR - peak[0], yEave - peak[1]);
     const ux = (xR - peak[0]) / rLen, uy = (yEave - peak[1]) / rLen;
-    const dS = 1.9, rB = baseRadius, yMid = 19.3;
+    const dS = 1.9, rB = 1.9, yMid = 19.3;
     const eR = [xR, yEave], eL = [xL, yEave];
     const shRIn = [xR - dS * ux, yEave - dS * uy], shROut = [xR, yEave + dS];
     const shLOut = [xL, yEave + dS], shLIn = [xL + dS * ux, yEave - dS * uy];
