@@ -3054,7 +3054,16 @@
     .phone-feature.is-flipped .phone-feature-media { order: 2; }
     .phone-feature-media { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; width: 100%; min-width: 0; }
     .phone-feature.cr-seat-orders { grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); }
-    .cr-paired-device { width: min(100%, 460px); max-width: 100%; }
+    .cr-paired-figure { width: min(100%, 460px); max-width: 100%; }
+    .cr-paired-caption {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 3.524%;
+      margin-top: 8px;
+      color: var(--text-secondary);
+      font: 400 clamp(12px, 1.1vw, 14px)/1.4 'Roboto Flex', Arial, sans-serif;
+      text-align: center;
+    }
     .cr-paired-video {
       display: block;
       width: 100%;
@@ -3078,14 +3087,14 @@
     .demo-phone.cr-web > :is(video, img) { top: 5%; height: 95%; object-fit: fill; }
     @media (max-width: 860px) {
       .phone-device { width: min(100%, 195px); }
-      .cr-paired-device { width: min(100%, 404px); }
+      .cr-paired-figure { width: min(100%, 404px); }
     }
     @media (max-width: 640px) {
       .phone-feature, .phone-feature.is-flipped, .phone-feature.cr-seat-orders { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 20px; }
       .phone-feature.is-flipped .phone-feature-media { order: 0; }
       .phone-feature .phone-feature-text { order: 1; }   /* Lucas 14.12.: header and text always under the recording on phones */
       .phone-device { width: min(100%, 216px); }
-      .cr-paired-device { width: min(100%, 460px); }
+      .cr-paired-figure { width: min(100%, 460px); }
       .cr-features { gap: 44px; }
     }
 
@@ -3732,9 +3741,17 @@
         </div>
         <div class="phone-feature cr-seat-orders" id="seat-to-order-list" data-orientation="portrait">
           <div class="phone-feature-text"><h3 class="editorial-head" data-i18n="cr-seat-orders-t">From seat to order list</h3><p class="editorial-copy" data-i18n="cr-seat-orders">Tap a seat to see its covers and part numbers. Ordering a cover adds it immediately to the shared list on every team member’s phone, where anyone can edit, confirm, or remove it.</p></div>
-          <div class="phone-feature-media"><div class="cr-paired-device">
-            <video class="cr-paired-video" src="/videos/cabin-ready/seat-to-order-list.mp4?v=8" poster="/videos/cabin-ready/seat-to-order-list.webp?v=5" width="908" height="904" data-clip-managed muted loop playsinline preload="none" disablepictureinpicture aria-label="Screen recording: seat map and order list updating side by side as covers are ordered, confirmed, changed and removed." data-i18n-aria="cr-seat-orders-aria"></video>
-          </div></div>
+          <div class="phone-feature-media">
+            <figure class="cr-paired-figure">
+              <div class="cr-paired-device">
+                <video class="cr-paired-video" src="/videos/cabin-ready/seat-to-order-list.mp4?v=8" poster="/videos/cabin-ready/seat-to-order-list.webp?v=5" width="908" height="904" data-clip-managed muted loop playsinline preload="none" disablepictureinpicture aria-label="Screen recording: seat map and order list updating side by side as covers are ordered, confirmed, changed and removed." data-i18n-aria="cr-seat-orders-aria"></video>
+              </div>
+              <figcaption class="cr-paired-caption">
+                <span data-i18n="cr-seat-orders-aircraft">person in aircraft</span>
+                <span data-i18n="cr-seat-orders-taxi">person in cabin taxi</span>
+              </figcaption>
+            </figure>
+          </div>
         </div>
         <div class="phone-feature" id="close-and-return" data-orientation="portrait">
           <div class="phone-feature-media"><div class="phone-device"><div class="demo-phone">
@@ -4115,6 +4132,8 @@
         "cr-app-1-aria": "Screen recording: selecting an active aircraft, viewing its seat map, and starting a new session.",
         "cr-seat-orders-t": "From seat to order list",
         "cr-seat-orders": "Tap a seat to see its covers and part numbers. Ordering a cover adds it immediately to the shared list on every team member’s phone, where anyone can edit, confirm, or remove it.",
+        "cr-seat-orders-aircraft": "person in aircraft",
+        "cr-seat-orders-taxi": "person in cabin taxi",
         "cr-seat-orders-aria": "Screen recording: seat map and order list updating side by side as covers are ordered, confirmed, changed and removed.",
         "cr-app-4-t": "Close and return",
         "cr-app-4": "Once the cabin check is done, the mechanic closes the session and walks through the Cabin Taxi return to restock the used covers.",
@@ -4261,6 +4280,8 @@
         "cr-app-1-aria": "Bildschirmaufnahme: Ein aktives Flugzeug wird gewählt, sein Sitzplan angezeigt und eine neue Sitzung gestartet.",
         "cr-seat-orders-t": "Vom Sitz zur Liste",
         "cr-seat-orders": "Ein Tipp auf einen Sitz zeigt seine Bezüge und Teilenummern. Ein bestellter Bezug landet sofort auf der gemeinsamen Liste auf jedem Handy im Team, wo ihn alle bearbeiten, bestätigen oder löschen können.",
+        "cr-seat-orders-aircraft": "Person im Flugzeug",
+        "cr-seat-orders-taxi": "Person am Cabin Taxi",
         "cr-seat-orders-aria": "Bildschirmaufnahme: Sitzplan und Bestellliste aktualisieren sich nebeneinander, während Bezüge bestellt, bestätigt, geändert und gelöscht werden.",
         "cr-app-4-t": "Abschließen und zurückgeben",
         "cr-app-4": "Nach dem Kabinencheck schließt der Mechaniker die Sitzung ab und geht die Cabin-Taxi-Rückgabe durch, damit die verbrauchten Bezüge nachgefüllt werden.",
