@@ -3236,8 +3236,15 @@
       .cr-ch .cr-pair figcaption { font-size: 11.5px; }
     }
       /* Tab comparison with real screens (Lucas 13.12.) */
-    .cr-ch .cr-tabs-group { display: grid; gap: 10px; margin-top: clamp(8px, 1.4vw, 14px); min-width: 0; }
-    .cr-ch .cr-tabs-group > h4 { margin: 0; }
+    .cr-ch .cr-tabs-group {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: clamp(8px, 1.4vw, 14px);
+      background: #F7F7F7;
+      border-radius: var(--portfolio-frame-radius, 18px);
+      overflow: hidden;
+    }
+    .cr-ch .cr-tabs-panel svg { display: block; width: 100%; height: auto; }
       /* Decision 01: old tab split into Aircraft and Session, single aligned SVG (Lucas 13.12.) */
     .cr-ch .cr-trio { position: relative; margin: 0; overflow-x: auto; max-width: 100%; background: #F7F7F7; border-radius: 18px; }
     .cr-ch .cr-trio-svg { display: block; width: 100%; height: auto; }
@@ -3307,17 +3314,15 @@
     .cr-ch .cr-proc-outline .fact-label { color: var(--text-secondary); }
 
     /* ── Mobile rebuild (Lucas 14.12.) ── */
-    .cr-ch .cr-trio-m, .cr-ch .cr-tabs-m { display: none; }
-    .cr-ch .cr-tabs-m { margin: 0; background: #F7F7F7; border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 3; }
-    .cr-ch .cr-tabs-m-svg { display: block; width: 100%; height: 100%; }
+    .cr-ch .cr-trio-m { display: none; }
     @media (max-width: 700px) {
       /* Settings on top, Aircraft and Session below; no sideways scrolling */
       .cr-ch .cr-trio { overflow: hidden; }
       .cr-ch .cr-trio > .cr-trio-svg:not(.cr-trio-m) { display: none; }
       .cr-ch .cr-trio-m { display: block; }
       /* four tabs: one phone cut to the tab bar instead of four phones */
-      .cr-ch .cr-tabs-group .cr-flow { display: none; }
-      .cr-ch .cr-tabs-m { display: block; }
+      .cr-ch .cr-tabs-group { grid-template-columns: 1fr; gap: 10px; background: transparent; overflow: visible; }
+      .cr-ch .cr-tabs-panel { background: #F7F7F7; border-radius: var(--portfolio-frame-radius, 18px); overflow: hidden; }
       /* six steps to four: two columns going down, no sideways scrolling */
       .cr-ch .cr-proc-h { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 24px 12px; overflow: visible; container-type: normal; }
       .cr-ch .cr-proc-h .cr-proc-row { display: flex; flex-direction: column; align-items: stretch; gap: 12px; width: auto; min-width: 0; padding: 0 10px; }
@@ -3613,57 +3618,46 @@
       <div class="cr-block cr-dec">
         <h3 class="editorial-head cr-dec-title"><span data-i18n="cr-tabs-title">A more natural flow</span></h3>
         <div class="cr-tabs-group">
-          <div class="figma-flow-scroll cr-flow" tabindex="0" role="region" aria-labelledby="cr-flow-b-label">
-            <span class="wireflow-sr" id="cr-flow-b-label" data-i18n="cr-wf-scroll">Four tabs, from Aircraft to Session.</span>
-<svg class="wireflow-svg cr-tabs-svg" role="img" aria-label="Cabin Ready · Four tabs in work order" data-i18n-aria="cr-wfb-name" aria-describedby="cr-tabs-ios-d" viewBox="0 0 1096 371" fill="none" xmlns="http://www.w3.org/2000/svg">
-<desc id="cr-tabs-ios-d" data-i18n="cr-wfb-desc">The four tabs follow the order of the work. From left to right: Aircraft, Seats, List, Session.</desc>
-<defs><clipPath id="cr-tabs-ios-frame"><rect x="0" y="0" width="1096" height="371"/></clipPath>
-<clipPath id="cr-tabs-ios-s0"><rect x="49.8" y="-169.1" width="198.5" height="424.8" rx="31.2"/></clipPath>
-<clipPath id="cr-tabs-ios-s1"><rect x="315.8" y="-169.1" width="198.5" height="424.8" rx="31.2"/></clipPath>
-<clipPath id="cr-tabs-ios-s2"><rect x="581.8" y="-169.1" width="198.5" height="424.8" rx="31.2"/></clipPath>
-<clipPath id="cr-tabs-ios-s3"><rect x="847.8" y="-169.1" width="198.5" height="424.8" rx="31.2"/></clipPath>
-</defs>
-<rect x="0" y="0" width="1096" height="371" fill="#F7F7F7"/>
-<g clip-path="url(#cr-tabs-ios-frame)">
-<rect x="49.8" y="-169.1" width="198.5" height="424.8" rx="31.2" fill="#100E27"/>
-<image href="/images/cabin-ready/app-final-1-aircraft.webp?v=2" x="51.7" y="-167.2" width="194.7" height="421.0" preserveAspectRatio="xMidYMid slice" clip-path="url(#cr-tabs-ios-s0)"/>
-<image href="/images/unify/iphone-17-frame.png" x="44.0" y="-173.4" width="210" height="433.4" preserveAspectRatio="none"/>
-<rect x="315.8" y="-169.1" width="198.5" height="424.8" rx="31.2" fill="#100E27"/>
-<image href="/images/cabin-ready/iphone-sitzplan.webp?v=2" x="317.7" y="-167.2" width="194.7" height="421.0" preserveAspectRatio="xMidYMid slice" clip-path="url(#cr-tabs-ios-s1)"/>
-<image href="/images/unify/iphone-17-frame.png" x="310.0" y="-173.4" width="210" height="433.4" preserveAspectRatio="none"/>
-<rect x="581.8" y="-169.1" width="198.5" height="424.8" rx="31.2" fill="#100E27"/>
-<image href="/images/cabin-ready/app-final-3-list.webp?v=2" x="583.7" y="-167.2" width="194.7" height="421.0" preserveAspectRatio="xMidYMid slice" clip-path="url(#cr-tabs-ios-s2)"/>
-<image href="/images/unify/iphone-17-frame.png" x="576.0" y="-173.4" width="210" height="433.4" preserveAspectRatio="none"/>
-<rect x="847.8" y="-169.1" width="198.5" height="424.8" rx="31.2" fill="#100E27"/>
-<image href="/images/cabin-ready/app-final-4-session.webp?v=2" x="849.7" y="-167.2" width="194.7" height="421.0" preserveAspectRatio="xMidYMid slice" clip-path="url(#cr-tabs-ios-s3)"/>
-<image href="/images/unify/iphone-17-frame.png" x="842.0" y="-173.4" width="210" height="433.4" preserveAspectRatio="none"/>
-</g>
-<circle cx="75.9" cy="218.6" r="22.0" stroke="#D64545" stroke-width="2.6"/>
-<circle cx="390.3" cy="218.6" r="22.0" stroke="#D64545" stroke-width="2.6"/>
-<circle cx="705.2" cy="218.6" r="22.0" stroke="#D64545" stroke-width="2.6"/>
-<circle cx="1019.8" cy="218.6" r="22.0" stroke="#D64545" stroke-width="2.6"/>
-<path d="M75.9 240.6C75.9 366.6 390.3 366.6 390.3 240.6" stroke="#D64545" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M142.2 325.3L151.1 322.6L145.9 314.9" stroke="#D64545" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M316.5 328.0L321.7 320.3L312.8 317.6" stroke="#D64545" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="233.1" cy="335.1" r="12" fill="#D64545"/><text x="233.1" y="339.7" text-anchor="middle" fill="#fff" font-family="Roboto Flex, Arial, sans-serif" font-size="13" font-weight="700">1</text>
-<path d="M390.3 240.6C390.3 366.6 705.2 366.6 705.2 240.6" stroke="#D64545" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M456.7 325.3L465.7 322.6L460.4 314.9" stroke="#D64545" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M631.3 328.0L636.5 320.3L627.6 317.6" stroke="#D64545" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="547.8" cy="335.1" r="12" fill="#D64545"/><text x="547.8" y="339.7" text-anchor="middle" fill="#fff" font-family="Roboto Flex, Arial, sans-serif" font-size="13" font-weight="700">2</text>
-<path d="M705.2 240.6C705.2 366.6 1019.8 366.6 1019.8 240.6" stroke="#D64545" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M771.6 325.3L780.5 322.6L775.2 314.9" stroke="#D64545" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M945.9 328.0L951.1 320.3L942.2 317.6" stroke="#D64545" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="862.5" cy="335.1" r="12" fill="#D64545"/><text x="862.5" y="339.7" text-anchor="middle" fill="#fff" font-family="Roboto Flex, Arial, sans-serif" font-size="13" font-weight="700">3</text>
-</svg>
-          </div>
-          <div class="cr-tabs-m">
-            <svg class="cr-tabs-m-svg" role="img" aria-label="A more natural flow" data-i18n-aria="cr-tabs-title" aria-describedby="cr-tabs-m-d" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <desc id="cr-tabs-m-d" data-i18n="cr-wfb-desc">The four tabs follow the order of the work. From left to right: Aircraft, Seats, List, Session.</desc>
-            <defs><clipPath id="cr-tabs-m-frame"><rect x="0" y="0" width="400" height="300"/></clipPath><clipPath id="cr-tabs-m-s"><rect x="39.3" y="-499.7" width="321.4" height="687.7" rx="50.4"/></clipPath></defs>
+          <div class="cr-tabs-panel">
+            <svg role="img" aria-label="First draft: three tabs" data-i18n-aria="cr-tabs-first-name" aria-describedby="cr-tabs-first-d" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <desc id="cr-tabs-first-d" data-i18n="cr-tabs-first-desc">1. Open Settings and choose the aircraft. 2. Open Seats. 3. Check the list. 4. Return to Settings to close the session.</desc>
+            <defs><clipPath id="cr-tabs-first-frame"><rect x="0" y="0" width="400" height="300"/></clipPath><clipPath id="cr-tabs-first-screen"><rect x="39.3" y="-499.7" width="321.4" height="687.7" rx="50.4"/></clipPath></defs>
             <rect x="0" y="0" width="400" height="300" fill="#F7F7F7"/>
-            <g clip-path="url(#cr-tabs-m-frame)">
+            <g clip-path="url(#cr-tabs-first-frame)">
             <rect x="39.3" y="-499.7" width="321.4" height="687.7" rx="50.4" fill="#100E27"/>
-            <image href="/images/cabin-ready/app-final-1-aircraft.webp?v=2" x="42.4" y="-496.6" width="315.2" height="681.5" preserveAspectRatio="xMidYMid slice" clip-path="url(#cr-tabs-m-s)"/>
+            <image href="/images/cabin-ready/dec-tabs-old.webp?v=2" x="42.4" y="-496.6" width="315.2" height="681.5" preserveAspectRatio="xMidYMid slice" clip-path="url(#cr-tabs-first-screen)"/>
+            <image href="/images/unify/iphone-17-frame.png" x="30" y="-506.7" width="340" height="701.7" preserveAspectRatio="none"/>
+            </g>
+            <g stroke="#D64545" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="94.9" cy="121.5" rx="29" ry="16.5"/>
+              <ellipse cx="200" cy="121.5" rx="29" ry="16.5"/>
+              <ellipse cx="305.6" cy="121.5" rx="29" ry="16.5"/>
+              <path d="M288 207C232 192 147 190 104 233M104.6 225L104 233L112 232.8"/>
+              <path d="M113 250C134 264 162 264 182 250M174 249L182 250L178 257"/>
+              <path d="M218 250C239 264 267 264 287 250M279 249L287 250L283 257"/>
+            </g>
+            <g fill="#D64545">
+              <circle cx="305.6" cy="207" r="13"/>
+              <circle cx="94.9" cy="249" r="13"/>
+              <circle cx="200" cy="249" r="13"/>
+              <circle cx="305.6" cy="249" r="13"/>
+            </g>
+            <g text-anchor="middle" fill="#fff" font-family="Roboto Flex, Arial, sans-serif" font-size="14" font-weight="700">
+              <text x="305.6" y="211.8">1</text>
+              <text x="94.9" y="253.8">2</text>
+              <text x="200" y="253.8">3</text>
+              <text x="305.6" y="253.8">4</text>
+            </g>
+            </svg>
+          </div>
+          <div class="cr-tabs-panel">
+            <svg role="img" aria-label="Cabin Ready · Four tabs in work order" data-i18n-aria="cr-wfb-name" aria-describedby="cr-tabs-current-d" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <desc id="cr-tabs-current-d" data-i18n="cr-wfb-desc">The four tabs follow the order of the work. From left to right: Aircraft, Seats, List, Session.</desc>
+            <defs><clipPath id="cr-tabs-current-frame"><rect x="0" y="0" width="400" height="300"/></clipPath><clipPath id="cr-tabs-current-screen"><rect x="39.3" y="-499.7" width="321.4" height="687.7" rx="50.4"/></clipPath></defs>
+            <rect x="0" y="0" width="400" height="300" fill="#F7F7F7"/>
+            <g clip-path="url(#cr-tabs-current-frame)">
+            <rect x="39.3" y="-499.7" width="321.4" height="687.7" rx="50.4" fill="#100E27"/>
+            <image href="/images/cabin-ready/app-final-1-aircraft.webp?v=2" x="42.4" y="-496.6" width="315.2" height="681.5" preserveAspectRatio="xMidYMid slice" clip-path="url(#cr-tabs-current-screen)"/>
             <image href="/images/unify/iphone-17-frame.png" x="30" y="-506.7" width="340" height="701.7" preserveAspectRatio="none"/>
             </g>
             <circle cx="81.6" cy="240" r="13" fill="#D64545"/><text x="81.6" y="244.8" text-anchor="middle" fill="#fff" font-family="Roboto Flex, Arial, sans-serif" font-size="14" font-weight="700">1</text>
@@ -4099,6 +4093,8 @@
         "cr-decided-3": "<b class=\"kw\">Nothing written by hand.</b> Writing part numbers down by hand leads to mistakes, so every order stays digital.",
         "cr-decided-4": "<b class=\"kw\">Nothing to collect at the end of the shift.</b> Every order placed during the day is already on the restock list for the Cabin Taxi.",
         "cr-decided-5": "<b class=\"kw\">Order and pick at the same time.</b> Ordering covers in the cabin and pulling them at the Cabin Taxi happen in unison.",
+        "cr-tabs-first-name": "First draft: three tabs",
+        "cr-tabs-first-desc": "1. Open Settings and choose the aircraft. 2. Open Seats. 3. Check the list. 4. Return to Settings to close the session.",
         "cr-wfb-name": "Cabin Ready · Four tabs in work order",
         "cr-wfb-desc": "The four tabs follow the order of the work. From left to right: Aircraft, Seats, List, Session.",
         "cr-flowcmp-title": "The aircraft comes first",
@@ -4241,6 +4237,8 @@
         "cr-decided-3": "<b class=\"kw\">Nichts von Hand schreiben.</b> Handgeschriebene Teilenummern führen zu Fehlern, deshalb bleibt jede Bestellung digital.",
         "cr-decided-4": "<b class=\"kw\">Am Schichtende nichts zusammentragen.</b> Jede Bestellung des Tages steht schon auf der Nachfüllliste für das Cabin Taxi.",
         "cr-decided-5": "<b class=\"kw\">Bestellen und Holen gleichzeitig.</b> Die Bestellung in der Kabine und das Holen am Cabin Taxi laufen parallel.",
+        "cr-tabs-first-name": "Erster Entwurf: drei Tabs",
+        "cr-tabs-first-desc": "1. Einstellungen öffnen und Flugzeug wählen. 2. Sitze öffnen. 3. Liste prüfen. 4. Zum Sitzungsabschluss zu den Einstellungen zurückkehren.",
         "cr-wfb-name": "Cabin Ready · Vier Tabs in Arbeitsreihenfolge",
         "cr-wfb-desc": "Die vier Tabs folgen der Arbeitsreihenfolge. Von links nach rechts stehen Flugzeuge, Sitze, Liste und Sitzung.",
         "cr-flowcmp-title": "Zuerst das Flugzeug",
