@@ -3198,7 +3198,7 @@
     .cr-ch .cr-proc .fact-num { color: #fff; }
     /* Horizontal variant (Lucas 13.12.): two rows, steps left to right, square tiles; label and time in the right column;
        rows symmetric around a white divider, the stacked pair overflows its row evenly (ignored for centring) */
-    .cr-ch .cr-proc-h { --ph: 104px; --pg: 72px; display: block; margin-top: clamp(24px, 3vw, 36px); padding: var(--pg) 20px; overflow-x: visible; container-type: inline-size; }
+    .cr-ch .cr-proc-h { --ph: 120px; --pg: 72px; display: block; margin-top: clamp(24px, 3vw, 36px); padding: var(--pg) 20px; overflow-x: visible; container-type: inline-size; }
     .cr-proc-row { display: grid; grid-template-columns: max-content; grid-template-rows: auto; grid-template-areas: "list"; justify-content: center; align-content: center; column-gap: 24px; row-gap: 6px; width: max-content; min-width: 100%; }
     .cr-proc-row + .cr-proc-row { margin-top: var(--pg); padding-top: var(--pg); border-top: 1px solid rgba(255, 255, 255, 0.85); }
     .cr-proc-row > h4 { display: none; }   /* Lucas 15.12.: no label or time column on the right; phones show the label above each column */
@@ -3211,7 +3211,7 @@
     .cr-proc-h .cr-par-pair { grid-template-columns: var(--ph); gap: 8px; }
     .cr-proc-h .cr-proc-time { grid-area: time; align-self: start; margin-top: 0; width: 140px; }
     /* Never scroll on desktop (Lucas 13.12.): tiles shrink with the frame; if it gets too narrow the time block moves under the tiles. Phones may scroll. */
-    .cr-ch .cr-proc-h .cr-proc-row { --ph: min(104px, calc((100cqw - 70px) / 6)); }
+    .cr-ch .cr-proc-h .cr-proc-row { --ph: min(120px, calc((100cqw - 70px) / 6)); }
     @container (max-width: 820px) { .cr-proc-h .cr-pcard { padding: 8px; } .cr-proc-h .cr-pcard svg { width: 22px; height: 22px; } .cr-proc-h .cr-pcard p { font-size: 11px; line-height: 1.25; } .cr-proc-h .cr-proc-time .fact-num { font-size: 30px; } }
     .cr-lead { max-width: none !important; }   /* Lucas 13.12.: overview spans the full column */
 
@@ -3772,8 +3772,8 @@
           <ol class="cr-proc-list" role="list">
             <li><article class="research-card cr-pcard"><svg aria-hidden="true"><use href="#cr-p-check"/></svg><p data-i18n="cr-old-1">Spot a dirty cover.</p></article></li>
             <li><article class="research-card cr-pcard"><svg aria-hidden="true"><use href="#cr-p-note"/></svg><p data-i18n="cr-old-2">Copy the P/N by hand.</p></article></li>
-            <li><article class="research-card cr-pcard"><svg aria-hidden="true"><use href="#cr-p-walk"/></svg><p data-i18n="cr-old-3">Down to the Cabin Taxi.</p></article></li>
-            <li><article class="research-card cr-pcard"><svg aria-hidden="true"><use href="#cr-p-swap"/></svg><p data-i18n="cr-old-4">Fetch the covers, fit them.</p></article></li>
+            <li><article class="research-card cr-pcard"><svg aria-hidden="true"><use href="#cr-p-pick"/></svg><p data-i18n="cr-old-3">Collect covers from Cabin Taxi.</p></article></li>
+            <li><article class="research-card cr-pcard"><svg aria-hidden="true"><use href="#cr-p-swap"/></svg><p data-i18n="cr-old-4">Fit the covers.</p></article></li>
             <li><article class="research-card cr-pcard"><svg aria-hidden="true"><use href="#cr-p-collect"/></svg><p data-i18n="cr-old-5">Gather all notes after the shift.</p></article></li>
             <li><article class="research-card cr-pcard"><svg aria-hidden="true"><use href="#cr-p-refill"/></svg><p data-i18n="cr-old-6">Restock from Excel.</p></article></li>
           </ol>
@@ -4102,8 +4102,8 @@
         "cr-proc-new": "With Cabin Ready",
         "cr-old-1": "Spot a dirty cover.",
         "cr-old-2": "Copy the P/N by hand.",
-        "cr-old-3": "Down to the Cabin Taxi.",
-        "cr-old-4": "Fetch the covers, fit them.",
+        "cr-old-3": "Collect covers from Cabin Taxi.",
+        "cr-old-4": "Fit the covers.",
         "cr-old-5": "Gather all notes after the shift.",
         "cr-old-6": "Restock from Excel.",
         "cr-new-1": "Spot a dirty cover.",
