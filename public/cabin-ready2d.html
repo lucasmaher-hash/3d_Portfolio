@@ -4395,38 +4395,50 @@
         const from = getComputedStyle(clip).filter;
         const to = `brightness(${brightness})`;
         clip.style.filter = to;
-        await clip.animate([{ filter: from }, { filter: to }], { duration, easing: 'ease-in-out' }).finished;
+        // Never wait on the animation alone: a fade that stays pending (seen on
+        // the first clip in Chromium, 2026-12-15) would block every later replay.
+        // After the time limit the animation is dropped and the end state shows.
+        const animation = clip.animate([{ filter: from }, { filter: to }], { duration, easing: 'ease-in-out' });
+        await Promise.race([
+          animation.finished.catch(() => {}),
+          new Promise(resolve => setTimeout(resolve, duration + 120)),
+        ]);
+        if (animation.playState !== 'finished') animation.cancel();
         if (brightness === 1) clip.style.filter = '';
       }
 
       async function switchClip() {
         if (transitioning) return;
         transitioning = true;
+        try {
+        // Black only between replays (Lucas, 2026-12-15): a clip that becomes
+        // active starts straight from its first frame, a clip that hands over
+        // just pauses. Only a replay of the same clip dips through black.
         while (active !== requested || (active && restart === active)) {
           const previous = active;
-          if (previous) {
+          const replay = previous && restart === previous && requested === previous;
+          if (replay) {
             await fade(previous, 0, 130);
+            if (!reducedMotion.matches) await new Promise(resolve => setTimeout(resolve, 40));
+          } else if (previous) {
             previous.pause();
-            if (!reducedMotion.matches && requested) {
-              await new Promise(resolve => setTimeout(resolve, 40));
-            }
+            previous.style.filter = '';
           }
 
           // Use the latest visible clip if the reader scrolled during the fade.
           active = requested;
           if (active) {
-            if (!reducedMotion.matches) active.style.filter = 'brightness(0)';
             if (restart === active) active.currentTime = 0;
             active.play().catch(() => {});
           }
           restart = null;
 
-          const reveals = [];
-          if (active) reveals.push(fade(active, 1, 170));
-          if (previous && previous !== active) reveals.push(fade(previous, 1, 170));
-          await Promise.all(reveals);
+          if (replay && active === previous) await fade(active, 1, 170);
+          else if (replay && previous) { previous.pause(); previous.style.filter = ''; }
         }
-        transitioning = false;
+        } finally {
+          transitioning = false;
+        }
       }
 
       function pick() {
