@@ -233,22 +233,23 @@
       box-shadow: inset -6px -6px 15px rgba(255,255,255,1), inset 6px 6px 15px rgba(174,174,192,0.65);
     }
 
-    /* The real logo asset, not a typed "LM" — this card tells you to tap the
-       nav's logo button, so the badge has to be the thing you are looking for.
-       78.5% is the nav's own ratio (.logo-mark is 34.56px inside a 44px .logo in
-       top_row_permanent_V3.html); as a percentage it holds at any badge size
-       with no second declaration. */
+    /* The nav's home icon (Lucas, 15.12.2026): the house outline from
+       /js/nav-logo.js buildHouse(), drawn like .logo-mark in the nav
+       (28px in a 44px button, stroke 2.35 on a 32-unit box), in the accent. */
     .lm-mark {
-      width: 78.5%;
-      aspect-ratio: 400 / 265;
+      width: 63.6%;
+      aspect-ratio: 1;
       display: block;
       pointer-events: none;
-      /* A mask, not an <img>, so the badge takes the accent: on the 3D page that
-         is the room colour, faded in by /js/room-accent.js, the same colour as
-         the nav logo it points at. */
-      background-color: var(--accent-orange, #809BBC);
-      -webkit-mask: url(/images/site/logo-lm.png) center / contain no-repeat;
-      mask: url(/images/site/logo-lm.png) center / contain no-repeat;
+      overflow: visible;
+      color: var(--accent-orange, #809BBC);
+    }
+    .lm-mark path {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.35;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .start-hint {
@@ -579,7 +580,7 @@
           <div class="card-description" data-i18n="reset-desc">Tap icon (top left) to reset to center</div>
         </div>
         <div class="card-visual">
-          <div class="lm-button"><span class="lm-mark" aria-hidden="true"></span></div>
+          <div class="lm-button"><svg class="lm-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.00 5.40C18.62 7.33 21.25 9.25 23.87 11.18C24.76 11.83 25.40 13.10 25.40 14.20C25.40 15.90 25.40 17.60 25.40 19.30C25.40 20.90 25.40 22.50 25.40 24.10C25.40 25.15 24.55 26.00 23.50 26.00C21.00 26.00 18.50 26.00 16.00 26.00C13.50 26.00 11.00 26.00 8.50 26.00C7.45 26.00 6.60 25.15 6.60 24.10C6.60 22.50 6.60 20.90 6.60 19.30C6.60 17.60 6.60 15.90 6.60 14.20C6.60 13.10 7.24 11.83 8.13 11.18C10.75 9.25 13.38 7.33 16.00 5.40Z"/></svg></div>
         </div>
       </div>
     </div>
