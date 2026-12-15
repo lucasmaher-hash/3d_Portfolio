@@ -14,7 +14,7 @@
 }
 
 /* the frame itself */
-.portfolio-media-rounded:not(.paper--scan),
+.portfolio-media-rounded,
 .project-tile,
 .cr-ch :is(.cr-trio, .cr-single, .cr-collage, .cr-tabs-m, .cr-flow, .cr-pair),
 .flow-band,
@@ -24,7 +24,7 @@
 }
 
 /* what sits inside it follows the frame, so nothing pokes out of the corners */
-.portfolio-media-rounded:not(.paper--scan) > :is(a, img, video, picture, canvas, iframe),
+.portfolio-media-rounded > :is(a, img, video, picture, canvas, iframe),
 .portfolio-media-rounded > :is(a, picture) > :is(img, video, picture),
 .portfolio-media-rounded > a > picture > img,
 .project-tile > :is(a, img, video, picture),

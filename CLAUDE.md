@@ -16,7 +16,11 @@ Use a brief fade through black when playback hands off between consecutive app r
 
 ## Mobile media corners (Lucas, 2026-12-15)
 
-Every frame that shows an image, video, wireframe or screenshot on the 2D portfolio uses an 18px corner radius at every width (Lucas 15.12.2026; it replaces the earlier 1.2%-of-width mobile rule). The value lives in `public/theme/media-corners.css` (`--portfolio-frame-radius`). Put `.portfolio-media-rounded` on the image, video or its clipping element, or list the frame class there. Exceptions: hero sections (desktop) and the hero videos and images at the top of the product pages (mobile), device mockups, which keep the phone's shape, and the to.morrow paper scan (6px, waiting on Lucas).
+Every frame that shows an image, video, wireframe or screenshot on the 2D portfolio uses an 18px corner radius at every width (Lucas 15.12.2026; it replaces the earlier 1.2%-of-width mobile rule). The value lives in `public/theme/media-corners.css` (`--portfolio-frame-radius`). Put `.portfolio-media-rounded` on the image, video or its clipping element, or list the frame class there. Exceptions: hero sections (desktop) and the hero videos and images at the top of the product pages (mobile), and device mockups, which keep the phone's shape. The to.morrow paper scan is rounded too (Lucas, 15.12.2026).
+
+## Cybercoffee is local-only (Lucas, 2026-12-15)
+
+`public/kaffeemaschine2d.html`, the machine app `public/kaffeemaschine/`, `public/videos/kaffeemaschine/` and `public/images/cybercoffee/` stay in git and on the dev server, but the `local-only-pages` plugin in `vite.config.js` deletes them from `dist/`, so lucasmaher.com does not serve them. Nothing links to the page any more: the homepage tile is gone (Mac-Lamp is Project 05, Double Packaging 06, sides still alternate), Virtual Cooking's next and Mac-Lamp's previous point at each other, and in the 3D gallery the egg stands unlinked (no route, no arrow). Its corners are not part of the 18px rule. To bring it back: remove it from `LOCAL_ONLY` and revert this commit's link changes.
 
 ## to.morrow data status · confirmed by Lucas, 2026-10-26
 

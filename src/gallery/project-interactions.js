@@ -7,7 +7,6 @@ export const GALLERY_PROJECTS = [
   { title: 'Double Packaging', url: '/vaccine2d.html', arrow: true, bottom: true, phase: 2.6 },
   { title: 'Mac-Lamp', url: '/mac-lamp2d.html', arrow: true, bottom: true, phase: 1.3 },
   { title: 'Virtual Cooking', url: '/virtual_cooking2d.html', arrow: true, bottom: false, phase: 6.5 },
-  { title: 'Cybercoffee', url: '/kaffeemaschine2d.html', arrow: true, bottom: false, phase: 5.2 },
 ]
 const lampParts = ['Base_Orange_Table', 'VerticalPlate_Orange_Table', 'KB_Grey_Panel_Table',
   'Back_Grey_Panel_Table', 'Trackpad_Back_Grey_Table', 'Trackpad_Front_Grey_Table']

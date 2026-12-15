@@ -1412,7 +1412,6 @@ const PROJECT_ARROWS = [
   { title: 'Mac-Lamp',         url: '/mac-lamp2d.html',        match: c => MACLAMP_TABLE_MESHES.includes(c.name) },
   { title: 'Double Packaging', url: '/vaccine2d.html',         match: byKey('bottle_body_Podest') },
   { title: 'Double Packaging', url: '/vaccine2d.html',         match: byKey('bottle_body'), inRow: true },
-  { title: 'Cybercoffee',      url: '/kaffeemaschine2d.html',  match: byKey('egg-rig') },
   // Unify deliberately has NO arrow (removed 2026-08-28 per Lucas) — the blob
   // itself is the landmark. The object stays clickable via CONTENT.
   { title: 'Virtual Cooking',  url: '/virtual_cooking2d.html', match: byKey('Pivot_VRPanel') },
@@ -2328,7 +2327,6 @@ const CONTENT = {
   'Back_Grey_Panel_Table':      { title: 'Mac-Lamp', url: '/mac-lamp2d.html' },
   'Trackpad_Back_Grey_Table':   { title: 'Mac-Lamp', url: '/mac-lamp2d.html' },
   'Trackpad_Front_Grey_Table':  { title: 'Mac-Lamp', url: '/mac-lamp2d.html' },
-  'egg-rig':             { title: 'Cybercoffee',      url: '/kaffeemaschine2d.html' }, // Pivot_Kaffeemaschine's mesh parent
   'Pivot_UNify':         { title: 'Unify',            url: '/unify2d.html' },
   'Pivot_VRPanel':       { title: 'Virtual Cooking',  url: '/virtual_cooking2d.html' },
   // The two wall plaques between the mac-lamp and packaging doors (WallIcon_Mail,
@@ -2723,7 +2721,7 @@ loadScene(
             'Double Packaging': { title: 'Double Packaging', url: '/vaccine2d.html' },
             'Mac-Lamp': { title: 'Mac-Lamp', url: '/mac-lamp2d.html' },
             'Virtual Cooking': { title: 'Virtual Cooking', url: '/virtual_cooking2d.html' },
-            'Cybercoffee': { title: 'Cybercoffee', url: '/kaffeemaschine2d.html' },
+            // Cybercoffee left the live site on 15.12.2026 (Lucas): the egg stays in the room, unlinked.
             'to.morrow': { title: 'to.morrow', url: '/to.morrow2d.html' },
           }
           const exhibits = []
