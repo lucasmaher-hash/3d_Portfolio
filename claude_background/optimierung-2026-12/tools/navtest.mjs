@@ -1,0 +1,36 @@
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const { chromium } = require('./node_modules/playwright-core');
+const base = process.argv[2];
+const pages = (process.argv[3] || '2D.html,about2d.html,unify2d.html,to.morrow2d.html,virtual_cooking2d.html,mac-lamp2d.html,vaccine2d.html,cabin-ready2d.html').split(',');
+const b = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' });
+for (const pg of pages) {
+  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const p = await ctx.newPage(); const errs = [];
+  p.on('pageerror', e => errs.push(e.message.slice(0, 80)));
+  await p.goto(base + '/' + pg, { waitUntil: 'load' }); await p.waitForTimeout(700);
+  const r = {};
+  r.nav = await p.evaluate(() => typeof window._nav);
+  await p.evaluate(() => window.postMessage({ type: 'mobile-menu-toggle' }, '*')); await p.waitForTimeout(150);
+  r.open = await p.evaluate(() => document.getElementById('mobile-menu').classList.contains('open'));
+  await p.evaluate(() => { const m = document.getElementById('mobile-menu'); m.dispatchEvent(new MouseEvent('click', { bubbles: true })); }); await p.waitForTimeout(100);
+  r.closedByBackdrop = !(await p.evaluate(() => document.getElementById('mobile-menu').classList.contains('open')));
+  const cur = await p.evaluate(() => localStorage.getItem('lang'));
+  const other = cur === 'de' ? 'en' : 'de';
+  await p.evaluate(l => document.querySelector(`#mobile-menu [data-lang="${l}"]`).click(), other); await p.waitForTimeout(700);
+  r.lang = await p.evaluate(l => localStorage.getItem('lang') === l && document.querySelector(`#mobile-menu [data-lang="${l}"]`).classList.contains('is-active') && document.documentElement.innerText.length > 0, other);
+  r.htmlLang = await p.evaluate(() => document.querySelector('[data-i18n]')?.textContent.trim().slice(0, 18));
+  await p.evaluate(() => window.scrollTo(0, 1500)); await p.waitForTimeout(150);
+  r.hidden = await p.evaluate(() => document.getElementById('top-bar').classList.contains('hide'));
+  await p.evaluate(() => window.scrollTo(0, 1300)); await p.waitForTimeout(150);
+  r.shownAgain = !(await p.evaluate(() => document.getElementById('top-bar').classList.contains('hide')));
+  await p.evaluate(() => sessionStorage.setItem('_sv', 'right'));
+  await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(100);
+  r.slideWrap = await p.evaluate(() => !!document.getElementById('_sw'));
+  await p.waitForTimeout(800);
+  r.slideDone = await p.evaluate(() => { const w = document.getElementById('_sw'); return w && !w.style.animation && !w.style.transform; });
+  r.errors = errs;
+  console.log(pg.padEnd(24), JSON.stringify(r));
+  await ctx.close();
+}
+await b.close();
