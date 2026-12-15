@@ -26,7 +26,7 @@ def phone(body, ident, de, en, bg='#fff', island=True):
     title = text(25, 32, '9:41', size=10, weight=600)
     title += box(219, 22, 20, 9, 2, 'none', '#555') + box(221, 24, 14, 5, 1, '#555') + box(240, 25, 2, 3, 1, '#555')
     if island: title += box(100, 18, 80, 22, 11, '#171717')
-    return f'<svg class="wireflow-phone" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 600" role="img" aria-labelledby="{ident}-title"><title id="{ident}-title" data-i18n="{bind(ident+"-alt", de, en)}">{html.escape(de)}</title><defs><clipPath id="{ident}-screen"><rect x="8" y="8" width="264" height="584" rx="33"/></clipPath></defs><g font-family="Arial, Helvetica, sans-serif">' + box(3,3,274,594,38,'#242424') + box(8,8,264,584,33,bg) + title + body + '</g></svg>'
+    return f'<svg class="wireflow-phone" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 600" role="img" aria-label="{html.escape(de, quote=True)}" data-i18n-aria="{bind(ident+"-alt", de, en)}"><defs><clipPath id="{ident}-screen"><rect x="8" y="8" width="264" height="584" rx="33"/></clipPath></defs><g font-family="Arial, Helvetica, sans-serif">' + box(3,3,274,594,38,'#242424') + box(8,8,264,584,33,bg) + title + body + '</g></svg>'
 def header(tomorrow=False, live=False):
     de,en,k = ('Live','Live','live') if live else ('Morgen','Tomorrow','tomorrow') if tomorrow else ('Heute','Today','today')
     return text(24,76,'Personal',size=13,weight=600)+text(86,75,'⌄',size=15)+circle(246,71,9)+circle(246,71,3)+text(24,122,de,en,27,weight=600,key=k)

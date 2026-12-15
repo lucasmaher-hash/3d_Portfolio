@@ -1,5 +1,9 @@
 # CLAUDE.md
 
+## Media hover labels (Lucas, 2026-12-15)
+
+Portfolio images, videos, and diagrams render without hover tooltips. Use `alt` for HTML images, `aria-label` and `aria-describedby` for inline SVG, and a visible caption when readers need one. Strip SVG `<title>` elements, media `title` attributes and tooltip-only hit areas from imports.
+
 ## Mobile media corners (Lucas, 2026-12-15)
 
 Use Unify’s editorial images as the reference for standalone images and videos on the 2D portfolio, including project previews. At widths up to 860 px, the circular corner radius is 1.2% of the rendered media width. Share `public/theme/media-corners.css`. Put `.portfolio-media-width` on a container with the same content width as the media and `.portfolio-media-rounded` on the image, video or its clipping element. Wireframes, device mockups, full-bleed heroes and other UI frames follow their own component rules.

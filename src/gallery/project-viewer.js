@@ -29,7 +29,7 @@ export function installProjectViewer({ onOpen, onClose }) {
     onOpen()
     frame = document.createElement('iframe')
     frame.id = 'project-viewer'
-    frame.title = 'Project case study'
+    frame.setAttribute('aria-label', 'Project case study')
     frame.setAttribute('allow', 'autoplay; fullscreen')
     // Give the embedded document a fresh cache key for this lifecycle. Old
     // cached project HTML loaded an Exit script that navigated the iframe.
