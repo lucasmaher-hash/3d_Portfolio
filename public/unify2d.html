@@ -1075,37 +1075,6 @@
       }
     }
 
-    /* ── Video press feedback ───────────────────────────────────────────
-       Click a video to restart it from the beginning, with a button-like
-       swell on press.
-
-       The transform goes on the video's PARENT, not on the video itself.
-       Most of these videos sit inside a container that clips —
-       .guide-media, .scrolly-vid, the mac-lamp gallery frame — and
-       scaling the video inside one of those reads as a zoom, because the
-       growth is cut off at the container's edge. Scaling the container
-       moves the whole object, which is what makes it feel like a button.
-
-       Curve overshoots slightly on release, so it settles rather than
-       snapping back. */
-    .vid-press { transition: transform 260ms cubic-bezier(.34, 1.56, .64, 1); }
-    .vid-press.is-pressed { transform: scale(1.035); transition-duration: 110ms; }
-    .vid-press video { cursor: pointer; }
-
-    @media (prefers-reduced-motion: reduce) {
-      .vid-press,
-      .vid-press.is-pressed { transition: none; transform: none; }
-    }
-
-    /* Phone: keep the replay-on-tap, drop the swell. The swell scales the
-       video's PARENT, and on a phone the first move of a scroll starts as a
-       touch on the video — so it fired mid-gesture and fought the scroll.
-       This block has to sit here, after the rules it overrides: an
-       equal-specificity rule earlier in the file loses on source order. */
-    @media (max-width: 640px) {
-      .vid-press,
-      .vid-press.is-pressed { transition: none; transform: none; }
-    }
 
     /* The case study runs on the app's own pink (the hero character's #FF88C8)
        rather than the site orange — type included. A darker mix was tried for
@@ -2990,45 +2959,7 @@
   </script>
 
 
-  <script>
-    // Click a video to replay it from the start, and give it a press.
-    //
-    // Two exclusions, both deliberate:
-    //   · videos inside an <a> — on the landing page the tiles ARE the
-    //     navigation, so a click leaves the page and restarting playback
-    //     first would be pointless work on the way out;
-    //   · videos inside .hero — full-bleed decoration, and scaling a
-    //     whole hero band on click reads as the page lurching, not as a
-    //     control responding.
-    (function () {
-      var vids = Array.prototype.slice.call(document.querySelectorAll('video'))
-        .filter(function (v) { return !v.closest('a') && !v.closest('.hero') && !v.closest('.home-previews'); });
-
-      vids.forEach(function (v) {
-        // See the .vid-press comment in the stylesheet for why this is the
-        // parent and not the video.
-        // .phone-shot-screen clips, so scaling it would read as the screen
-        // zooming inside a static frame — go up to the phone itself.
-        var target = v.closest('.phone-shot') || v.parentElement || v;
-        target.classList.add('vid-press');
-
-        function press()   { target.classList.add('is-pressed'); }
-        function release() { target.classList.remove('is-pressed'); }
-        v.addEventListener('pointerdown', press);
-        ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (e) {
-          v.addEventListener(e, release);
-        });
-
-        v.addEventListener('click', function () {
-          v.currentTime = 0;
-          var p = v.play();
-          // play() rejects under autoplay policy in some states; the reset
-          // has already happened either way, so there is nothing to handle.
-          if (p && p.catch) p.catch(function () {});
-        });
-      });
-    })();
-  </script>
+  <script src="/js/video-replay.js" defer></script>
 
   <script>
     // ── Problem: the lifted group chat ────────────────────────────────────────

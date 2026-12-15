@@ -835,16 +835,14 @@
     /* Motion graphic in "Das Problem": 30 tasks glide into a Today list (Remotion video, all widths). */
     .todo-frame { border-radius: 14px; overflow: hidden; background: #9aa0ad; line-height: 0; }
     .todo-demo { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #9aa0ad; }
-    /* Four competitor cards: raised, flat inside. */
+    /* Competitor screenshots with labels underneath. */
     .taps-wrap { display: flex; flex-direction: column; gap: 16px; }
     .taps-cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 20px); }
-    .tap-card { display: flex; flex-direction: column; gap: 6px; padding: clamp(7px, 1vw, 11px); border-radius: 18px; box-shadow: var(--shadow-raised-sm); }
+    .tap-card { display: flex; flex-direction: column; align-items: center; gap: 6px; }
     .tap-name { font-size: 13.5px; font-weight: 500; color: var(--text-primary); }
     .tap-n { white-space: nowrap; font-size: clamp(18px, 1.9vw, 26px); line-height: 1.1; font-weight: 500; letter-spacing: -0.02em; color: var(--text-secondary); }
     .tap-t { font-size: 13.5px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
-    .tap-card.is-us .tap-n { color: var(--accent-orange); }
     .taps-wrap { margin-inline: auto; width: 100%; text-align: center; }
-    .tap-card { align-items: center; }
     @media (max-width: 640px) {
       .taps-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .tap-card.is-us { display: none; }
@@ -858,7 +856,6 @@
     .tap-shot--microsoft img { object-position: center bottom; }
     .tap-shot--tomorrow { position: relative; }
     .tap-shot--tomorrow img { object-position: center 96%; }
-    .tap-shot--tomorrow::after { content: ''; position: absolute; inset: 0; background: rgba(39, 69, 111, 0.08); pointer-events: none; }
     .tap-shot__nav { display: none !important; }
     @media (max-width: 640px) {
       /* Mobile keeps its compact frame height independently of the desktop crop. */
@@ -935,10 +932,6 @@
     .flow-band.trio-band { background: #26272c; box-shadow: none; }
     .trio-band .trio-num { color: #a3a5ad; }
     .trio-fx { position: absolute; left: -40px; top: -60px; width: calc(100% + 80px); height: calc(100% + 140px); pointer-events: none; z-index: 5; }
-    /* The Live band restarts as a whole on a click, and the whole frame (not the single screens) gives the press. */
-    .trio-band { transition: transform 260ms cubic-bezier(.34, 1.56, .64, 1); }
-    .trio-band.is-pressed { transform: scale(1.012); transition-duration: 110ms; }
-    @media (prefers-reduced-motion: reduce) { .trio-band, .trio-band.is-pressed { transition: none; transform: none; } }
     .trio-band.is-fading .ip-screen video { opacity: 0; }
     .ip-shot:nth-child(n+2) .ip-screen video { filter: blur(9px); transform: scale(1.07); transform-origin: 50% 3.7%; transition: filter 0.7s ease, transform 0.7s ease, opacity 0.6s ease; }   /* zoom about the island, so the blurred island stays under the frame's own */
     .ip-shot.is-live .ip-screen video { filter: none; transform: none; }
@@ -2270,37 +2263,6 @@
       }
     }
 
-    /* ── Video press feedback ───────────────────────────────────────────
-       Click a video to restart it from the beginning, with a button-like
-       swell on press.
-
-       The transform goes on the video's PARENT, not on the video itself.
-       Most of these videos sit inside a container that clips —
-       .guide-media, .scrolly-vid, the mac-lamp gallery frame — and
-       scaling the video inside one of those reads as a zoom, because the
-       growth is cut off at the container's edge. Scaling the container
-       moves the whole object, which is what makes it feel like a button.
-
-       Curve overshoots slightly on release, so it settles rather than
-       snapping back. */
-    .vid-press { transition: transform 260ms cubic-bezier(.34, 1.56, .64, 1); }
-    .vid-press.is-pressed { transform: scale(1.035); transition-duration: 110ms; }
-    .vid-press video { cursor: pointer; }
-
-    @media (prefers-reduced-motion: reduce) {
-      .vid-press,
-      .vid-press.is-pressed { transition: none; transform: none; }
-    }
-
-    /* Phone: keep the replay-on-tap, drop the swell. The swell scales the
-       video's PARENT, and on a phone the first move of a scroll starts as a
-       touch on the video — so it fired mid-gesture and fought the scroll.
-       This block has to sit here, after the rules it overrides: an
-       equal-specificity rule earlier in the file loses on source order. */
-    @media (max-width: 640px) {
-      .vid-press,
-      .vid-press.is-pressed { transition: none; transform: none; }
-    }
 
     /* ── Three design elements: raised lip, indented panel, glass bubble ──
        Each row is one primitive doing the ONE job it exists for, animated
@@ -2838,7 +2800,7 @@
       .guide-text, .stagger-copy, .next li { font-size: 16px; }
       .win-quotes p, .meta-inset { font-size: 15px; }
       .meta-inset { min-width: 0; overflow-wrap: anywhere; }
-      .meta-label, .tap-card.is-us .tap-n { color: var(--mobile-accent-ink); }
+      .meta-label { color: var(--mobile-accent-ink); }
       .trio-num { font-size: 12px; line-height: 1.4; }
       .trio-label { max-width: 100%; padding-inline: 2px; white-space: normal; overflow-wrap: anywhere; hyphens: auto; }
       .fact-src { font-size: 12px; }
@@ -3313,7 +3275,7 @@
         <span class="step-badge">3</span>
       </div>
       <div class="dot-divider"></div>
-      <div class="stagger-list">
+      <div class="stagger-list portfolio-media-width">
         <!-- 2.1 Live-Benachrichtigungen: centred note, as in section 2 (the Live-button illustration was removed 2026-10-25) -->
         <div class="centered-note note-wide">
           <h3 class="feature-title" data-i18n="f1-title">Immer im Blick</h3>
@@ -3514,7 +3476,7 @@
         <div class="centered-note note-wide">
           <p class="stagger-copy" data-i18n-html="f1b-text">Sobald du die Tastatur schließt, erscheint die Aufgabe auf dem <b class="kw">Sperrbildschirm und in der Dynamic Island</b>.</p>
         </div>
-        <div class="flow-band no-shade trio-band" style="margin-top: calc(clamp(24px, 3vw, 40px) - clamp(56px, 8vw, 120px));">
+        <div class="flow-band no-shade trio-band portfolio-media-rounded" data-video-replay-feedback style="margin-top: calc(clamp(24px, 3vw, 40px) - clamp(56px, 8vw, 120px));">
           <div class="trio-wrap">
             <div class="trio-nums"><span class="trio-num" style="--g: var(--A);"><span class="trio-label" data-i18n="n-fl-1">Aufgabe eingeben</span></span><span class="trio-num" style="--g: var(--A);"><span class="trio-label" data-i18n="n-fl-3">Sperrbildschirm</span></span><span class="trio-num"><span class="trio-label" data-i18n="n-fl-4">Dynamic Island</span></span></div>
             <div class="trio-shots">
@@ -3545,7 +3507,7 @@
            Same iPhone 16 Pro frame as the hero row (the screens were re-placed into it, with the status bar re-centred on the island), composited the same
            way, so the two eras are shown in the same device and only the
            interface differs. -->
-      <div class="win-frame">
+      <div class="win-frame portfolio-media-rounded">
         <div class="win-cell"><img src="/images/to.morrow/win16-left.webp?v=1" width="876" height="1808" loading="lazy" alt="Die erste Version im Windows-95-Stil: der Live-Bereich mit Eingabefeld und Live-Schalter" /></div>
         <div class="win-cell"><img src="/images/to.morrow/win16-mid.webp?v=1" width="876" height="1808" loading="lazy" alt="Die erste Version im Windows-95-Stil: die Aufgaben des heutigen Tages" /></div>
         <div class="win-cell"><img src="/images/to.morrow/win16-right.webp?v=1" width="876" height="1808" loading="lazy" alt="Die erste Version im Windows-95-Stil: die laufende Live-Aufgabe auf dem Sperrbildschirm" /></div>
@@ -4668,43 +4630,7 @@ description: Use when designing or extending any screen
     })();
   </script>
 
-  <script>
-    // Click a video to replay it from the start, and give it a press.
-    //
-    // Two exclusions, both deliberate:
-    //   · videos inside an <a> — on the landing page the tiles ARE the
-    //     navigation, so a click leaves the page and restarting playback
-    //     first would be pointless work on the way out;
-    //   · videos inside .hero — full-bleed decoration, and scaling a
-    //     whole hero band on click reads as the page lurching, not as a
-    //     control responding.
-    (function () {
-      var vids = Array.prototype.slice.call(document.querySelectorAll('video'))
-        .filter(function (v) { return !v.closest('a') && !v.closest('.hero') && !v.hasAttribute('data-seq') && !v.hasAttribute('data-rot') && !v.hasAttribute('data-nopress'); });   // the three Live recordings restart together (see their own script)
-
-      vids.forEach(function (v) {
-        // See the .vid-press comment in the stylesheet for why this is the
-        // parent and not the video.
-        var target = v.parentElement || v;
-        target.classList.add('vid-press');
-
-        function press()   { target.classList.add('is-pressed'); }
-        function release() { target.classList.remove('is-pressed'); }
-        v.addEventListener('pointerdown', press);
-        ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (e) {
-          v.addEventListener(e, release);
-        });
-
-        v.addEventListener('click', function () {
-          v.currentTime = 0;
-          var p = v.play();
-          // play() rejects under autoplay policy in some states; the reset
-          // has already happened either way, so there is nothing to handle.
-          if (p && p.catch) p.catch(function () {});
-        });
-      });
-    })();
-  </script>
+  <script src="/js/video-replay.js" defer></script>
   <!-- Three primitive demos: source-recorded spring timings, shared by autoplay
        and direct interaction. Animation work stops when off screen or hidden. -->
   <script>
@@ -4922,7 +4848,7 @@ description: Use when designing or extending any screen
     // before it resolves (scrolling quickly past), which is not an error worth
     // reporting — hence the empty catch.
     (function () {
-      var vids = document.querySelectorAll('video:not([data-seq]):not([data-rot])');
+      var vids = document.querySelectorAll('video:not([data-seq], [data-rot], [data-clip-managed])');
       if (!vids.length || !('IntersectionObserver' in window)) return;
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
@@ -5119,8 +5045,6 @@ description: Use when designing or extending any screen
     }, 650);
   }
   band.addEventListener('click', restart);
-  band.addEventListener('pointerdown', function () { band.classList.add('is-pressed'); });
-  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (e) { band.addEventListener(e, function () { band.classList.remove('is-pressed'); }); });
   function loop() {
     cancelAnimationFrame(raf);
     (function frame(now) {

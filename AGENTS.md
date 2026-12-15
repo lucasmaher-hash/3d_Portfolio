@@ -4,9 +4,13 @@
 
 Portfolio images, videos, and diagrams render without hover tooltips. Use `alt` for HTML images, `aria-label` and `aria-describedby` for inline SVG, and a visible caption when readers need one. Strip SVG `<title>` elements, media `title` attributes and tooltip-only hit areas from imports.
 
+## Screen recording playback (Lucas, 2026-12-15)
+
+Use a brief fade through black when playback hands off between consecutive app recordings. Fade the recording on its own surface. Keep device frames stationary during handoffs and allow one clip or one synchronized group to play at a time. Tap and click replay use `public/js/video-replay.js`, which gives the whole phone or media group a gentle bounce on click. Reduced-motion mode skips the bounce and handoff fade.
+
 ## Mobile media corners (Lucas, 2026-12-15)
 
-Use Unify’s editorial images as the reference for standalone images and videos on the 2D portfolio, including project previews. At widths up to 860 px, the circular corner radius is 1.2% of the rendered media width. Share `public/theme/media-corners.css`. Put `.portfolio-media-width` on a container with the same content width as the media and `.portfolio-media-rounded` on the image, video or its clipping element. Wireframes, device mockups, full-bleed heroes and other UI frames follow their own component rules.
+Use Unify’s editorial images as the reference for standalone images and videos on the 2D portfolio, including project previews and the outer surface of a grouped screenshot or recording. At widths up to 860 px, the circular corner radius is 1.2% of the rendered media width. Share `public/theme/media-corners.css`. Put `.portfolio-media-width` on a container with the same content width as the media and `.portfolio-media-rounded` on the image, video or its clipping element. Wireframes, device mockups, full-bleed heroes and other UI frames follow their own component rules.
 
 ## to.morrow data status · confirmed by Lucas, 2026-10-26
 
