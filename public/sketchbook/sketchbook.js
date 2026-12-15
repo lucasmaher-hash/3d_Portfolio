@@ -120,10 +120,15 @@ function publishStack() {
 }
 const SHEET_GAP = 70 // ms at least between two sheets, so a cached load still reads as the cube building up
 const byDrawing = [...sheets].sort((a, b) => a.drawingIndex - b.drawingIndex)
+// A sheet's drawing fills ~0.8 of the paper (--paper-width). Up to 1100 px wide or at
+// 1x it is at most ~700 device px, so the 720 px stack file is enough there; wider 2x
+// screens get the 1320 px one. Same media query as the preload in sketches.html.
+// Only the aspect ratio of these files feeds the geometry, never their size.
+const smallStack = matchMedia('(max-width: 1100px), (max-resolution: 1.5dppx)').matches
 const decodeSheet = (item, priority) => {
   item.image.fetchPriority = priority
   const drawing = drawings[item.drawingIndex]
-  item.image.src = drawing.stackSrc || drawing.src
+  item.image.src = (smallStack && drawing.stackSmallSrc) || drawing.stackSrc || drawing.src
   return item.image.decode().catch(() => {})
 }
 function showSheet(item) {
