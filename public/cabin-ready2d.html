@@ -2887,17 +2887,7 @@
     @media (hover: hover) { .cr-sound:hover { background: rgba(48, 50, 56, 0.8); } }
     .cr-sound:focus-visible { outline: 2px solid var(--accent-orange); outline-offset: 3px; }
     .cr-sound svg { width: 19px; height: 19px; display: block; }
-    @media (max-width: 860px) {
-      .cr-hero { --control-size: clamp(28px, 8vw, 42px); }
-      .cr-hero .cr-sound {
-        width: var(--control-size);
-        height: var(--control-size);
-        bottom: 1.2vw;
-      }
-    }
-    @media (min-width: 641px) and (max-width: 860px) {
-      .cr-hero { --control-size: 4.9vw; }
-    }
+    @media (max-width: 860px) { .cr-hero .cr-sound { display: none; } }
     .cr-sound .ic-on, .cr-sound[data-state="on"] .ic-off { display: none; }
     .cr-sound[data-state="on"] .ic-on { display: block; }
 
@@ -3421,8 +3411,9 @@
             const mobile = compact.matches;
             const suffix = language === 'en' && !fallback ? '-en' : '';
             const source = mobile
-              ? `/videos/cabin-ready/cabin-ready-hero-preview${suffix}.mp4`
+              ? `/videos/cabin-ready/cabin-ready-preview${suffix}.mp4?v=2`
               : `/videos/cabin-ready/cabin-ready-hero-desktop${suffix}.mp4?v=5`;
+            if (mobile) video.muted = true;
             if (video.getAttribute('src') === source) return;
             if (video.getAttribute('src')) restore = {time: video.currentTime, playing: !video.paused};
             video.poster = mobile
