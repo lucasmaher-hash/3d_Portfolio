@@ -88,7 +88,7 @@
     </svg>
   </div>
 
-  <script src="/js/vendor/flubber-0.4.2.min.js"></script>
+  <script src="/js/blob-morph-rings.js"></script>
   <script>
     const SHAPES = [
       // blob1
@@ -106,13 +106,42 @@
     const MORPH_MS = 7000;
     const CYCLE_MS = MORPH_MS * SHAPES.length;
 
-    // Pre-build interpolators for each consecutive pair, wrapping back to the
-    // first shape so the loop is seamless. flubber handles paths with
-    // different command counts/orderings without snapping.
-    const interps = SHAPES.map((from, i) => {
-      const to = SHAPES[(i + 1) % SHAPES.length];
-      return flubber.interpolate(from, to, { maxSegmentLength: 4 });
-    });
+    // One interpolator per consecutive pair, wrapping back to the first shape
+    // so the loop is seamless. flubber's alignment of two outlines blocked a
+    // phone for ~4 s on every visit (15.12.2026), so its result is precomputed
+    // by scripts/build-blob-morph-rings.mjs into /js/blob-morph-rings.js and a
+    // morph is a plain blend of two point rings, as in flubber's own
+    // interpolator. If SHAPES changed without regenerating, flubber is loaded
+    // and computes them as before.
+    function shapesHash(s) {
+      let h = 5381;
+      for (let i = 0; i < s.length; i++) h = (h * 33 + s.charCodeAt(i)) >>> 0;
+      return h.toString(36);
+    }
+    function ringMorph(from, to, a, b) {
+      return function (t) {
+        if (t < 1e-4) return from;
+        if (1 - t < 1e-4) return to;
+        const pts = new Array(a.length);
+        for (let j = 0; j < a.length; j++) {
+          pts[j] = (a[j][0] + t * (b[j][0] - a[j][0])) + "," + (a[j][1] + t * (b[j][1] - a[j][1]));
+        }
+        return "M" + pts.join("L") + "Z";
+      };
+    }
+    let interps = null;
+    const rings = window.BLOB_MORPH;
+    if (rings && rings.hash === shapesHash(SHAPES.join("|"))) {
+      interps = rings.pairs.map(([a, b], i) => ringMorph(SHAPES[i], SHAPES[(i + 1) % SHAPES.length], a, b));
+    } else {
+      console.warn("blob-morph-rings.js is out of date: run node scripts/build-blob-morph-rings.mjs");
+      const lib = document.createElement("script");
+      lib.src = "/js/vendor/flubber-0.4.2.min.js";
+      lib.onload = () => {
+        interps = SHAPES.map((from, i) => flubber.interpolate(from, SHAPES[(i + 1) % SHAPES.length], { maxSegmentLength: 4 }));
+      };
+      document.head.appendChild(lib);
+    }
 
     const svgEl = document.getElementById("svg");
     const pathEl = document.getElementById("morph");
@@ -342,6 +371,7 @@
     let lastFrame = null;
     let t0 = null;
     function tick(now) {
+      if (!interps) { requestAnimationFrame(tick); return; } // flubber fallback still loading
       if (t0 === null) { t0 = now; lastFrame = now; }
       const dt = Math.min(0.1, Math.max(0, (now - lastFrame) / 1000));
       lastFrame = now;
