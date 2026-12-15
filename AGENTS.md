@@ -14,6 +14,14 @@ Portfolio images, videos, and diagrams render without hover tooltips. Use `alt` 
 
 Use a brief fade through black when playback hands off between consecutive app recordings. Fade the recording on its own surface. Keep device frames stationary during handoffs and allow one clip or one synchronized group to play at a time. Tap and click replay use `public/js/video-replay.js`, which gives the whole phone or media group a gentle bounce on click. Reduced-motion mode skips the bounce and handoff fade.
 
+## Cabin Ready seat-to-order-list clip (2026-12-15)
+
+`public/videos/cabin-ready/seat-to-order-list.mp4` (908x904, 60 fps) is Lucas's own pair of recordings. Left: seat map. Right: order list, whose cards fade in one per order until his recording takes over at master frame 1225. Every later edit runs in one pass from the local master `claude_background/cabin-ready-local/seat-to-order-list/master.mp4` (gitignored) with `scripts/cabin-ready/seat-to-order-list-edit.py`, so the clip is encoded only once. Never edit the published file again. Seat colours follow the app (`AppModel.confirmedSeats`, `SeatTint.swift`): a seat turns mint `#8FFFC7` only when all its requests are confirmed (12K), and a deleted seat returns to free-seat purple (18B). After a change, bump `?v=` and re-make the WebP poster from frame 0 with PIL (this ffmpeg has no WebP encoder).
+
+## 3D controls overlay (2026-12-15)
+
+The RESET card in `controls_open3d.html` and `controls_fullscreen3d.html` shows the nav's house icon (inline SVG, `currentColor`), not the LM logo. `controls_open3d.html` scrolls only when the frame is too short for its cards: by default it has no scrollbar.
+
 ## Mobile media corners (Lucas, 2026-12-15)
 
 Every frame that shows an image, video, wireframe or screenshot on the 2D portfolio uses an 18px corner radius at every width (Lucas 15.12.2026; it replaces the earlier 1.2%-of-width mobile rule). The value lives in `public/theme/media-corners.css` (`--portfolio-frame-radius`). Put `.portfolio-media-rounded` on the image, video or its clipping element, or list the frame class there. Exceptions: hero sections (desktop) and the hero videos and images at the top of the product pages (mobile), and device mockups, which keep the phone's shape. The to.morrow paper scan is rounded too (Lucas, 15.12.2026).
