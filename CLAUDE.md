@@ -16,7 +16,7 @@ Use a brief fade through black when playback hands off between consecutive app r
 
 ## Mobile media corners (Lucas, 2026-12-15)
 
-Use Unify’s editorial images as the reference for standalone images and videos on the 2D portfolio, including project previews and the outer surface of a grouped screenshot or recording. At widths up to 860 px, the circular corner radius is 1.2% of the rendered media width. Share `public/theme/media-corners.css`. Put `.portfolio-media-width` on a container with the same content width as the media and `.portfolio-media-rounded` on the image, video or its clipping element. Wireframes, device mockups, full-bleed heroes and other UI frames follow their own component rules.
+Every frame that shows an image, video, wireframe or screenshot on the 2D portfolio uses an 18px corner radius at every width (Lucas 15.12.2026; it replaces the earlier 1.2%-of-width mobile rule). The value lives in `public/theme/media-corners.css` (`--portfolio-frame-radius`). Put `.portfolio-media-rounded` on the image, video or its clipping element, or list the frame class there. Exceptions: hero sections (desktop) and the hero videos and images at the top of the product pages (mobile), device mockups, which keep the phone's shape, and the to.morrow paper scan (6px, waiting on Lucas).
 
 ## to.morrow data status · confirmed by Lucas, 2026-10-26
 

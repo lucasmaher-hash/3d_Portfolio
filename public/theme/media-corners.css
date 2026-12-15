@@ -1,10 +1,36 @@
-/* The radius of Unify's editorial images, measured from the media width. */
+/* One corner radius for every frame that shows an image, video, wireframe or
+   screenshot on the 2D portfolio (Lucas 15.12.2026): 18px at every width, the
+   radius of the wireflow frames on to.morrow (mobile) and Cabin Ready (desktop).
+   Hero sections keep their own edges, and device mockups keep the phone's shape.
+   Before 15.12.2026 this was 1.2% of the media width, mobile only. */
 :root {
-  --portfolio-media-radius-factor: 0.012;
-  --portfolio-media-radius: calc(100cqw * var(--portfolio-media-radius-factor));
+  --portfolio-frame-radius: 18px;
+  --portfolio-media-radius-factor: 0.012;   /* kept for old local calcs */
+  --portfolio-media-radius: var(--portfolio-frame-radius);
 }
 
 @media (max-width: 860px) {
   .portfolio-media-width { container-type: inline-size; }
-  .portfolio-media-width .portfolio-media-rounded { border-radius: var(--portfolio-media-radius); }
+}
+
+/* the frame itself */
+.portfolio-media-rounded:not(.paper--scan),
+.project-tile,
+.cr-ch :is(.cr-trio, .cr-single, .cr-collage, .cr-tabs-m, .cr-flow, .cr-pair),
+.flow-band,
+.v1-canvas,
+.home-previews {
+  border-radius: var(--portfolio-frame-radius) !important;
+}
+
+/* what sits inside it follows the frame, so nothing pokes out of the corners */
+.portfolio-media-rounded:not(.paper--scan) > :is(a, img, video, picture, canvas, iframe),
+.portfolio-media-rounded > :is(a, picture) > :is(img, video, picture),
+.portfolio-media-rounded > a > picture > img,
+.project-tile > :is(a, img, video, picture),
+.project-tile > a > :is(img, video, picture),
+.v1-canvas > :is(img, picture),
+.v1-canvas > picture > img,
+.home-previews > video {
+  border-radius: var(--portfolio-frame-radius) !important;
 }
