@@ -3473,7 +3473,7 @@
         </div>
         <div class="meta-tile">
           <div class="meta-label" data-i18n="label-team">Team</div>
-          <div class="meta-inset" data-i18n-html="cr-val-team">Florian Hartmannsgruber,<br>Stefan, Jonas,<br>Lucas Maher</div>
+          <div class="meta-inset" data-i18n-html="cr-val-team">Florian Hartmannsgruber,<br>Stefan Singer,<br>Jonas Zinnbauer,<br>Lucas Maher</div>
         </div>
         <div class="meta-tile">
           <div class="meta-label" data-i18n="label-skills">Tools</div>
@@ -4060,7 +4060,7 @@
         "cr-ov-lead": "Cabin Ready is an app for cabin mechanics who replace dirty or damaged seat covers between flights. It replaces handwritten part numbers and tally sheets with one shared digital list, connecting the crew inside the cabin directly with the Cabin Taxi so replacement covers can be requested and restocked without paper.",
         "cr-val-timeline": "27 Nov–14 Dec 2026",
         "cr-val-role": "Interviewing, user testing,<br>interaction, app design",
-        "cr-val-team": "Florian Hartmannsgruber,<br>Stefan, Jonas,<br>Lucas Maher",
+        "cr-val-team": "Florian Hartmannsgruber,<br>Stefan Singer,<br>Jonas Zinnbauer,<br>Lucas Maher",
         "cr-val-skills": "Claude, Antigravity<br>GitHub, Figma<br>PocketBase, Xcode<br>Remotion",
         "cr-story-1-t": "No two seats are quite the same",
         "cr-story-1": "Lufthansa cabins use a color gradient across the rows, as shown here. That makes many seats unique. Each seat needs its own covers, and each cover has a separate part number (P/N). Most of them are not standard parts.",
@@ -4542,6 +4542,25 @@
         if (brightness === 1) clip.style.filter = '';
       }
 
+      // preload="none" keeps the page light; a clip starts loading one screen
+      // before it comes into view, and play() waits for its first frame.
+      function warm(clip) {
+        if (clip.readyState >= 2 || clip.dataset.warm) return;
+        clip.dataset.warm = '1';
+        clip.preload = 'auto';
+        clip.load();
+      }
+      // Only the first start waits. A replay seeks to 0, which briefly lowers
+      // readyState, but the clip already has frames and loadeddata never fires again.
+      function ready(clip) {
+        if (clip.readyState >= 2 || clip.dataset.loaded) return Promise.resolve();
+        warm(clip);
+        return new Promise(resolve => {
+          clip.addEventListener('loadeddata', resolve, { once: true });
+          setTimeout(resolve, 4000);
+        });
+      }
+
       async function switchClip() {
         if (transitioning) return;
         transitioning = true;
@@ -4563,8 +4582,12 @@
           // Use the latest visible clip if the reader scrolled during the fade.
           active = requested;
           if (active) {
-            if (restart === active) active.currentTime = 0;
-            active.play().catch(() => {});
+            const clip = active;
+            if (restart === clip) clip.currentTime = 0;
+            // Safari hides the poster as soon as play() runs and shows black
+            // until the first frame arrives. Start only once a frame is there.
+            await ready(clip);
+            if (active === clip && requested === clip) clip.play().catch(() => {});
           }
           restart = null;
 
@@ -4595,10 +4618,16 @@
         pick();
       }, { threshold: Array.from({ length: 21 }, (_, i) => i / 20) });
 
+      const warmer = new IntersectionObserver(entries => {
+        entries.forEach(entry => { if (entry.isIntersecting) warm(bySection.get(entry.target)); });
+      }, { rootMargin: '100% 0px' });
+
       bySection.forEach((clip, section) => {
         clip.autoplay = false;
         clip.pause();
         observer.observe(section);
+        warmer.observe(section);
+        clip.addEventListener('loadeddata', () => { clip.dataset.loaded = '1'; }, { once: true });
         clip.addEventListener('click', () => {
           requested = restart = clip;
           void switchClip();
