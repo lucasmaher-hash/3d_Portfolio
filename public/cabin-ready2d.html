@@ -2818,7 +2818,7 @@
        only the facts grid (.meta-inset) keeps its recessed look. */
 
     :root {
-      --accent-orange: #B3C3FF; /* Cabin Ready app blue (Theme.swift primary/accent, dark), shared with the nav frame. Lucas 15.12.: replaces LavColor.lavendel #9EA0F1 */
+      --accent-orange: #95A4DE; /* Cabin Ready accent, picked by Lucas 15.12.2026 (was app blue #B3C3FF); the nav logo follows it */
       --cr-ink: color-mix(in srgb, var(--accent-orange) 50%, #100E27);
       --mobile-accent-ink: var(--cr-ink);
     }
@@ -4467,8 +4467,5 @@
       });
     })();
   </script>
-<script>/* Local-only authoring tuners (Lucas 15.12.2026): files in /js/dev/ are not in git and never deployed. */
-  if (/^(localhost|127\.0\.0\.1|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(location.hostname)) { const s = document.createElement('script'); s.src = '/js/dev/accent-tuner.js'; document.body.append(s); }
-</script>
 </body>
 </html>
