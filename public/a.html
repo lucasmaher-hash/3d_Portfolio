@@ -420,31 +420,13 @@
       transition: transform 150ms ease, background-color 150ms ease;
     }
 
-    /* Endpoint of the fluid shrink above: padding is already 0 by here via
-       the clamp(), but the page-wrapper's own border/margin need an explicit
-       cut — a 1px border can't fade gradually, so it's removed outright at
-       the exact width the padding hits zero, which reads as continuous. */
     @media (max-width: 860px) {
       html, body { padding: 0; }
       .page-wrapper {
-        /* 3px BOTTOM margin, and it is load-bearing — not spacing.
-           With a flat `margin: 0` this element's border-bottom is the final
-           painted row of the entire document, with nothing below it. Page
-           heights are fractional, so the last sub-pixel of that 1px border
-           falls outside the scrollable area and the line renders clipped —
-           visibly thinner than the matching border-top, or missing. Chrome
-           happens to snap it to a clean device-pixel band so it never shows
-           there; WebKit is under no obligation to, and on iOS Safari it reads
-           as cut off. (There is also a JS pixel-snapper near the end of this
-           file that grew padding-bottom to chase the same problem; it was not
-           enough on a real device, because the border was still the last row.)
-           Three real pixels underneath means no rounding can push any part of
-           the border out. Invisible: the page background and the card interior
-           are both --bg-surface, so the spacer just reads as the page edge.
-           Left/right stay flush so the card is still edge-to-edge. */
-        margin: 0 0 3px;
+        margin: 0;
         border-left: none;
         border-right: none;
+        border-bottom: none;
       }
     }
 
@@ -1393,7 +1375,6 @@
     <div class="footer-section">
       <button type="button" class="footer-logo" id="scroll-top-btn" aria-label="Back to top"><span class="logo-mark" aria-hidden="true"></span></button>
       <nav class="footer-links" aria-label="Contact">
-        <a href="https://www.instagram.com/lucas.maher.visuals" target="_blank" rel="noopener">Instagram</a>
         <a href="https://www.linkedin.com/in/lucas-maher-5b53163bb/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="#" id="footer-email-link" data-i18n="footer-email">Email</a>
       </nav>

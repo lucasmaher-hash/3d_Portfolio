@@ -2872,9 +2872,11 @@
     }
     /* Desktop trims only the extra headroom above the navigation. */
     @media (min-width: 861px) { .morrow-devices.cr-hero { --cr-hero-height: 1076; } }
-    @media (max-width: 640px) { .morrow-devices.cr-hero { --cr-hero-height: 1288; } }
-    /* On phones the bar ends at 80px. Keep roughly 24px of page background beneath it. */
-    @media (max-width: 860px) { .morrow-devices.cr-hero { margin-top: 104px; } }
+    /* The preview cut fills the mobile hero below the navigation. */
+    @media (max-width: 860px) {
+      .morrow-devices.cr-hero { aspect-ratio: 3 / 2; margin-top: 104px; }
+      .cr-hero .hero-promo { inset: 0; width: 100%; }
+    }
     .cr-media { position: relative; }
     .cr-sound {
       position: absolute; right: clamp(10px, 1.6vw, 20px); bottom: clamp(10px, 1.6vw, 20px);
@@ -3404,16 +3406,21 @@
       </video>
       <script>
         (function (video) {
-          const compact = matchMedia('(max-width: 640px)');
+          const compact = matchMedia('(max-width: 860px)');
           let language = localStorage.getItem('lang') === 'en' ? 'en' : 'de';
           let fallback = false;
           let restore = null;
           function select() {
-            const size = compact.matches ? 'mobile' : 'desktop';
+            const mobile = compact.matches;
             const suffix = language === 'en' && !fallback ? '-en' : '';
-            const source = `/videos/cabin-ready/cabin-ready-hero-${size}${suffix}.mp4?v=5`;
+            const source = mobile
+              ? `/videos/cabin-ready/cabin-ready-hero-preview${suffix}.mp4`
+              : `/videos/cabin-ready/cabin-ready-hero-desktop${suffix}.mp4?v=5`;
             if (video.getAttribute('src') === source) return;
             if (video.getAttribute('src')) restore = {time: video.currentTime, playing: !video.paused};
+            video.poster = mobile
+              ? '/images/cabin-ready/trailer-poster-preview.webp'
+              : '/images/cabin-ready/trailer-poster-hero.webp';
             video.src = source;
           }
           video.addEventListener('loadedmetadata', () => {
