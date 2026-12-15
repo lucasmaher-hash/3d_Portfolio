@@ -374,7 +374,7 @@
       will-change: transform;
     }
 
-    .spin img { width: 100%; height: auto; display: block; }
+    .spin video { width: 100%; height: auto; display: block; }
 
     /* Process stills — constrained + staggered, caption below image,
        natural aspect ratio (no crop) */
@@ -1117,13 +1117,13 @@
 
       <!-- Sticky scroll-spin: machine starts centred + spins a full turn while
            pinned, then slides to the right as the caption fades in on the left.
-           The pinned end-state = machine right / text left. See initSpin below. -->
+           The turntable plays only while visible. -->
       <section class="spin-scrolly" id="spin-scrolly" style="margin-top: clamp(40px, 6vw, 80px);">
         <div class="spin-sticky">
           <div class="spin-stage">
             <p class="spin-copy guide-text" id="spin-copy" data-i18n-html="process-1">How the machine came together — from the first rough shape to the finished build.</p>
             <div class="spin" id="spin">
-              <img id="spin-img" src="/images/cybercoffee/spin/frame_001.webp" alt="Cybercoffee machine — rotating render" />
+              <video src="/videos/kaffeemaschine/turntable.mp4" poster="/images/cybercoffee/spin/frame_001.webp" width="640" height="620" loop muted playsinline preload="none" data-viewport-video="motion" aria-label="Cybercoffee machine rotating"></video>
             </div>
           </div>
         </div>
@@ -1132,14 +1132,14 @@
       <div class="process-steps" style="margin-top: clamp(40px, 6vw, 80px);">
         <div class="process-shot shift-left">
           <div class="guide-media portfolio-media-width">
-            <img class="portfolio-media-rounded" src="/images/cybercoffee/03_low_hero_egg_focus.webp" alt="Cybercoffee machine — low hero, egg in focus" />
+            <img width="1578" height="1262" decoding="async" loading="lazy" class="portfolio-media-rounded" src="/images/cybercoffee/03_low_hero_egg_focus.webp" alt="Cybercoffee machine — low hero, egg in focus" />
           </div>
           <p class="guide-text" data-i18n-html="process-2">Materials stay deliberately minimal: brushed aluminium for the body, white plastic for the buttons and handles, with a hint of red on the interface controls to match the display's own black-and-red palette.</p>
         </div>
 
         <div class="process-shot shift-right">
           <div class="guide-media portfolio-media-width">
-            <img class="portfolio-media-rounded" src="/images/cybercoffee/07_custom_view.webp" alt="Cybercoffee machine — custom angle render" />
+            <img width="1446" height="1157" decoding="async" loading="lazy" class="portfolio-media-rounded" src="/images/cybercoffee/07_custom_view.webp" alt="Cybercoffee machine — custom angle render" />
           </div>
           <p class="guide-text" data-i18n-html="process-3">Every one of the six side buttons maps to a single dedicated action — the whole point was to design out arrow keys and confirm presses entirely, so each click simply moves you to what's next.</p>
         </div>
@@ -1159,7 +1159,7 @@
           <div class="machine-frame-wrap">
             <iframe src="/kaffeemaschine/kaffeemaschine.html" aria-label="Cybercoffee" loading="lazy" allowtransparency="true"></iframe>
             <div class="machine-overlay" id="machine-overlay">
-              <img class="machine-overlay-img" src="/images/cybercoffee/machine-overlay.webp" alt="" aria-hidden="true">
+              <img width="960" height="1332" decoding="async" loading="lazy" class="machine-overlay-img" src="/images/cybercoffee/machine-overlay.webp" alt="" aria-hidden="true">
               <button class="machine-overlay-btn"><span style="font-size: 1.6em; line-height: 1;">[</span><span style="position: relative; top: -5px;" data-i18n="machine-click"> click me </span><span style="font-size: 1.6em; line-height: 1;">]</span></button>
             </div>
           </div>
@@ -1313,32 +1313,6 @@
       lastScrollY = y;
     });
 
-    // ── Free-running spin (design-process render) ────────────────
-    // The 56 turntable frames play on their own clock, one full turn every
-    // TURN_MS, whether or not the page is scrolled. Runs only while on screen.
-    (function initSpin() {
-      const scrolly = document.getElementById('spin-scrolly');
-      const spinImg = document.getElementById('spin-img');
-      if (!scrolly || !spinImg) return;
-
-      const COUNT = 56, TURN_MS = 3500;
-      const src = i => `/images/cybercoffee/spin/frame_${String(i + 1).padStart(3, '0')}.webp`;
-      for (let i = 0; i < COUNT; i++) { const im = new Image(); im.src = src(i); }
-
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-      let raf = 0, t0 = 0, current = -1;
-      function frame(now) {
-        const idx = Math.floor((((now - t0) % TURN_MS) / TURN_MS) * COUNT);
-        if (idx !== current) { current = idx; spinImg.src = src(idx); }
-        raf = requestAnimationFrame(frame);
-      }
-      new IntersectionObserver(entries => {
-        if (entries[0].isIntersecting) { if (!raf) { t0 = performance.now(); raf = requestAnimationFrame(frame); } }
-        else { cancelAnimationFrame(raf); raf = 0; }
-      }, { threshold: 0.05 }).observe(scrolly);
-    })();
-
     // ── i18n ─────────────────────────────────────────────────────
     const TRANSLATIONS = {
       en: {
@@ -1444,5 +1418,6 @@
     })();
   </script>
 
+  <script src="/js/viewport-media.js" defer></script>
 </body>
 </html>

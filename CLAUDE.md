@@ -1,5 +1,11 @@
 # CLAUDE.md
 
+## Portfolio media loading (2026-12-15)
+
+Homepage tiles use `public/js/project-previews.js`. Keep each Play/Pause button separate from the project link. Supply a poster, attach the video source when its tile is selected in the viewport, and allow a direct tap when the browser blocks autoplay. Preserve playback position and use lightweight exports for preview tiles.
+
+Below-the-fold recordings use `preload="none"` and start in view. Follow existing project playback for coordinated clips and use `public/js/viewport-media.js` for independent loops. Export decorative static collages as one responsive WebP per layout, keep their editable sources, and describe each composition accessibly. Check full-size media against its source before replacing files.
+
 ## Media hover labels (Lucas, 2026-12-15)
 
 Portfolio images, videos, and diagrams render without hover tooltips. Use `alt` for HTML images, `aria-label` and `aria-describedby` for inline SVG, and a visible caption when readers need one. Strip SVG `<title>` elements, media `title` attributes and tooltip-only hit areas from imports.

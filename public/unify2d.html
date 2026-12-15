@@ -1192,11 +1192,9 @@
       background: #90A4BD;
     }
     .v1-collage-img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-    .v1-handoff { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
     /* a bare Figma frame (no phone): 28% of the canvas wide, its own shape;
        the exports' square corners were cut to the frames' own rounding
        (alpha mask, r 89 of 1408/1472 at 4x) when they were saved */
-    .v1-card { position: absolute; width: 28%; height: auto; display: block; }
     /* no drop shadow under the frames: they sit flat on the solid canvas (Lucas, 2026-10-06) */
 
     /* Pie chart: pure CSS via conic-gradient, no canvas. Stops are hardcoded
@@ -1688,7 +1686,6 @@
 
     /* ── Phone-only refinements (2026-10-08, Lucas). Everything here is inside
        one ≤640px block, last in the sheet, so desktop is untouched. ── */
-    .v1-zoom { position: absolute; inset: 0; }
     @media (max-width: 640px) {
       /* "Who's free now": a less wide picture, the two frames enlarged 25% —
          the canvas drops to 8:5 and the contents scale about the point that
@@ -1696,8 +1693,6 @@
          svg keeps its own 100 x 56.25 box (otherwise its viewBox would
          letterbox into the taller canvas and drift off the button). */
       .v1-scene--idea .v1-canvas { aspect-ratio: 8 / 5; }
-      .v1-scene--idea .v1-zoom { transform: translate(-10cqw, -3.4cqw) scale(1.25); transform-origin: 0 0; }
-      .v1-scene--idea .v1-handoff { inset: 0 auto auto 0; height: 56.25cqw; }
 
       /* Problem findings and the home-screen text run the full column width,
          like every other block (no extra side inset on a phone) */
@@ -2000,20 +1995,7 @@
            scales like an image. -->
       <div class="v1-scene v1-scene--idea" role="img" data-i18n-aria="a-v1idea" aria-label="The v1 design: the Connect now card, showing who is free from 11:30 till 12:00, with its open Timetable button ringed, and an arrow to the day's timetable, where the Break from 11:30 to 12:00 lists the same friends, followed by the evening's Book Club.">
         <div class="v1-canvas">
-          <div class="v1-zoom">
-          <img class="v1-card" src="/images/unify/v1/fig-connect.webp?v=3" alt="" style="left: 13%; top: 13.1cqw; width: 32%;" />
-          <img class="v1-card" src="/images/unify/v1/fig-timetable.webp?v=3" alt="" style="left: 55%; top: 6.9cqw;" />
-          <!-- the hand-off: a ring round "open Timetable" and an arrow curving
-               from the ring into the timetable it opens (the cursor that clicked
-               it was removed 2026-10-06, Lucas).
-               One SVG over the whole canvas, in canvas units (viewBox 100 x
-               56.25 = the 16:9 canvas), so it scales with the picture. -->
-          <svg class="v1-handoff" viewBox="0 0 100 56.25" aria-hidden="true">
-            <rect x="28.85" y="38.06" width="15.28" height="3.9" rx="1.95" fill="none" stroke="#FF88C8" stroke-width=".42"/>
-            <path d="M44.6 40 C 50.2 40, 49.6 28, 54.1 28" fill="none" stroke="#FF88C8" stroke-width=".42" stroke-linecap="round"/>
-            <path d="M52.9 26.9 L54.2 28 L52.9 29.1" fill="none" stroke="#FF88C8" stroke-width=".42" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          </div>
+          <picture><source media="(max-width: 640px)" srcset="/images/unify/unify-overlap-mobile.webp" width="1059" height="666" /><img class="v1-collage-img" src="/images/unify/unify-overlap-desktop.webp" width="1796" height="1012" loading="lazy" decoding="async" alt="" /></picture>
         </div>
       </div>
 
@@ -2050,7 +2032,7 @@
              components and panels (file "unify", page "design old", frame
              "v1 collage (website)" 977:2543, 1600x900 = 16:9), texts corrected
              there, exported at 2x. Re-export that frame after any change. -->
-        <div class="v1-canvas"><img class="v1-collage-img" src="/images/unify/v1/v1-collage.webp?v=4" alt="" /></div>
+        <div class="v1-canvas"><img width="3200" height="1800" decoding="async" loading="lazy" class="v1-collage-img" src="/images/unify/v1/v1-collage.webp?v=4" alt="" /></div>
       </div>
 
       <h3 class="cs-sub" data-i18n-html="sub-tool">It felt like a tool</h3>
@@ -2097,9 +2079,8 @@
             <div class="scrolly-vid is-active" data-step="timetable">
               <div class="phone-shot">
                 <div class="phone-shot-screen">
-                  <video class="phone-shot-video" autoplay loop muted playsinline data-vid="timetable">
-                    <source src="/videos/unify/timetable_screen.mov" type="video/quicktime" />
-                    <source src="/videos/unify/timetable_screen.mov" type="video/mp4" />
+                  <video class="phone-shot-video" loop muted playsinline preload="none" data-viewport-video="step" data-vid="timetable" poster="/videos/unify/timetable_screen-poster.webp">
+                    <source src="/videos/unify/timetable_screen.mp4" type="video/mp4" />
                   </video>
                 </div>
                 <img class="phone-shot-frame" src="/images/unify/iphone-17-frame.png" alt="" />
@@ -2108,9 +2089,8 @@
             <div class="scrolly-vid" data-step="socials">
               <div class="phone-shot">
                 <div class="phone-shot-screen">
-                  <video class="phone-shot-video" autoplay loop muted playsinline data-vid="socials">
-                    <source src="/videos/unify/socials_screen.mov" type="video/quicktime" />
-                    <source src="/videos/unify/socials_screen.mov" type="video/mp4" />
+                  <video class="phone-shot-video" loop muted playsinline preload="none" data-viewport-video="step" data-vid="socials" poster="/videos/unify/socials_screen-poster.webp">
+                    <source src="/videos/unify/socials_screen.mp4" type="video/mp4" />
                   </video>
                 </div>
                 <img class="phone-shot-frame" src="/images/unify/iphone-17-frame.png" alt="" />
@@ -2141,9 +2121,8 @@
             <div class="scrolly-vid is-active" data-step="friends">
               <div class="phone-shot">
                 <div class="phone-shot-screen">
-                  <video class="phone-shot-video" autoplay loop muted playsinline data-vid="map-friends">
-                    <source src="/videos/unify/map-friends_screen.mov" type="video/quicktime" />
-                    <source src="/videos/unify/map-friends_screen.mov" type="video/mp4" />
+                  <video class="phone-shot-video" loop muted playsinline preload="none" data-viewport-video="step" data-vid="map-friends" poster="/videos/unify/map-friends_screen-poster.webp">
+                    <source src="/videos/unify/map-friends_screen.mp4" type="video/mp4" />
                   </video>
                 </div>
                 <img class="phone-shot-frame" src="/images/unify/iphone-17-frame.png" alt="" />
@@ -2152,9 +2131,8 @@
             <div class="scrolly-vid" data-step="courses">
               <div class="phone-shot">
                 <div class="phone-shot-screen">
-                  <video class="phone-shot-video" autoplay loop muted playsinline data-vid="map-courses">
-                    <source src="/videos/unify/map-courses_screen.mov" type="video/quicktime" />
-                    <source src="/videos/unify/map-courses_screen.mov" type="video/mp4" />
+                  <video class="phone-shot-video" loop muted playsinline preload="none" data-viewport-video="step" data-vid="map-courses" poster="/videos/unify/map-courses_screen-poster.webp">
+                    <source src="/videos/unify/map-courses_screen.mp4" type="video/mp4" />
                   </video>
                 </div>
                 <img class="phone-shot-frame" src="/images/unify/iphone-17-frame.png" alt="" />
@@ -2189,7 +2167,7 @@
              layouts, one file each). To change the cards: put the three iframes back
              in here, edit home.html, re-record, re-encode, bump ?v=. Always playing,
              never clickable. -->
-        <video class="home-previews-video portfolio-media-rounded" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true">
+        <video class="home-previews-video portfolio-media-rounded" muted loop playsinline preload="none" data-viewport-video disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true">
           <source src="/videos/unify/home-previews.mp4?v=20261019" type="video/mp4" media="(min-width: 641px)">
           <source src="/videos/unify/home-previews-mobile.mp4?v=20261019" type="video/mp4">
         </video>
@@ -2820,39 +2798,18 @@
       const stacked = window.matchMedia('(max-width: 860px)');
 
       function showAll() {
-        vids.forEach(v => {
-          v.classList.add('is-active');
-          const video = v.querySelector('video');
-          if (video) video.play().catch(() => {});
-        });
+        vids.forEach(v => v.classList.add('is-active'));
         panels.forEach(p => p.classList.add('is-active'));
-        current = null;   // so a resize back up to desktop re-applies step 1
+        current = null;
       }
 
       function setActive(step) {
         if (step === current) return;
         current = step;
-        vids.forEach(v => {
-          const on = v.dataset.step === step;
-          v.classList.toggle('is-active', on);
-          const video = v.querySelector('video');
-          if (video) {
-            if (on) { video.play().catch(() => {}); }
-            else { video.pause(); }
-          }
-        });
+        vids.forEach(v => v.classList.toggle('is-active', v.dataset.step === step));
         panels.forEach(p => p.classList.toggle('is-active', p.dataset.step === step));
       }
 
-      // pause whichever video isn't active on load (desktop only — see `stacked`)
-      if (!stacked.matches) {
-        vids.forEach(v => {
-          if (!v.classList.contains('is-active')) {
-            const video = v.querySelector('video');
-            if (video) video.pause();
-          }
-        });
-      }
       function metrics() {
         const rect = scrolly.getBoundingClientRect();
         const top = rect.top + window.scrollY;
@@ -3350,5 +3307,6 @@
       if ('ResizeObserver' in window) new ResizeObserver(fit).observe(sec);
     })();
   </script>
+  <script src="/js/viewport-media.js" defer></script>
 </body>
 </html>

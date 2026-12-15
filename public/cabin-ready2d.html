@@ -831,7 +831,7 @@
     .ph2--phone { aspect-ratio: 9 / 19; width: min(100%, 220px); margin-inline: auto; }
     .ph2--wide { aspect-ratio: 16 / 9; }
     .ph2--quote { align-items: flex-start; text-align: left; justify-content: center; }
-    .win-frame { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: 20px; overflow: hidden; margin-top: var(--block-gap); box-shadow: var(--shadow-pressed); }
+    .win-frame { border-radius: 20px; overflow: hidden; margin-top: var(--block-gap); }
     /* Motion graphic in "Das Problem": 30 tasks glide into a Today list (Remotion video, all widths). */
     .todo-frame { border-radius: 14px; overflow: hidden; background: #9aa0ad; line-height: 0; }
     .todo-demo { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #9aa0ad; }
@@ -885,9 +885,8 @@
         linear-gradient(var(--g), var(--g)) 50% 36px / 4px 48px no-repeat; }
     .big-statement { text-align: center; margin: 0 0 clamp(40px, 7vw, 96px); font-family: 'OCR-A-BT', monospace; font-size-adjust: none; font-weight: 400; font-size: clamp(20px, 3.4vw, 48px); line-height: 1.1; letter-spacing: -0.02em; -webkit-text-stroke: 0.04em currentColor; color: var(--text-primary); }
     @media (max-width: 640px) { .win-quotes::after { display: none; } }
-    .win-frame { background: #000080 url(/images/to.morrow/win-bg.webp) center 58% / cover no-repeat; box-shadow: none; grid-template-columns: repeat(3, auto); justify-content: center; column-gap: clamp(6px, 1.3vw, 19px); }
-    .win-cell { display: flex; justify-content: center; padding: clamp(14px, 3vw, 40px) 0; }
-    .win-cell img { width: min(234px, 24vw); height: auto; display: block; filter: drop-shadow(0 10px 16px rgba(40, 40, 90, 0.22)); }
+    .win-frame { display: block; box-shadow: none; }
+    .win-frame img { display: block; width: 100%; height: auto; }
     .win-quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); }
     .win-quotes blockquote { margin: 0; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: clamp(18px, 2.4vw, 32px) clamp(16px, 2.4vw, 32px); background: rgba(0, 0, 0, 0.06); border-left: 5px solid #111; font-family: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace; font-size-adjust: none; }
     .win-quotes p { margin: 0; font-size: clamp(12.5px, 1.15vw, 15.5px); line-height: 1.6; color: #111; }
@@ -3253,24 +3252,9 @@
     /* Layout from Lucas' Figma frame (14.12.): free placement in a 1426 x 789 panel, values in percent of the panel */
     .cr-ch .cr-collage { position: relative; aspect-ratio: 1426 / 789; margin: 0; background: #F7F7F7; border-radius: 18px; }
     /* inner layer keeps the 1426 x 789 layout; on phones the frame is narrower and crops it left and right (Lucas 14.12.) */
-    .cr-ch .cr-collage .cc-in { position: absolute; top: 0; left: 50%; height: 100%; aspect-ratio: 1426 / 789; transform: translateX(-50%); }
-    @media (max-width: 640px) { .cr-ch .cr-collage { aspect-ratio: 1612 / 972; overflow: hidden; } }
-    .cr-ch .cr-collage img { position: absolute; display: block; height: auto; }
-    /* Red rings that point at a detail (Lucas 14.12.). The ring is an SVG over the cut-out in image pixels,
-       so it stays on its spot in the free collage and in the stacked phone layout. */
-    .cr-ch .cr-collage .cc-wrap { position: absolute; display: block; }
-    .cr-ch .cr-collage .cc-wrap img { position: static; width: 100%; }
-    .cr-ch .cc-mark { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-    .cr-ch .cc-mark > *, .cr-ch .cc-links :is(line, path) { stroke-linejoin: round; stroke-linecap: round; fill: none; stroke: #E5372C; stroke-width: 3px; vector-effect: non-scaling-stroke; }
-    .cr-ch .cc-links { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 1; }
-    @media (max-width: 640px) { .cr-ch .cc-mark > *, .cr-ch .cc-links :is(line, path) { stroke-width: 1.75px; } }   /* collage is small on phones, 3 px rings would cover the details */
-    .cr-ch .cc-taxi { left: 27.460%; top: 9.762%; width: 21.512%; }
-    .cr-ch .cc-online { left: 58.666%; top: 16.987%; width: 23.385%; }
-    .cr-ch .cc-list { left: 33.210%; top: 35.238%; width: 22.257%; }
-    .cr-ch .cc-badge { left: 65.819%; top: 38.280%; width: 26.988%; }
-    .cr-ch .cc-confirm { left: 7.193%; top: 42.589%; width: 22.693%; }
-    .cr-ch .cc-gcard { left: 35.748%; top: 59.419%; width: 19.718%; }   /* 14.12.: Rand ringsum 30 px wie der Abstand zwischen den Karten (Lucas), rechte Kante bündig wie vorher */
-    .cr-ch .cc-gsheet { left: 58.666%; top: 53.996%; width: 20.687%; }
+    @media (max-width: 640px) { .cr-ch .cr-collage { aspect-ratio: 1612 / 972; } }
+    .cr-ch .cr-collage { overflow: hidden; }
+    .cr-ch .cr-collage img { display: block; width: 100%; height: 100%; object-fit: cover; }
     .cr-ch .cr-det-list { margin: 0; padding-left: 1.15em; display: grid; gap: 10px; }
     .cr-ch .cr-det-list :is(strong, b) { font-weight: 600; color: var(--text-primary); }
 
@@ -3415,34 +3399,42 @@
       <video class="hero-promo" loop muted playsinline preload="auto" width="1920" height="1132" data-nopress
              poster="/images/cabin-ready/trailer-poster-hero.webp"
              aria-label="Trailer: the number on a washed-out label is barely legible. The cover is ordered with a tap in the app, and at the Cabin Taxi someone pulls it at the same time." data-i18n-aria="cr-hero-aria">
-        <source media="(max-width: 640px)" src="/videos/cabin-ready/cabin-ready-hero-mobile.mp4?v=4" type="video/mp4" />
-        <source src="/videos/cabin-ready/cabin-ready-hero-desktop.mp4?v=4" type="video/mp4" />
       </video>
       <script>
-        // Trailer in the selected language (Lucas 14.12.2026): German files plain, English files end in -en.
-        // Follows the de/en toggle live and keeps the position, so switching does not restart the film.
-        (function (v) {
-          var cur = null;
-          function srcFor(s, l) { return s.replace(/cabin-ready-hero-(desktop|mobile)(-en)?\.mp4/, 'cabin-ready-hero-$1' + (l === 'en' ? '-en' : '') + '.mp4'); }
-          function set(l) {
-            l = l === 'en' ? 'en' : 'de';
-            if (l === cur) return;
-            var first = cur === null; cur = l;
-            var t = v.currentTime, playing = !v.paused;
-            v.querySelectorAll('source').forEach(function (s) { s.setAttribute('src', srcFor(s.getAttribute('src'), l)); });
-            v.load();
-            if (first) return;
-            v.addEventListener('loadedmetadata', function once() {
-              v.removeEventListener('loadedmetadata', once);
-              try { v.currentTime = t; } catch (e) {}
-              if (playing) v.play().catch(function () {});
-            });
+        (function (video) {
+          const compact = matchMedia('(max-width: 640px)');
+          let language = localStorage.getItem('lang') === 'en' ? 'en' : 'de';
+          let fallback = false;
+          let restore = null;
+          function select() {
+            const size = compact.matches ? 'mobile' : 'desktop';
+            const suffix = language === 'en' && !fallback ? '-en' : '';
+            const source = `/videos/cabin-ready/cabin-ready-hero-${size}${suffix}.mp4?v=5`;
+            if (video.getAttribute('src') === source) return;
+            if (video.getAttribute('src')) restore = {time: video.currentTime, playing: !video.paused};
+            video.src = source;
           }
-          // English file missing: fall back to German instead of a blank hero
-          v.querySelectorAll('source').forEach(function (s) { s.addEventListener('error', function () { if (cur === 'en' && s === v.querySelectorAll('source')[v.querySelectorAll('source').length - 1]) set('de'); }); });
-          var l0 = 'de'; try { l0 = localStorage.getItem('lang') || 'de'; } catch (e) {}
-          set(l0);
-          window.addEventListener('message', function (e) { if (e.data && e.data.type === 'lang-change') set(e.data.lang); });
+          video.addEventListener('loadedmetadata', () => {
+            if (!restore) return;
+            const {time, playing} = restore;
+            restore = null;
+            if (time > 0 && time < video.duration) video.currentTime = time;
+            if (playing && video.getBoundingClientRect().bottom > 0) video.play().catch(() => {});
+          });
+          video.addEventListener('error', () => {
+            if (language === 'en' && !fallback) {
+              fallback = true;
+              select();
+            }
+          });
+          window.addEventListener('message', event => {
+            if (event.origin !== location.origin || event.data?.type !== 'lang-change') return;
+            language = event.data.lang === 'en' ? 'en' : 'de';
+            fallback = false;
+            select();
+          });
+          compact.addEventListener('change', select);
+          select();
         })(document.currentScript.previousElementSibling);
       </script>
       <button class="cr-sound" type="button" data-state="off" aria-label="Sound on">
@@ -3718,17 +3710,7 @@
       <!-- smaller changes: collage of crops (Hanwha quote wall layout, Lucas 13.12.) -->
       <div class="cr-block cr-dec">
         <h3 class="editorial-head cr-dec-title" data-i18n="cr-det-title">Details that support the workflow</h3>
-        <div class="cr-collage"><div class="cc-in">
-          <!-- Lucas' Figma layout 14.12. (wireframes, node 191:9, panel 1426 x 789), cut from full simulator screenshots -->
-          <svg class="cc-links" viewBox="0 0 1426 789" aria-hidden="true"><path d="M622.4 157.6 H730.2 C744.5 157.6 756.2 169.3 756.2 183.6 V296.9"/><path d="M815.9 541.5 V483.3 C815.9 469.0 827.6 457.3 841.9 457.3 H1033.2 M1024.2 462.3 L1033.2 457.3 L1024.2 452.3"/><path d="M784.1 555.0 C815.9 555.0 815.9 528.0 847.8 528.0 M838.8 533.0 L847.8 528.0 L838.8 523.0"/></svg>
-          <span class="cc-taxi cc-wrap"><img src="/images/cabin-ready/det3-taxi.webp?v=2" width="1142" height="655" loading="lazy" alt="Top of the Taxi return sheet, 3 covers from 1 aircraft, with the button Für Excel kopieren." data-i18n-alt="cr-det-taxi-alt" /><svg class="cc-mark" viewBox="0 0 1142 655" aria-hidden="true"><ellipse cx="573" cy="300" rx="275" ry="74"/></svg></span>
-          <span class="cc-online cc-wrap"><img src="/images/cabin-ready/det3-online.webp?v=1" width="1165" height="392" loading="lazy" alt="Aircraft header D-AIXL A350-900 with the green tag 2 online." data-i18n-alt="cr-det-online-alt" /><svg class="cc-mark" viewBox="0 0 1165 392" aria-hidden="true"><ellipse cx="1017" cy="117" rx="146" ry="60"/></svg></span>
-          <span class="cc-list cc-wrap"><img src="/images/cabin-ready/det3-list.webp?v=1" width="1188" height="494" loading="lazy" alt="Open order card Backrest 4K with a copy icon in the top right." data-i18n-alt="cr-det-list-alt" /><svg class="cc-mark" viewBox="0 0 1188 494" aria-hidden="true"><ellipse cx="1058" cy="132" rx="50" ry="50"/></svg></span>
-          <span class="cc-badge cc-wrap"><img src="/images/cabin-ready/det3-badge.webp?v=2" width="1184" height="210" loading="lazy" alt="Bottom bar with the List tab active and a small badge showing 3." data-i18n-alt="cr-det-badge-alt" /><svg class="cc-mark" viewBox="0 0 1184 210" aria-hidden="true"><ellipse cx="826" cy="40" rx="44" ry="44"/></svg></span>
-          <span class="cc-confirm cc-wrap"><img src="/images/cabin-ready/det3-confirm.webp?v=1" width="1168" height="573" loading="lazy" alt="Two ticked checks above the button Rückgabe bestätigen." data-i18n-alt="cr-det-confirm-alt" /><svg class="cc-mark" viewBox="0 0 1168 573" aria-hidden="true"><ellipse cx="96" cy="170" rx="64" ry="140"/></svg></span>
-          <span class="cc-gcard cc-wrap"><img src="/images/cabin-ready/det3-gcard.webp?v=2" width="1194" height="966" loading="lazy" alt="List cards Backrest 2D and Seatcover 2D in green, both marked Bestätigt." data-i18n-alt="cr-det-gcard-alt" /><svg class="cc-mark" viewBox="0 0 1194 966" aria-hidden="true"><ellipse cx="952" cy="366" rx="200" ry="80"/></svg></span>
-          <span class="cc-gsheet cc-wrap"><img src="/images/cabin-ready/det3-gsheet.webp?v=3" width="1206" height="1169" loading="lazy" alt="Sheet for seat 2D above the seat map, Backrest and Seatcover in green, both marked Bestätigt." data-i18n-alt="cr-det-gsheet-alt" /><svg class="cc-mark" viewBox="0 0 1206 1169" aria-hidden="true"><ellipse cx="916" cy="128" rx="96" ry="96"/><ellipse cx="146" cy="417" rx="84" ry="84"/></svg></span>
-        </div></div>
+        <div class="cr-collage"><picture><source media="(max-width: 640px)" srcset="/images/cabin-ready/cabin-details-mobile.webp" width="1059" height="639" /><img src="/images/cabin-ready/cabin-details-desktop.webp" width="1796" height="994" loading="lazy" decoding="async" alt="Highlighted details of Cabin Ready: taxi return and its checkboxes, online crew count, list tab badge, copy for Excel, a confirmed order, and its matching seat and cover." /></picture></div>
         <ul class="cr-det-list editorial-copy">
           <li data-i18n-html="cr-det-0"><b>Confirmed turns green.</b> Once its covers are confirmed in the list, the seat turns green on the seat map so the whole team sees which seats are done.</li>
           <li data-i18n-html="cr-det-1"><b>Count on the List tab.</b> A badge on the tab shows how many covers are currently on the list from any screen.</li>
@@ -3746,19 +3728,19 @@
       <div class="cr-block cr-features">
         <div class="phone-feature" id="pick-aircraft" data-orientation="portrait">
           <div class="phone-feature-media"><div class="phone-device"><div class="demo-phone">
-            <video src="/videos/cabin-ready/pick-aircraft.mp4?v=4" poster="/videos/cabin-ready/pick-aircraft.webp?v=4" width="604" height="1314" data-clip-managed autoplay muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Screen recording: selecting an active aircraft, viewing its seat map, and starting a new session." data-i18n-aria="cr-app-1-aria"></video>
+            <video src="/videos/cabin-ready/pick-aircraft.mp4?v=4" poster="/videos/cabin-ready/pick-aircraft.webp?v=4" width="604" height="1314" data-clip-managed muted loop playsinline preload="none" disablepictureinpicture aria-label="Screen recording: selecting an active aircraft, viewing its seat map, and starting a new session." data-i18n-aria="cr-app-1-aria"></video>
           </div></div></div>
           <div class="phone-feature-text"><h3 class="editorial-head" data-i18n="cr-app-1-t">Pick the aircraft</h3><p class="editorial-copy" data-i18n="cr-app-1">Every job starts with the aircraft. Active sessions sit at the top, and any other aircraft in the fleet can be searched and activated.</p></div>
         </div>
         <div class="phone-feature cr-seat-orders" id="seat-to-order-list" data-orientation="portrait">
           <div class="phone-feature-text"><h3 class="editorial-head" data-i18n="cr-seat-orders-t">From seat to order list</h3><p class="editorial-copy" data-i18n="cr-seat-orders">Tap a seat to see its covers and part numbers. Ordering a cover adds it immediately to the shared list on every team member’s phone, where anyone can edit, confirm, or remove it.</p></div>
           <div class="phone-feature-media"><div class="cr-paired-device">
-            <video class="cr-paired-video" src="/videos/cabin-ready/seat-to-order-list.mp4?v=6" poster="/videos/cabin-ready/seat-to-order-list.webp?v=4" width="908" height="904" data-clip-managed autoplay muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Screen recording: seat map and order list updating side by side as covers are ordered, confirmed, changed and removed." data-i18n-aria="cr-seat-orders-aria"></video>
+            <video class="cr-paired-video" src="/videos/cabin-ready/seat-to-order-list.mp4?v=6" poster="/videos/cabin-ready/seat-to-order-list.webp?v=4" width="908" height="904" data-clip-managed muted loop playsinline preload="none" disablepictureinpicture aria-label="Screen recording: seat map and order list updating side by side as covers are ordered, confirmed, changed and removed." data-i18n-aria="cr-seat-orders-aria"></video>
           </div></div>
         </div>
         <div class="phone-feature" id="close-and-return" data-orientation="portrait">
           <div class="phone-feature-media"><div class="phone-device"><div class="demo-phone">
-            <video src="/videos/cabin-ready/close-and-return-framed.mp4" poster="/videos/cabin-ready/close-and-return-framed.webp" width="604" height="1314" data-clip-managed autoplay muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Screen recording: closing the session, reviewing the refill list, and confirming the Cabin Taxi return." data-i18n-aria="cr-app-4-aria"></video>
+            <video src="/videos/cabin-ready/close-and-return-framed.mp4" poster="/videos/cabin-ready/close-and-return-framed.webp" width="604" height="1314" data-clip-managed muted loop playsinline preload="none" disablepictureinpicture aria-label="Screen recording: closing the session, reviewing the refill list, and confirming the Cabin Taxi return." data-i18n-aria="cr-app-4-aria"></video>
           </div></div></div>
           <div class="phone-feature-text"><h3 class="editorial-head" data-i18n="cr-app-4-t">Close and return</h3><p class="editorial-copy" data-i18n="cr-app-4">Once the cabin check is done, the mechanic closes the session and walks through the Cabin Taxi return to restock the used covers.</p></div>
         </div>
@@ -4203,17 +4185,10 @@
         "cr-d6-after": "Mechanics needed to track their own orders while still seeing what the rest of the team had requested. A switch on the seat map and the list lets them move between both views.",
         "cr-det-title": "Details that support the workflow",
         "cr-det-0": "<b>Confirmed turns green.</b> Once its covers are confirmed in the list, the seat turns green on the seat map so the whole team sees which seats are done.",
-        "cr-det-gcard-alt": "List cards Backrest 2D and Seatcover 2D in green, both marked Bestätigt.",
-        "cr-det-gsheet-alt": "Sheet for seat 2D above the seat map, Backrest and Seatcover in green, both marked Bestätigt.",
         "cr-det-1": "<b>Count on the List tab.</b> A badge on the tab shows how many covers are currently on the list from any screen.",
         "cr-det-2": "<b>Who is online.</b> A tag in the top right shows how many people are working on the aircraft right now.",
         "cr-det-3": "<b>Copy for Excel where the P/Ns live.</b> Each card in the list copies its P/N with one tap, and the taxi return copies the full list for Excel.",
         "cr-det-4": "<b>Two checks before the taxi return.</b> The return only goes through once all covers are refilled and the taxi is clean and ready.",
-        "cr-det-online-alt": "Aircraft header D-AIXL A350-900 with the green tag 2 online.",
-        "cr-det-badge-alt": "Bottom bar with the List tab active and a small badge showing 3.",
-        "cr-det-list-alt": "Open order card Backrest 4K with a copy icon in the top right.",
-        "cr-det-taxi-alt": "Top of the Taxi return sheet, 3 covers from 1 aircraft, with the button Für Excel kopieren.",
-        "cr-det-confirm-alt": "Two ticked checks above the button Rückgabe bestätigen.",
         "nav-prev": "<< PREVIOUS",
         "nav-next": "NEXT >>",
         "menu-about": "About"

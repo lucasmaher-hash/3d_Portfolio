@@ -122,7 +122,8 @@ const SHEET_GAP = 70 // ms at least between two sheets, so a cached load still r
 const byDrawing = [...sheets].sort((a, b) => a.drawingIndex - b.drawingIndex)
 const decodeSheet = (item, priority) => {
   item.image.fetchPriority = priority
-  item.image.src = drawings[item.drawingIndex].src
+  const drawing = drawings[item.drawingIndex]
+  item.image.src = drawing.stackSrc || drawing.src
   return item.image.decode().catch(() => {})
 }
 function showSheet(item) {

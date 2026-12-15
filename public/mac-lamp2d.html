@@ -1294,7 +1294,7 @@
 
     <!-- Hero -->
     <div class="hero">
-      <img src="/images/mac-lamp/IMG_3729_SnapseedCopy.jpeg" alt="Mac-Lamp hero" />
+      <img src="/images/mac-lamp/IMG_3729_SnapseedCopy.webp" srcset="/images/mac-lamp/hero-960.webp 960w, /images/mac-lamp/hero-1600.webp 1600w, /images/mac-lamp/IMG_3729_SnapseedCopy.webp 2780w" sizes="(max-width: 1440px) 100vw, 1440px" alt="Mac-Lamp hero" />
     </div>
 
     <!-- Header -->
@@ -1346,7 +1346,7 @@
       <div class="process-shot shift-right portfolio-media-width">
         <h3 class="feature-title" data-i18n="process-cad-title">Modeled Around Real Hardware</h3>
         <div class="guide-media portfolio-media-rounded">
-          <img src="/images/mac-lamp/1.webp" alt="CAD render of the housing" />
+          <img width="1634" height="1116" decoding="async" loading="lazy" src="/images/mac-lamp/1.webp" alt="CAD render of the housing" />
         </div>
         <p class="guide-text" data-i18n-html="process-cad">Every part was modeled in Blender to the exact dimensions of the MacBook.</p>
       </div>
@@ -1354,7 +1354,7 @@
       <div class="process-shot shift-left portfolio-media-width" style="margin-top: clamp(72px, 11vw, 96px); margin-bottom: clamp(72px, 11vw, 96px);">
         <h3 class="feature-title" data-i18n="process-print-title">Printed to Glow</h3>
         <div class="guide-media portfolio-media-rounded">
-          <video src="/videos/mac-lamp/2.MOV" autoplay loop muted playsinline></video>
+          <video src="/videos/mac-lamp/2.mp4" poster="/videos/mac-lamp/2-poster.webp" width="1280" height="720" loop muted playsinline preload="none" data-viewport-video></video>
         </div>
         <p class="guide-text" data-i18n-html="process-print">For the 3D print I used a translucent PLA filament at 20% infill, to let as much light through as possible.</p>
       </div>
@@ -1363,16 +1363,10 @@
         <div class="lamp-scrolly-sticky">
           <div class="lamp-scrolly-media portfolio-media-width">
             <div class="lamp-scrolly-vid portfolio-media-rounded is-active" data-step="cut">
-              <video autoplay loop muted playsinline>
-                <source src="/videos/mac-lamp/3.MOV" type="video/quicktime" />
-                <source src="/videos/mac-lamp/3.MOV" type="video/mp4" />
-              </video>
+              <video src="/videos/mac-lamp/3.mp4" poster="/videos/mac-lamp/3-poster.webp" width="720" height="1280" loop muted playsinline preload="none" data-viewport-video="step"></video>
             </div>
             <div class="lamp-scrolly-vid portfolio-media-rounded" data-step="sand">
-              <video autoplay loop muted playsinline>
-                <source src="/videos/mac-lamp/4.MOV" type="video/quicktime" />
-                <source src="/videos/mac-lamp/4.MOV" type="video/mp4" />
-              </video>
+              <video src="/videos/mac-lamp/4.mp4" poster="/videos/mac-lamp/4-poster.webp" width="720" height="1280" loop muted playsinline preload="none" data-viewport-video="step"></video>
             </div>
           </div>
           <div class="lamp-scrolly-copy">
@@ -1634,24 +1628,9 @@
       function setActive(step) {
         if (step === current) return;
         current = step;
-        vids.forEach(v => {
-          const on = v.dataset.step === step;
-          v.classList.toggle('is-active', on);
-          const video = v.querySelector('video');
-          if (video) {
-            if (on) { video.play().catch(() => {}); }
-            else { video.pause(); }
-          }
-        });
+        vids.forEach(v => v.classList.toggle('is-active', v.dataset.step === step));
         panels.forEach(p => p.classList.toggle('is-active', p.dataset.step === step));
       }
-
-      vids.forEach(v => {
-        if (!v.classList.contains('is-active')) {
-          const video = v.querySelector('video');
-          if (video) video.pause();
-        }
-      });
 
       function metrics() {
         const rect = scrolly.getBoundingClientRect();
@@ -1684,13 +1663,13 @@
     })();
 
     // ── Gallery ──────────────────────────────────────────────
-    (function() {
+    function initLampGallery() {
       const ITEMS = [
-        { type: 'img',   src: '/images/mac-lamp/5.jpg', contain: true },
-        { type: 'img',   src: '/images/mac-lamp/6.jpg', contain: true },
-        { type: 'img',   src: '/images/mac-lamp/7.jpg', contain: true },
-        { type: 'img',   src: '/images/mac-lamp/8.jpg', contain: true },
-        { type: 'img',   src: '/images/mac-lamp/9.jpg', contain: true },
+        { type: 'img',   src: '/images/mac-lamp/5.jpg', phone: '/images/mac-lamp/5-mobile.webp', thumb: '/images/mac-lamp/5-thumb.webp', contain: true },
+        { type: 'img',   src: '/images/mac-lamp/6.jpg', phone: '/images/mac-lamp/6-mobile.webp', thumb: '/images/mac-lamp/6-thumb.webp', contain: true },
+        { type: 'img',   src: '/images/mac-lamp/7.jpg', phone: '/images/mac-lamp/7-mobile.webp', thumb: '/images/mac-lamp/7-thumb.webp', contain: true },
+        { type: 'img',   src: '/images/mac-lamp/8.webp', phone: '/images/mac-lamp/8-mobile.webp', thumb: '/images/mac-lamp/8-thumb.webp', contain: true },
+        { type: 'img',   src: '/images/mac-lamp/9.webp', phone: '/images/mac-lamp/9-mobile.webp', thumb: '/images/mac-lamp/9-thumb.webp', contain: true },
       ];
 
       const thumbsEl    = document.getElementById('gallery-thumbs');
@@ -1775,6 +1754,8 @@
             activeImg.style.objectFit = fit;
             activeImg.style.objectPosition = pos;
             activeImg.src = item.src;
+            activeImg.srcset = item.phone + ' 1320w, ' + item.src + ' '+ (current <= 2 ? 1968 : 1976) + 'w';
+            activeImg.sizes = '(max-width: 860px) 100vw, 988px';
           }
           mainEl.classList.remove('fading');
         }, 180);
@@ -1818,6 +1799,8 @@
       function trackImg(item, i, isClone) {
         const im = document.createElement('img');
         im.src = item.src;
+        im.srcset = item.phone + ' 1320w, ' + item.src + ' '+ (i === 0 || i === 1 || i === 2 ? 1968 : 1976) + 'w';
+        im.sizes = '100vw';
         if (isClone) { im.alt = ''; im.setAttribute('aria-hidden', 'true'); }
         else im.alt = 'Mac-Lamp ' + (i + 1);
         im.style.objectFit = item.contain ? 'contain' : 'cover';
@@ -1849,7 +1832,7 @@
           wrap.appendChild(vid);
         } else {
           const img = document.createElement('img');
-          img.src = item.src;
+          img.src = item.thumb;
           img.alt = 'Mac-Lamp ' + (i + 1);
           img.loading = 'lazy';
           wrap.appendChild(img);
@@ -2072,7 +2055,18 @@
       }, { passive: false });
 
       goTo(0, true);
-    })();
+    }
+    const gallery = document.querySelector('.gallery-layout');
+    if ('IntersectionObserver' in window) {
+      const warmGallery = new IntersectionObserver(entries => {
+        if (!entries[0].isIntersecting) return;
+        warmGallery.disconnect();
+        initLampGallery();
+      }, {rootMargin:'650px 0px'});
+      warmGallery.observe(gallery);
+    } else {
+      initLampGallery();
+    }
   </script>
   <div id="scroll-track">
     <div id="scroll-thumb">
@@ -2129,5 +2123,6 @@
 
 
   <script src="/js/video-replay.js" defer></script>
+  <script src="/js/viewport-media.js" defer></script>
 </body>
 </html>

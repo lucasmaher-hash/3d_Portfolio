@@ -111,7 +111,7 @@
       display: block;
     }
 
-    /* Phones swap in vr_hero_mobile.jpg via the <picture> in the markup, and the
+    /* Phones swap in vr_hero_mobile.webp via the <picture> in the markup, and the
        box takes that image's OWN pixel ratio so it shows uncropped — per explicit
        request ("exactly the new image's aspect ratio, no crop"). With box ratio ==
        image ratio, the cover fit has nothing to cut; only the base rule's 1px
@@ -963,7 +963,7 @@
   <div class="page-wrapper">
 
     <!-- Hero. The <picture> swaps in a different photo on phones only (kitchen shot
-         with the AR panels, vr_hero_mobile.jpg): the <source> matches ≤640px, the
+         with the AR panels, vr_hero_mobile.webp): the <source> matches ≤640px, the
          site's mobile tier, and every wider viewport falls through to the <img>,
          which is byte-identical to what desktop always loaded. On mobile the .hero
          box also switches to this image's own 3213/2790 ratio (see the ≤640px CSS
@@ -971,7 +971,7 @@
          per explicit request. Desktop keeps 16/10 + cover exactly as before. -->
     <div class="hero">
       <picture>
-        <source media="(max-width: 640px)" srcset="/images/vr-cookbook/vr_hero_mobile.jpg" />
+        <source media="(max-width: 640px)" srcset="/images/vr-cookbook/vr_hero_mobile.webp" />
         <img src="/images/vr-cookbook/side_v1_final_V1.webp" alt="Virtual Cooking hero" />
       </picture>
     </div>
@@ -1039,7 +1039,7 @@
       <div class="stagger-list">
         <div class="stagger-row">
           <div class="stagger-figure portfolio-media-width">
-            <img class="portfolio-media-rounded" src="/images/vr-cookbook/Panel_Left.webp" alt="Recipe panel render" />
+            <img width="1000" height="1039" decoding="async" loading="lazy" class="portfolio-media-rounded" src="/images/vr-cookbook/Panel_Left.webp" alt="Recipe panel render" />
           </div>
           <div class="stagger-body">
             <h3 class="feature-title" data-i18n="panel-manual-title">Every Step in View</h3>
@@ -1048,7 +1048,7 @@
         </div>
         <div class="stagger-row right">
           <div class="stagger-figure portfolio-media-width">
-            <img class="portfolio-media-rounded" src="/images/vr-cookbook/Panel_Right.webp" alt="Ingredients panel render" />
+            <img width="1000" height="938" decoding="async" loading="lazy" class="portfolio-media-rounded" src="/images/vr-cookbook/Panel_Right.webp" alt="Ingredients panel render" />
           </div>
           <div class="stagger-body">
             <h3 class="feature-title" data-i18n="panel-ingredients-title">Ingredients That Scale</h3>
@@ -1057,7 +1057,7 @@
         </div>
         <div class="stagger-row indent">
           <div class="stagger-figure portfolio-media-width">
-            <img class="portfolio-media-rounded" src="/images/vr-cookbook/Stopwatch.webp" alt="Timer render" />
+            <img width="1000" height="926" decoding="async" loading="lazy" class="portfolio-media-rounded" src="/images/vr-cookbook/Stopwatch.webp" alt="Timer render" />
           </div>
           <div class="stagger-body">
             <h3 class="feature-title" data-i18n="panel-timer-title">Set by Gesture</h3>
@@ -1069,14 +1069,14 @@
       <div class="process-shot shift-right portfolio-media-width" style="margin-top: clamp(84px, 12.6vw, 168px);">
         <p class="guide-text" data-i18n-html="process-blender-text">Each panel started as a 3D model in Blender, shaped into that brushed-metal form language before being exported into Three.js.</p>
         <div class="guide-media portfolio-media-rounded">
-          <img src="/images/vr-cookbook/blender-modeling.webp" alt="Modelling the panels in Blender" />
+          <img width="1105" height="784" decoding="async" loading="lazy" src="/images/vr-cookbook/blender-modeling.webp" alt="Modelling the panels in Blender" />
         </div>
       </div>
 
       <div class="process-shot shift-left portfolio-media-width" style="margin-top: clamp(72px, 11vw, 96px); margin-bottom: clamp(72px, 11vw, 96px);">
         <p class="guide-text" data-i18n-html="process-vscode-text">From there, the scene came together in VS Code with Claude Code — a real background video shot on a GoPro, with the 3D panels layered on top and wired up to respond to clicks.</p>
         <div class="guide-media portfolio-media-rounded">
-          <img src="/images/vr-cookbook/app-preview.webp" alt="The concept running in the browser" />
+          <img width="1917" height="1080" decoding="async" loading="lazy" src="/images/vr-cookbook/app-preview.webp" alt="The concept running in the browser" />
         </div>
       </div>
     </div>
@@ -1091,28 +1091,22 @@
 
       <h3 class="result-subhead" style="margin-top: clamp(64px, 9vw, 100px);" data-i18n="result-manual-heading">Instruction manual</h3>
       <div class="guide-media portfolio-media-rounded">
-        <video autoplay loop muted playsinline>
-          <source src="/videos/vr-cookbook/manual_click_V2.mov" type="video/quicktime" />
-          <source src="/videos/vr-cookbook/manual_click_V2.mov" type="video/mp4" />
-        </video>
+        <video src="/videos/vr-cookbook/manual_click_V2.mp4" poster="/videos/vr-cookbook/manual_click_V2-poster.webp" width="1516" height="980" loop muted playsinline preload="none" data-viewport-video></video>
       </div>
       <p class="guide-text" data-i18n-html="result-manual-text">A look at the finished instruction panel in action — flipping through recipe steps with a simple click, hands otherwise free the entire time.</p>
 
       <h3 class="result-subhead" style="margin-top: clamp(32px, 5vw, 64px);" data-i18n-html="result-timer-heading">Timer &amp; ingredients</h3>
       <div class="result-image-pair" style="margin-top: clamp(8px, 2vw, 16px);">
         <div class="portfolio-media-width">
-          <img class="portfolio-media-rounded" src="/images/vr-cookbook/back_final_V2.jpg" alt="Final render — rear view" />
+          <img width="1188" height="849" decoding="async" loading="lazy" class="portfolio-media-rounded" src="/images/vr-cookbook/back_final_V2.jpg" alt="Final render — rear view" />
         </div>
         <div class="portfolio-media-width">
-          <img class="portfolio-media-rounded" src="/images/vr-cookbook/timer_click_V1.jpg" alt="Final render — timer interaction" />
+          <img width="1188" height="849" decoding="async" loading="lazy" class="portfolio-media-rounded" src="/images/vr-cookbook/timer_click_V1.jpg" alt="Final render — timer interaction" />
         </div>
       </div>
       <p class="guide-text" data-i18n-html="result-timer-text">The finished right-hand panel: ingredient quantities adjust to however many people you're cooking for, and the running timer opens into the full gesture-controlled view the moment you click it.</p>
       <div class="guide-media portfolio-media-rounded">
-        <video autoplay loop muted playsinline>
-          <source src="/videos/vr-cookbook/timer_V1.mov" type="video/quicktime" />
-          <source src="/videos/vr-cookbook/timer_V1.mov" type="video/mp4" />
-        </video>
+        <video src="/videos/vr-cookbook/timer_V1.mp4" poster="/videos/vr-cookbook/timer_V1-poster.webp" width="1516" height="980" loop muted playsinline preload="none" data-viewport-video></video>
       </div>
     </div>
 
@@ -1385,5 +1379,6 @@
 
 
   <script src="/js/video-replay.js" defer></script>
+  <script src="/js/viewport-media.js" defer></script>
 </body>
 </html>
