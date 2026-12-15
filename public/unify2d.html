@@ -414,6 +414,9 @@
       border-radius: 1.6% / 3.9%;   /* was 2.67% / 6.5%, 40% less round (2026-10-08) */
       margin-top: clamp(60px, 9vw, 96px);
     }
+    @media (max-width: 860px) {
+      .home-previews { background: transparent; border-radius: 0; }
+    }
     .home-previews-video {
       position: absolute; inset: 0;
       width: 100%; height: 100%;
@@ -1214,7 +1217,7 @@
     .v1-scene { container-type: inline-size; width: 100%; }
     .v1-canvas {
       position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden;
-      border-radius: 1.2cqw;   /* was 2cqw, 40% less round (2026-10-08) */
+      border-radius: var(--portfolio-media-radius);
       /* flat: no dot grid, no pressed shadow (Lucas). To.morrow's step-badge
          blue #7A92B0, 7% lighter; fixed, so dark mode doesn't change it. */
       background: #90A4BD;
@@ -1736,7 +1739,7 @@
          frame that is taller than wide */
       .home-previews {
         display: block; position: relative; container-type: inline-size;
-        padding: 0; aspect-ratio: 1 / 1.4; border-radius: 3% / 2.16%;
+        padding: 0; aspect-ratio: 1 / 1.4;
       }
       .home-panel { position: absolute; width: 41%; }
       .home-panel:nth-child(1) { left: 4cqw;    top: 3cqw;  z-index: 3; }
@@ -1785,6 +1788,7 @@
     }
   </style>
   <link rel="stylesheet" href="/theme/content-ink.css" />
+  <link rel="stylesheet" href="/theme/media-corners.css" />
 </head>
 <body>
   <iframe id="top-bar" src="/top_row_permanent_V3.html" allowtransparency="true" scrolling="no"></iframe>
@@ -2209,14 +2213,14 @@
            each is the app's real panel (see .home-previews CSS). Two reasons, kept
            apart on purpose: a glance is usually enough, and a preview pulls
            you into the full screen. -->
-<div class="home-previews" role="img" data-i18n-aria="a-home" aria-label="The three cards on the Unify home screen, opened: connect now (who's free and until when), socials (what's on today), map (friends nearby).">
+<div class="home-previews portfolio-media-width" role="img" data-i18n-aria="a-home" aria-label="The three cards on the Unify home screen, opened: connect now (who's free and until when), socials (what's on today), map (friends nearby).">
         <!-- A screen recording of the three cards, not the cards themselves (Lucas,
              2026-10-19): /unify/app-home/home.html is still the source, recorded as
              a seamless 24 s loop by scripts/record-unify-home.mjs (desktop and phone
              layouts, one file each). To change the cards: put the three iframes back
              in here, edit home.html, re-record, re-encode, bump ?v=. Always playing,
              never clickable. -->
-        <video class="home-previews-video" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true">
+        <video class="home-previews-video portfolio-media-rounded" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true">
           <source src="/videos/unify/home-previews.mp4?v=20261019" type="video/mp4" media="(min-width: 641px)">
           <source src="/videos/unify/home-previews-mobile.mp4?v=20261019" type="video/mp4">
         </video>

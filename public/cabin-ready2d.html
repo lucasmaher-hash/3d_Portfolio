@@ -2847,6 +2847,7 @@
     }
   </style>
   <link rel="stylesheet" href="/theme/content-ink.css" />
+  <link rel="stylesheet" href="/theme/media-corners.css" />
   <style id="cabin-ready">
     /* ═══ Cabin Ready (rebuilt from the Case Studyer UI lab, 2026-12-12) ════════
        Above: to.morrow2d.html's stylesheet, unchanged, for the page chrome, the
@@ -2962,6 +2963,7 @@
     .cr-wide-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin-top: clamp(24px, 4vw, 42px); border-radius: 0; background: #c9ccd4; }
     .cr-label-img { object-position: 50% 52%; }   /* 768×1024 photo, cropped to 16:9 around the label */
     .cr-wide { margin-top: clamp(24px, 4vw, 42px); background: #C7CCD4; }
+    @media (max-width: 860px) { .cr-wide { overflow: hidden; } }
     .cr-wide :is(video, img) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 
     /* ── #statistik: one 0–30 min scale, equal tracks (fixed value column) ── */
@@ -3154,7 +3156,7 @@
     .cr-story-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 56px); align-items: center; }
     .cr-story-row.is-flipped .cr-story-media { order: 2; }
     .cr-story-media { margin: 0; min-width: 0; }
-    .cr-story-img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0; background: #c9ccd4; }
+    .cr-story-img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: #c9ccd4; }
     .cr-story-img-2 { object-position: 72% 50%; }
     .cr-story-img-3 { object-position: 50% 52%; }
     .cr-story-img-4 { object-position: 50% 18%; }
@@ -3502,23 +3504,23 @@
       <!-- 1a · five image-text rows, image left / right alternating (Lucas 12./13.12.): unique seats → cover comes off → unreadable label → covers taken out → Cabin Taxi restocked. Time chart removed 13.12. -->
       <div class="cr-block cr-story">
         <div class="cr-story-row">
-          <figure class="cr-story-media"><img class="cr-story-img cr-story-img-1" src="/images/cabin-ready/kabine-sitzverlauf.webp?v=2" width="1600" height="1067" loading="lazy" alt="Economy cabin of a Lufthansa A350 with blue seats; the colors shift from seat to seat." data-i18n-alt="cr-story-1-alt" /><figcaption class="caption" data-i18n="cr-story-1-cap">Image: Lufthansa, Allegris Economy Class.</figcaption></figure>
+          <figure class="cr-story-media portfolio-media-width"><img class="cr-story-img portfolio-media-rounded cr-story-img-1" src="/images/cabin-ready/kabine-sitzverlauf.webp?v=2" width="1600" height="1067" loading="lazy" alt="Economy cabin of a Lufthansa A350 with blue seats; the colors shift from seat to seat." data-i18n-alt="cr-story-1-alt" /><figcaption class="caption" data-i18n="cr-story-1-cap">Image: Lufthansa, Allegris Economy Class.</figcaption></figure>
           <div class="cr-story-text"><h3 class="editorial-head" data-i18n="cr-story-1-t">No two seats are quite the same</h3><p class="editorial-copy" data-i18n="cr-story-1">Lufthansa cabins use a color gradient across the rows, as shown here. That makes many seats unique. Each seat needs its own covers, and each cover has a separate part number (P/N). Most of them are not standard parts.</p></div>
         </div>
         <div class="cr-story-row is-flipped">
-          <figure class="cr-story-media"><img class="cr-story-img cr-story-img-2" src="/images/cabin-ready/bezug-abziehen.webp" width="1600" height="900" loading="lazy" alt="A mechanic pulls the cover off a backrest; the yellow foam underneath shows." data-i18n-alt="cr-story-2-alt" /></figure>
+          <figure class="cr-story-media portfolio-media-width"><img class="cr-story-img portfolio-media-rounded cr-story-img-2" src="/images/cabin-ready/bezug-abziehen.webp" width="1600" height="900" loading="lazy" alt="A mechanic pulls the cover off a backrest; the yellow foam underneath shows." data-i18n-alt="cr-story-2-alt" /></figure>
           <div class="cr-story-text"><h3 class="editorial-head" data-i18n="cr-story-2-t">The cover has to come off</h3><p class="editorial-copy" data-i18n="cr-story-2">In between flights, cabin mechanics swap dirty or damaged seat covers. To see which replacement is needed, the old cover comes off first because the P/N is printed on a fabric label inside it.</p></div>
         </div>
         <div class="cr-story-row">
-          <figure class="cr-story-media"><img class="cr-story-img cr-story-img-3" src="/images/cabin-ready/etikett-ausgewaschen.webp" width="768" height="1024" loading="lazy" alt="Washed-out fabric label inside a seat cover, the part number is no longer legible." data-i18n-alt="cr-story-3-alt" /></figure>
+          <figure class="cr-story-media portfolio-media-width"><img class="cr-story-img portfolio-media-rounded cr-story-img-3" src="/images/cabin-ready/etikett-ausgewaschen.webp" width="768" height="1024" loading="lazy" alt="Washed-out fabric label inside a seat cover, the part number is no longer legible." data-i18n-alt="cr-story-3-alt" /></figure>
           <div class="cr-story-text"><h3 class="editorial-head" data-i18n="cr-story-3-t">After many washes the number is gone</h3><p class="editorial-copy" data-i18n="cr-story-3">The label goes through every wash with the cover. Eventually the print fades, and mechanics have to look up the right P/N in the maintenance manuals.</p></div>
         </div>
         <div class="cr-story-row is-flipped">
-          <figure class="cr-story-media"><img class="cr-story-img cr-story-img-4" src="/images/cabin-ready/ablauf-6-befuellen.webp" width="600" height="800" loading="lazy" alt="A mechanic carries an armful of blue seat covers away from a cart in the hangar." data-i18n-alt="cr-story-4-alt" /></figure>
+          <figure class="cr-story-media portfolio-media-width"><img class="cr-story-img portfolio-media-rounded cr-story-img-4" src="/images/cabin-ready/ablauf-6-befuellen.webp" width="600" height="800" loading="lazy" alt="A mechanic carries an armful of blue seat covers away from a cart in the hangar." data-i18n-alt="cr-story-4-alt" /></figure>
           <div class="cr-story-text"><h3 class="editorial-head" data-i18n="cr-story-4-t">Then down for the covers</h3><p class="editorial-copy" data-i18n="cr-story-4">Once all the numbers are collected, someone heads down to the Cabin Taxi and pulls the matching covers from the handwritten lists.</p></div>
         </div>
         <div class="cr-story-row">
-          <figure class="cr-story-media"><img class="cr-story-img cr-story-img-5" src="/images/cabin-ready/cabin-taxi-auffuellen.webp" width="1344" height="756" loading="lazy" alt="A mechanic loads folded seat covers onto the shelves of a white van in the hangar." data-i18n-alt="cr-story-5-alt" /></figure>
+          <figure class="cr-story-media portfolio-media-width"><img class="cr-story-img portfolio-media-rounded cr-story-img-5" src="/images/cabin-ready/cabin-taxi-auffuellen.webp" width="1344" height="756" loading="lazy" alt="A mechanic loads folded seat covers onto the shelves of a white van in the hangar." data-i18n-alt="cr-story-5-alt" /></figure>
           <div class="cr-story-text"><h3 class="editorial-head" data-i18n="cr-story-5-t">Last step: restock the Cabin Taxi</h3><p class="editorial-copy" data-i18n="cr-story-5">At the end of the shift, the lists of covers pulled across all aircraft are combined into one list used to restock the Cabin Taxi.</p></div>
         </div>
       </div>
@@ -3816,10 +3818,10 @@
 
 
       <!-- 2 · the test on the aircraft -->
-      <div class="cr-block">
+      <div class="cr-block portfolio-media-width">
         <h3 class="editorial-head" data-i18n="cr-test-title">Tried on the aircraft</h3>
         <p class="editorial-copy" data-i18n="cr-test">We tested the prototype inside an A350 cabin. We pulled the cushion off seat 27D, ordered the replacement in the app, and confirmed the order without writing a single note.</p>
-        <div class="cr-wide cr-media">
+        <div class="cr-wide cr-media portfolio-media-rounded">
           <!-- Lucas 13.12.: still from IMG_0871 (4.4 s) instead of the trailer; trailer files stay in /videos -->
           <img src="/images/cabin-ready/test-cabin-walk.webp" width="1920" height="1080" loading="lazy" alt="A team member walks through the economy cabin of an A350 and looks across the seat rows." data-i18n-alt="cr-test-img-alt" />
         </div>

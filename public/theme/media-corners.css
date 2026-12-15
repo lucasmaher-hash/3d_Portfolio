@@ -1,0 +1,10 @@
+/* The radius of Unify's editorial images, measured from the media width. */
+:root {
+  --portfolio-media-radius-factor: 0.012;
+  --portfolio-media-radius: calc(100cqw * var(--portfolio-media-radius-factor));
+}
+
+@media (max-width: 860px) {
+  .portfolio-media-width { container-type: inline-size; }
+  .portfolio-media-width .portfolio-media-rounded { border-radius: var(--portfolio-media-radius); }
+}

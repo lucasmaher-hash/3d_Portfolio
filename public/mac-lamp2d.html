@@ -737,6 +737,13 @@
       height: min(75.3vh, 42vw, 720px);
     }
 
+    @media (640px < width <= 860px) {
+      /* These two 9:16 clips are sized by their height in the side-by-side layout. */
+      .lamp-scrolly-vid {
+        --portfolio-media-radius: calc(var(--lamp-mobile-video-height) * 9 / 16 * var(--portfolio-media-radius-factor));
+      }
+    }
+
     .lamp-scrolly-copy {
       position: relative;
       /* media is absolutely positioned now (out of flex flow), so this is
@@ -784,7 +791,8 @@
         justify-content: center;
       }
       .lamp-scrolly-vid video,
-      .lamp-scrolly-vid.is-active video { height: clamp(345px, 73.6vw, 460px); }
+      .lamp-scrolly-vid.is-active video { height: var(--lamp-mobile-video-height); }
+      .lamp-scrolly-media { --lamp-mobile-video-height: clamp(345px, 73.6vw, 460px); }
       .lamp-scrolly-copy { width: 100%; min-height: 0; }
       .lamp-scrolly-panel { position: static; transform: none; opacity: 1; pointer-events: auto; }
       .lamp-scrolly-panel + .lamp-scrolly-panel { margin-top: 24px; }
@@ -1284,6 +1292,7 @@
     }
   </style>
   <link rel="stylesheet" href="/theme/content-ink.css" />
+  <link rel="stylesheet" href="/theme/media-corners.css" />
 </head>
 <body>
   <iframe id="top-bar" src="/top_row_permanent_V3.html" allowtransparency="true" scrolling="no"></iframe>
@@ -1365,17 +1374,17 @@
       </div>
       <div class="dot-divider" style="margin-bottom: clamp(20px, 3vw, 28px);"></div>
 
-      <div class="process-shot shift-right">
+      <div class="process-shot shift-right portfolio-media-width">
         <h3 class="feature-title" data-i18n="process-cad-title">Modeled Around Real Hardware</h3>
-        <div class="guide-media">
+        <div class="guide-media portfolio-media-rounded">
           <img src="/images/mac-lamp/1.webp" alt="CAD render of the housing" />
         </div>
         <p class="guide-text" data-i18n-html="process-cad">Every part was modeled in Blender to the exact dimensions of the MacBook.</p>
       </div>
 
-      <div class="process-shot shift-left" style="margin-top: clamp(72px, 11vw, 96px); margin-bottom: clamp(72px, 11vw, 96px);">
+      <div class="process-shot shift-left portfolio-media-width" style="margin-top: clamp(72px, 11vw, 96px); margin-bottom: clamp(72px, 11vw, 96px);">
         <h3 class="feature-title" data-i18n="process-print-title">Printed to Glow</h3>
-        <div class="guide-media">
+        <div class="guide-media portfolio-media-rounded">
           <video src="/videos/mac-lamp/2.MOV" autoplay loop muted playsinline></video>
         </div>
         <p class="guide-text" data-i18n-html="process-print">For the 3D print I used a translucent PLA filament at 20% infill, to let as much light through as possible.</p>
@@ -1383,14 +1392,14 @@
 
       <div class="lamp-scrolly">
         <div class="lamp-scrolly-sticky">
-          <div class="lamp-scrolly-media">
-            <div class="lamp-scrolly-vid is-active" data-step="cut">
+          <div class="lamp-scrolly-media portfolio-media-width">
+            <div class="lamp-scrolly-vid portfolio-media-rounded is-active" data-step="cut">
               <video autoplay loop muted playsinline>
                 <source src="/videos/mac-lamp/3.MOV" type="video/quicktime" />
                 <source src="/videos/mac-lamp/3.MOV" type="video/mp4" />
               </video>
             </div>
-            <div class="lamp-scrolly-vid" data-step="sand">
+            <div class="lamp-scrolly-vid portfolio-media-rounded" data-step="sand">
               <video autoplay loop muted playsinline>
                 <source src="/videos/mac-lamp/4.MOV" type="video/quicktime" />
                 <source src="/videos/mac-lamp/4.MOV" type="video/mp4" />
@@ -1421,8 +1430,8 @@
       <p class="guide-text" data-i18n-html="result-text" style="margin-bottom: clamp(28px, 4vw, 44px);">The finished lamp does what I set out to do: the trackpad clicks on and off like a real button, and once it's lit, the trackpad and the Apple logo glow through the orange housing the same way the display and logo used to on the machine it came from. It's less a tribute to one specific MacBook than to a whole era of translucent, colorful Apple hardware I grew up loving.</p>
       <div class="gallery-with-text">
         <div class="gallery-layout">
-          <div class="gallery-main-wrap">
-            <div class="gallery-main" id="gallery-main">
+          <div class="gallery-main-wrap portfolio-media-width">
+            <div class="gallery-main portfolio-media-rounded" id="gallery-main">
               <img id="gallery-active-img" src="" alt="Mac-Lamp" />
               <video id="gallery-active-video" autoplay loop muted playsinline style="display:none;"></video>
               <div class="gallery-track" id="gallery-track" aria-hidden="true"></div>

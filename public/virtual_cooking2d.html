@@ -585,6 +585,10 @@
       gap: clamp(20px, 3vw, 40px);
     }
 
+    @media (min-width: 861px) {
+      .result-image-pair > div { display: contents; }
+    }
+
     .result-image-pair img {
       width: 100%;
       height: auto;
@@ -958,6 +962,7 @@
     }
   </style>
   <link rel="stylesheet" href="/theme/content-ink.css" />
+  <link rel="stylesheet" href="/theme/media-corners.css" />
 </head>
 <body>
   <iframe id="top-bar" src="/top_row_permanent_V3.html" allowtransparency="true" scrolling="no"></iframe>
@@ -1064,8 +1069,8 @@
 
       <div class="stagger-list">
         <div class="stagger-row">
-          <div class="stagger-figure">
-            <img src="/images/vr-cookbook/Panel_Left.webp" alt="Recipe panel render" />
+          <div class="stagger-figure portfolio-media-width">
+            <img class="portfolio-media-rounded" src="/images/vr-cookbook/Panel_Left.webp" alt="Recipe panel render" />
           </div>
           <div class="stagger-body">
             <h3 class="feature-title" data-i18n="panel-manual-title">Every Step in View</h3>
@@ -1073,8 +1078,8 @@
           </div>
         </div>
         <div class="stagger-row right">
-          <div class="stagger-figure">
-            <img src="/images/vr-cookbook/Panel_Right.webp" alt="Ingredients panel render" />
+          <div class="stagger-figure portfolio-media-width">
+            <img class="portfolio-media-rounded" src="/images/vr-cookbook/Panel_Right.webp" alt="Ingredients panel render" />
           </div>
           <div class="stagger-body">
             <h3 class="feature-title" data-i18n="panel-ingredients-title">Ingredients That Scale</h3>
@@ -1082,8 +1087,8 @@
           </div>
         </div>
         <div class="stagger-row indent">
-          <div class="stagger-figure">
-            <img src="/images/vr-cookbook/Stopwatch.webp" alt="Timer render" />
+          <div class="stagger-figure portfolio-media-width">
+            <img class="portfolio-media-rounded" src="/images/vr-cookbook/Stopwatch.webp" alt="Timer render" />
           </div>
           <div class="stagger-body">
             <h3 class="feature-title" data-i18n="panel-timer-title">Set by Gesture</h3>
@@ -1092,23 +1097,23 @@
         </div>
       </div>
 
-      <div class="process-shot shift-right" style="margin-top: clamp(84px, 12.6vw, 168px);">
+      <div class="process-shot shift-right portfolio-media-width" style="margin-top: clamp(84px, 12.6vw, 168px);">
         <p class="guide-text" data-i18n-html="process-blender-text">Each panel started as a 3D model in Blender, shaped into that brushed-metal form language before being exported into Three.js.</p>
-        <div class="guide-media">
+        <div class="guide-media portfolio-media-rounded">
           <img src="/images/vr-cookbook/blender-modeling.webp" alt="Modelling the panels in Blender" />
         </div>
       </div>
 
-      <div class="process-shot shift-left" style="margin-top: clamp(72px, 11vw, 96px); margin-bottom: clamp(72px, 11vw, 96px);">
+      <div class="process-shot shift-left portfolio-media-width" style="margin-top: clamp(72px, 11vw, 96px); margin-bottom: clamp(72px, 11vw, 96px);">
         <p class="guide-text" data-i18n-html="process-vscode-text">From there, the scene came together in VS Code with Claude Code — a real background video shot on a GoPro, with the 3D panels layered on top and wired up to respond to clicks.</p>
-        <div class="guide-media">
+        <div class="guide-media portfolio-media-rounded">
           <img src="/images/vr-cookbook/app-preview.webp" alt="The concept running in the browser" />
         </div>
       </div>
     </div>
 
     <!-- Final result -->
-    <div class="guide-section" style="border-bottom: none;">
+    <div class="guide-section portfolio-media-width" style="border-bottom: none;">
       <div class="section-heading-row">
         <h2 class="section-title" data-i18n="section-result">Final result</h2>
         <span class="step-badge">3</span>
@@ -1116,7 +1121,7 @@
       <div class="dot-divider"></div>
 
       <h3 class="result-subhead" style="margin-top: clamp(64px, 9vw, 100px);" data-i18n="result-manual-heading">Instruction manual</h3>
-      <div class="guide-media">
+      <div class="guide-media portfolio-media-rounded">
         <video autoplay loop muted playsinline>
           <source src="/videos/vr-cookbook/manual_click_V2.mov" type="video/quicktime" />
           <source src="/videos/vr-cookbook/manual_click_V2.mov" type="video/mp4" />
@@ -1126,11 +1131,15 @@
 
       <h3 class="result-subhead" style="margin-top: clamp(32px, 5vw, 64px);" data-i18n-html="result-timer-heading">Timer &amp; ingredients</h3>
       <div class="result-image-pair" style="margin-top: clamp(8px, 2vw, 16px);">
-        <img src="/images/vr-cookbook/back_final_V2.jpg" alt="Final render — rear view" />
-        <img src="/images/vr-cookbook/timer_click_V1.jpg" alt="Final render — timer interaction" />
+        <div class="portfolio-media-width">
+          <img class="portfolio-media-rounded" src="/images/vr-cookbook/back_final_V2.jpg" alt="Final render — rear view" />
+        </div>
+        <div class="portfolio-media-width">
+          <img class="portfolio-media-rounded" src="/images/vr-cookbook/timer_click_V1.jpg" alt="Final render — timer interaction" />
+        </div>
       </div>
       <p class="guide-text" data-i18n-html="result-timer-text">The finished right-hand panel: ingredient quantities adjust to however many people you're cooking for, and the running timer opens into the full gesture-controlled view the moment you click it.</p>
-      <div class="guide-media">
+      <div class="guide-media portfolio-media-rounded">
         <video autoplay loop muted playsinline>
           <source src="/videos/vr-cookbook/timer_V1.mov" type="video/quicktime" />
           <source src="/videos/vr-cookbook/timer_V1.mov" type="video/mp4" />

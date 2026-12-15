@@ -353,6 +353,12 @@
       box-shadow: none;   /* no raised plate round the project media, desktop or phone (Lucas, 2026-10-08) */
     }
 
+    .tile-tall-media { border-radius: 20.16px; }
+    .project-tile > a { border-radius: 13.44px; }
+    @media (max-width: 860px) {
+      .project-tile.portfolio-media-width { background: transparent; }
+    }
+
     .project-content {
       min-width: 0;
       display: flex;
@@ -1001,6 +1007,7 @@
     }
   </style>
   <link rel="stylesheet" href="/theme/content-ink.css" />
+  <link rel="stylesheet" href="/theme/media-corners.css" />
 </head>
 <body>
   <!-- Site entrance loader — the orange liquid ball, once per tab (see the
@@ -1231,8 +1238,8 @@
     <!-- Cabin Ready is first.
          Mirrored (video left) so the left/right alternation of the list carries on below it. -->
     <div class="project-section reverse" style="align-items: stretch;">
-      <a href="/cabin-ready2d.html" style="display:block;">
-        <div class="project-tile cabin-video-tile" style="cursor: pointer;">
+      <a href="/cabin-ready2d.html" class="portfolio-media-width" style="display:block;">
+        <div class="project-tile cabin-video-tile portfolio-media-rounded" style="cursor: pointer;">
           <video preload="metadata" muted loop playsinline width="1920" height="1280" poster="/images/cabin-ready/trailer-poster-preview.webp"
                  aria-label="Cabin Ready trailer: mechanics order seat covers from the cabin while the Cabin Taxi packs them at the same time">
             <source src="/videos/cabin-ready/cabin-ready-preview.mp4?v=1" type="video/mp4" />
@@ -1273,8 +1280,8 @@
         </div>
         <a href="/unify2d.html" class="btn-view-work" data-i18n="btn-view-work" style="margin-top: auto; align-self: flex-start;">View Work</a>
       </div>
-      <a href="/unify2d.html" style="display:block;">
-        <div class="project-tile unify-video-tile" style="cursor: pointer;">
+      <a href="/unify2d.html" class="portfolio-media-width" style="display:block;">
+        <div class="project-tile unify-video-tile portfolio-media-rounded" style="cursor: pointer;">
           <!-- The Unify promo loop (2026-10-05): its own 3:2 tile cut above 640px
                (the film re-framed for this shape, not a crop), the vertical (4:5)
                cut on a phone. Tile cut FIRST, so a browser that ignores `media`
@@ -1292,8 +1299,8 @@
     </div>
 
     <div class="project-section reverse" style="align-items: stretch;">
-      <a href="/to.morrow2d.html" style="display:block;">
-        <div class="project-tile morrow-video-tile" style="cursor: pointer;">
+      <a href="/to.morrow2d.html" class="portfolio-media-width" style="display:block;">
+        <div class="project-tile morrow-video-tile portfolio-media-rounded" style="cursor: pointer;">
           <!-- The promo loop: the landscape cut above 640px, the vertical (4:5) one
                on a phone. Landscape FIRST, so a browser that ignores `media`
                (pre-2023 Chrome) falls back to it everywhere. -->
@@ -1333,8 +1340,8 @@
         </div>
         <a href="/virtual_cooking2d.html" class="btn-view-work" data-i18n="btn-view-work" style="margin-top: auto; align-self: flex-start;">View Work</a>
       </div>
-      <a href="/virtual_cooking2d.html" style="display:block;">
-        <div class="project-tile tile-crop-sides" style="box-shadow: none; overflow: hidden; cursor: pointer;">
+      <a href="/virtual_cooking2d.html" class="portfolio-media-width" style="display:block;">
+        <div class="project-tile tile-crop-sides portfolio-media-rounded" style="box-shadow: none; overflow: hidden; cursor: pointer;">
           <!-- Same phone-only swap as the hero on virtual_cooking2d.html: ≤640px gets
                the kitchen photo, everything wider falls through to the original render.
                <picture> is layout-transparent, so the img's inline 100%/100% still
@@ -1348,14 +1355,14 @@
     </div>
 
     <div class="project-section reverse" style="align-items: stretch;">
-      <a href="/kaffeemaschine2d.html" style="display:block;">
+      <a href="/kaffeemaschine2d.html" class="portfolio-media-width" style="display:block;">
         <!-- The Cybercoffee loop (2026-10-23): the interactive machine with its 3D egg, filmed
              frame by frame on a virtual clock by scripts/kaffeemaschine/film/ (film.html =
              the steps and the touch cursor, render.mjs = capture + encode), on the hero
              render's navy. Same steps and framing as the old flat recording it replaced.
              Desktop: 1340x1104 = the tile's own 680/560; phones (<=640px): its middle
              1064x1104, the old file's ratio, which the phone tile uses (.tile-tall-media). -->
-          <div class="project-tile tile-tall-media" style="box-shadow: none; overflow: hidden; cursor: pointer; border-radius: 20.16px;">
+          <div class="project-tile tile-tall-media portfolio-media-rounded" style="box-shadow: none; overflow: hidden; cursor: pointer;">
           <video class="cc-loop" loop muted playsinline preload="metadata" poster="/images/cybercoffee/loop-poster.webp?v=20261023b" style="width: 100%; height: 100%; object-fit: cover; display: block;">
             <source src="/videos/kaffeemaschine/cybercoffee-loop.mp4?v=20261023b" type="video/mp4" media="(min-width: 641px)">
             <source src="/videos/kaffeemaschine/cybercoffee-loop-mobile.mp4?v=20261023b" type="video/mp4">
@@ -1392,16 +1399,16 @@
         </div>
         <a href="/mac-lamp2d.html" class="btn-view-work" data-i18n="btn-view-work" style="margin-top: auto; align-self: flex-start;">View Work</a>
       </div>
-      <div class="project-tile tile-crop-sides" style="position: relative;">
-        <a href="/mac-lamp2d.html" style="position: absolute; inset: 0; overflow: hidden; border-radius: 13.44px; text-decoration: none; display: block;">
+      <div class="project-tile tile-crop-sides portfolio-media-width" style="position: relative;">
+        <a href="/mac-lamp2d.html" class="portfolio-media-rounded" style="position: absolute; inset: 0; overflow: hidden; text-decoration: none; display: block;">
           <img src="/images/mac-lamp/IMG_3729_SnapseedCopy.jpeg" alt="Mac-Lamp" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
         </a>
       </div>
     </div>
 
     <div class="project-section reverse" style="align-items: stretch;">
-      <div class="project-tile tile-crop-sides" style="position: relative;">
-        <a href="/vaccine2d.html" style="position: absolute; inset: 0; overflow: hidden; border-radius: 13.44px; background: #000; text-decoration: none;">
+      <div class="project-tile tile-crop-sides portfolio-media-width" style="position: relative;">
+        <a href="/vaccine2d.html" class="portfolio-media-rounded" style="position: absolute; inset: 0; overflow: hidden; background: #000; text-decoration: none;">
           <video preload="metadata" muted loop playsinline style="width: 100%; height: 100%; object-fit: cover; display: block; transform: translateY(-15px);">
             <source src="/videos/vaccine/vaccine_render_V1.mov" type="video/quicktime" />
             <source src="/videos/vaccine/vaccine_render_V1.mov" type="video/mp4" />

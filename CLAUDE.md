@@ -1,5 +1,9 @@
 # CLAUDE.md
 
+## Mobile media corners (Lucas, 2026-12-15)
+
+Use Unify’s editorial images as the reference for standalone images and videos on the 2D portfolio, including project previews. At widths up to 860 px, the circular corner radius is 1.2% of the rendered media width. Share `public/theme/media-corners.css`. Put `.portfolio-media-width` on a container with the same content width as the media and `.portfolio-media-rounded` on the image, video or its clipping element. Wireframes, device mockups, full-bleed heroes and other UI frames follow their own component rules.
+
 ## to.morrow data status · confirmed by Lucas, 2026-10-26
 
 The published case study is `public/to.morrow2d.html`. Lucas explicitly confirms that its
