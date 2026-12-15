@@ -3074,10 +3074,12 @@
     .phone-device video, .cr-paired-device video { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
     .cr-features .phone-feature { scroll-margin-top: 100px; }
     /* iPhone 17 frame (Lucas 13.12., same PNG as Unify): .phone-device has the frame's ratio, the frame sits on top,
-       .demo-phone is its screen hole (x 36-839, y 30-1777 of 876 x 1808, grown 2px under the frame). */
+       .demo-phone is its screen hole (x 36-839, y 30-1777 of 876 x 1808, grown 2px under the frame).
+       Lucas 15.12.: the frame copy -even.png opens the extra black at the bottom and its corners (black band
+       as thin as on the sides), so .demo-phone reaches y 1785 and its corners sit lower to fill that spot. */
     .phone-device { position: relative; width: min(100%, 222px); aspect-ratio: 876 / 1808; }
-    .phone-device::after { content: ""; position: absolute; inset: 0; background: url(/images/unify/iphone-17-frame.png) center / 100% 100% no-repeat; pointer-events: none; }
-    .demo-phone { position: absolute; display: block; top: 1.5487%; left: 3.8813%; width: 92.2374%; height: 96.9027%; overflow: hidden; border-radius: 16.0891% / 7.4201%; background: #100E27; }
+    .phone-device::after { content: ""; position: absolute; inset: 0; background: url(/images/cabin-ready/iphone-17-frame-even.png) center / 100% 100% no-repeat; pointer-events: none; }
+    .demo-phone { position: absolute; display: block; top: 1.5487%; left: 3.8813%; width: 92.2374%; height: 97.1792%; overflow: hidden; border-radius: 14.8515% / 6.8298%; background: #100E27; }
     .demo-phone > :is(video, img) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
     /* Web-app media have no status bar: a 5% navy band (#05164C, sampled) stands in for it. */
     .demo-phone.cr-web { background: #05164C; }
