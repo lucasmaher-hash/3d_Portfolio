@@ -3550,7 +3550,7 @@
       <!-- design decisions (Lucas 13.12., after junhyungpark.com/hanwha): heading, visuals, takeaway -->
       <div class="cr-block cr-dec-head">
         <h3 class="editorial-head" data-i18n="cr-dec-title">Design decisions</h3>
-        <p class="editorial-copy" data-i18n="cr-dec-intro">Moving from the first web prototype to the native iPhone app changed how the tool is structured around the job. Four main decisions shaped the new layout, followed by smaller details across the screens.</p>
+        <p class="editorial-copy" data-i18n="cr-dec-intro">We tested the early drafts with users and talked to mechanics about how they work. The tests showed where people got stuck, and the conversations helped us see what information they needed while working.</p>
       </div>
 
       <!-- decision 01 · old Settings tab split into Aircraft (Sitzungen) and Session (Abschließen + Cabin Taxi) + 4-tab flow -->
@@ -3558,7 +3558,7 @@
         <h3 class="editorial-head cr-dec-title"><span data-i18n="cr-flowcmp-title">The aircraft comes first</span></h3>
         <div class="cr-trio">
           <svg class="cr-trio-svg" role="img" aria-label="The aircraft comes first" data-i18n-aria="cr-flowcmp-title" aria-describedby="cr-trio-d" viewBox="0 0 1096 566" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <desc id="cr-trio-d" data-i18n="cr-d1-after">The web app put aircraft selection and session closing together in Settings. On iPhone, each got its own tab: Aircraft first, Session last.</desc>
+            <desc id="cr-trio-d" data-i18n="cr-d1-after">In the first draft, aircraft selection and session closing shared the Settings screen. In testing, people found the screen crowded and had trouble finding what they needed. We split the two tasks into separate screens.</desc>
             <defs>
               <clipPath id="cr-trio-s0"><rect x="150.8" y="48.3" width="198.5" height="424.8" rx="31.2"/></clipPath>
               <clipPath id="cr-trio-s1"><rect x="488.8" y="48.3" width="198.5" height="424.8" rx="31.2"/></clipPath>
@@ -3599,7 +3599,7 @@
             <path d="M383.5 497.5L390 507.5L396.5 497.5" stroke="#D64545" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
         </div>
-        <p class="editorial-copy" data-i18n="cr-d1-after">The web app put aircraft selection and session closing together in Settings. On iPhone, each got its own tab: Aircraft first, Session last.</p>
+        <p class="editorial-copy" data-i18n="cr-d1-after">In the first draft, aircraft selection and session closing shared the Settings screen. In testing, people found the screen crowded and had trouble finding what they needed. We split the two tasks into separate screens.</p>
       </div>
 
       <!-- decision 01b · four tabs as own section (Lucas 14.12.): desktop four phones, mobile one phone cut to the tab bar, 4:3 -->
@@ -3608,8 +3608,8 @@
         <div class="cr-tabs-group">
           <div class="figma-flow-scroll cr-flow" tabindex="0" role="region" aria-labelledby="cr-flow-b-label">
             <span class="wireflow-sr" id="cr-flow-b-label" data-i18n="cr-wf-scroll">Four tabs, from Aircraft to Session.</span>
-<svg class="wireflow-svg cr-tabs-svg" role="img" aria-label="Cabin Ready · iPhone app: four tabs" data-i18n-aria="cr-wfb-name" aria-describedby="cr-tabs-ios-d" viewBox="0 0 1096 371" fill="none" xmlns="http://www.w3.org/2000/svg">
-<desc id="cr-tabs-ios-d" data-i18n="cr-wfb-desc">The iPhone app has four tabs in the order of the work: aircraft, seats, list, session. 01 Aircraft. 02 Seats. 03 List. 04 Session.</desc>
+<svg class="wireflow-svg cr-tabs-svg" role="img" aria-label="Cabin Ready · Four tabs in work order" data-i18n-aria="cr-wfb-name" aria-describedby="cr-tabs-ios-d" viewBox="0 0 1096 371" fill="none" xmlns="http://www.w3.org/2000/svg">
+<desc id="cr-tabs-ios-d" data-i18n="cr-wfb-desc">The four tabs follow the order of the work. From left to right: Aircraft, Seats, List, Session.</desc>
 <defs><clipPath id="cr-tabs-ios-frame"><rect x="0" y="0" width="1096" height="371"/></clipPath>
 <clipPath id="cr-tabs-ios-s0"><rect x="49.8" y="-169.1" width="198.5" height="424.8" rx="31.2"/></clipPath>
 <clipPath id="cr-tabs-ios-s1"><rect x="315.8" y="-169.1" width="198.5" height="424.8" rx="31.2"/></clipPath>
@@ -3651,7 +3651,7 @@
           </div>
           <div class="cr-tabs-m">
             <svg class="cr-tabs-m-svg" role="img" aria-label="A more natural flow" data-i18n-aria="cr-tabs-title" aria-describedby="cr-tabs-m-d" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <desc id="cr-tabs-m-d" data-i18n="cr-wfb-desc">The iPhone app has four tabs in the order of the work: aircraft, seats, list, session. 01 Aircraft. 02 Seats. 03 List. 04 Session.</desc>
+            <desc id="cr-tabs-m-d" data-i18n="cr-wfb-desc">The four tabs follow the order of the work. From left to right: Aircraft, Seats, List, Session.</desc>
             <defs><clipPath id="cr-tabs-m-frame"><rect x="0" y="0" width="400" height="300"/></clipPath><clipPath id="cr-tabs-m-s"><rect x="39.3" y="-499.7" width="321.4" height="687.7" rx="50.4"/></clipPath></defs>
             <rect x="0" y="0" width="400" height="300" fill="#F7F7F7"/>
             <g clip-path="url(#cr-tabs-m-frame)">
@@ -3674,7 +3674,7 @@
             </svg>
           </div>
         </div>
-        <p class="editorial-copy" data-i18n="cr-tabs-after">The four tabs follow the order of the job, from left to right: pick the aircraft, tap the seat, check the list, close the session.</p>
+        <p class="editorial-copy" data-i18n="cr-tabs-after">That split gave us room to put the tabs in the order mechanics work. Aircraft is on the far left, so it’s clear where to start. From there, it feels natural to move right from Seats to List and finish in Session.</p>
       </div>
 
       <!-- decision 02 · scope switch Persönlich / Alle inside top cutout of iPhone 17 frame (Lucas 13.12.) -->
@@ -3682,7 +3682,7 @@
         <h3 class="editorial-head cr-dec-title"><span data-i18n="cr-d6-title">Mine or everyone's</span></h3>
         <div class="cr-single">
           <svg class="cr-scope-svg" role="img" aria-label="Mine or everyone&#x27;s" data-i18n-aria="cr-d6-title" aria-describedby="cr-scope-d" viewBox="0 0 1096 304" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <desc id="cr-scope-d" data-i18n="cr-d6-alt">Top of the iPhone app: registration and aircraft type, the switch between Persönlich and Alle, and the deck picker.</desc>
+            <desc id="cr-scope-d" data-i18n="cr-d6-alt">Registration and aircraft type above the switch between Persönlich and Alle and the deck picker.</desc>
             <defs>
               <clipPath id="cr-scope-frame"><rect x="0" y="0" width="1096" height="304"/></clipPath>
               <clipPath id="cr-scope-s0"><rect x="321.2" y="45.9" width="453.7" height="971.0" rx="71.2"/></clipPath>
@@ -3696,7 +3696,7 @@
             </g>
           </svg>
         </div>
-        <p class="editorial-copy" data-i18n="cr-d6-after">Mechanics needed to track their own orders while still seeing what the rest of the team had requested. A switch on the seat map and the list lets them move between both views.</p>
+        <p class="editorial-copy" data-i18n="cr-d6-after">Talking to mechanics, we learned they needed to tell which covers they’d requested themselves and which their teammates had requested. When it was time to fit the covers, they could then pick up the ones for their own seats. We added a switch between personal and team views on the seat map and in the list.</p>
       </div>
 
       <!-- decision 05 · session: old and new crop side by side (Hanwha pattern, Lucas 13.12.) -->
@@ -3706,7 +3706,7 @@
           <figure><img src="/images/cabin-ready/dec-session-old.webp?v=4" width="600" height="551" loading="lazy" alt="Earlier session screen with a green Sitzung abschließen button and a green Taxi-Rückgabe button" data-i18n-alt="cr-d5-old-alt" /></figure>
           <figure><img src="/images/cabin-ready/dec-session-new.webp?v=2" width="600" height="626" loading="lazy" alt="Current session screen where Taxi-Rückgabe is grey with a note to close the session first" data-i18n-alt="cr-d5-new-alt" /></figure>
         </div>
-        <p class="editorial-copy" data-i18n="cr-d5-after">Two green buttons made it unclear which action came first. The iPhone app now unlocks the Cabin Taxi return only after the mechanic closes the session.</p>
+        <p class="editorial-copy" data-i18n="cr-d5-after">In the first version, both buttons were green, so it was unclear which action came first. We made the order explicit. The Cabin Taxi return becomes available once the session is closed.</p>
       </div>
 
       <!-- smaller changes: collage of crops (Hanwha quote wall layout, Lucas 13.12.) -->
@@ -3714,11 +3714,11 @@
         <h3 class="editorial-head cr-dec-title" data-i18n="cr-det-title">Details that support the workflow</h3>
         <div class="cr-collage"><picture><source media="(max-width: 640px)" srcset="/images/cabin-ready/cabin-details-mobile.webp" width="1059" height="639" /><img src="/images/cabin-ready/cabin-details-desktop.webp" width="1796" height="994" loading="lazy" decoding="async" alt="Highlighted details of Cabin Ready: taxi return and its checkboxes, online crew count, list tab badge, copy for Excel, a confirmed order, and its matching seat and cover." /></picture></div>
         <ul class="cr-det-list editorial-copy">
-          <li data-i18n-html="cr-det-0"><b>Confirmed turns green.</b> Once its covers are confirmed in the list, the seat turns green on the seat map so the whole team sees which seats are done.</li>
-          <li data-i18n-html="cr-det-1"><b>Count on the List tab.</b> A badge on the tab shows how many covers are currently on the list from any screen.</li>
-          <li data-i18n-html="cr-det-2"><b>Who is online.</b> A tag in the top right shows how many people are working on the aircraft right now.</li>
-          <li data-i18n-html="cr-det-3"><b>Copy for Excel where the P/Ns live.</b> Each card in the list copies its P/N with one tap, and the taxi return copies the full list for Excel.</li>
-          <li data-i18n-html="cr-det-4"><b>Two checks before the taxi return.</b> The return only goes through once all covers are refilled and the taxi is clean and ready.</li>
+          <li data-i18n-html="cr-det-0"><b>Finished seats at a glance.</b> The team needed to see on the seat map which seats were done. We made seats turn green as soon as their covers are confirmed in the list.</li>
+          <li data-i18n-html="cr-det-1"><b>The order count stays visible.</b> We put the number of requested covers on the List tab so mechanics can check it from any screen.</li>
+          <li data-i18n-html="cr-det-2"><b>Working on the same aircraft.</b> We added a count at the top right so mechanics can see how many people are working on the aircraft with them.</li>
+          <li data-i18n-html="cr-det-3"><b>Copying part numbers.</b> Mechanics might need one part number from the list or the full set when returning the taxi. We added one-tap copying to each card and a way to copy the full return list into Excel.</li>
+          <li data-i18n-html="cr-det-4"><b>Two checks before returning the taxi.</b> Before handing the taxi back, the team needs to refill the covers and leave it clean and ready. We added one checkbox for each task. Both have to be checked to complete the return.</li>
         </ul>
       </div>
 
@@ -4092,8 +4092,8 @@
         "cr-decided-3": "<b class=\"kw\">Nothing written by hand.</b> Writing part numbers down by hand leads to mistakes, so every order stays digital.",
         "cr-decided-4": "<b class=\"kw\">Nothing to collect at the end of the shift.</b> Every order placed during the day is already on the restock list for the Cabin Taxi.",
         "cr-decided-5": "<b class=\"kw\">Order and pick at the same time.</b> Ordering covers in the cabin and pulling them at the Cabin Taxi happen in unison.",
-        "cr-wfb-name": "Cabin Ready · iPhone app: four tabs",
-        "cr-wfb-desc": "The iPhone app has four tabs in the order of the work: aircraft, seats, list, session. 01 Aircraft. 02 Seats. 03 List. 04 Session.",
+        "cr-wfb-name": "Cabin Ready · Four tabs in work order",
+        "cr-wfb-desc": "The four tabs follow the order of the work. From left to right: Aircraft, Seats, List, Session.",
         "cr-flowcmp-title": "The aircraft comes first",
         "cr-proc-title": "From six steps to four",
         "cr-proc-intro": "Ordering directly in the app removes the extra walk and the end-of-shift collection. Ordering in the cabin and picking at the Cabin Taxi now run at the same time.",
@@ -4167,24 +4167,24 @@
         "cr-learn-d": "<b class=\"kw\">The next test measures error rates.</b> Our runs measured time, not how often a wrong cover gets pulled today or how many mistakes the app prevents. The next step is a side-by-side swap test comparing paper notes against the app on both time and accuracy.",
         "cr-sec-learn": "What we learned",
         "cr-dec-title": "Design decisions",
-        "cr-dec-intro": "Moving from the first web prototype to the native iPhone app changed how the tool is structured around the job. Four main decisions shaped the new layout, followed by smaller details across the screens.",
+        "cr-dec-intro": "We tested the early drafts with users and talked to mechanics about how they work. The tests showed where people got stuck, and the conversations helped us see what information they needed while working.",
         "cr-final-title": "The finished app",
-        "cr-d1-after": "The web app put aircraft selection and session closing together in Settings. On iPhone, each got its own tab: Aircraft first, Session last.",
+        "cr-d1-after": "In the first draft, aircraft selection and session closing shared the Settings screen. In testing, people found the screen crowded and had trouble finding what they needed. We split the two tasks into separate screens.",
         "cr-d5-title": "One clear next step",
         "cr-d5-old-alt": "Earlier session screen with a green Sitzung abschließen button and a green Taxi-Rückgabe button",
         "cr-d5-new-alt": "Current session screen where Taxi-Rückgabe is grey with a note to close the session first",
-        "cr-d5-after": "Two green buttons made it unclear which action came first. The iPhone app now unlocks the Cabin Taxi return only after the mechanic closes the session.",
-        "cr-tabs-after": "The four tabs follow the order of the job, from left to right: pick the aircraft, tap the seat, check the list, close the session.",
+        "cr-d5-after": "In the first version, both buttons were green, so it was unclear which action came first. We made the order explicit. The Cabin Taxi return becomes available once the session is closed.",
+        "cr-tabs-after": "That split gave us room to put the tabs in the order mechanics work. Aircraft is on the far left, so it’s clear where to start. From there, it feels natural to move right from Seats to List and finish in Session.",
         "cr-tabs-title": "A more natural flow",
         "cr-d6-title": "Mine or everyone's",
-        "cr-d6-alt": "Top of the iPhone app: registration and aircraft type, the switch between Persönlich and Alle, and the deck picker.",
-        "cr-d6-after": "Mechanics needed to track their own orders while still seeing what the rest of the team had requested. A switch on the seat map and the list lets them move between both views.",
+        "cr-d6-alt": "Registration and aircraft type above the switch between Persönlich and Alle and the deck picker.",
+        "cr-d6-after": "Talking to mechanics, we learned they needed to tell which covers they’d requested themselves and which their teammates had requested. When it was time to fit the covers, they could then pick up the ones for their own seats. We added a switch between personal and team views on the seat map and in the list.",
         "cr-det-title": "Details that support the workflow",
-        "cr-det-0": "<b>Confirmed turns green.</b> Once its covers are confirmed in the list, the seat turns green on the seat map so the whole team sees which seats are done.",
-        "cr-det-1": "<b>Count on the List tab.</b> A badge on the tab shows how many covers are currently on the list from any screen.",
-        "cr-det-2": "<b>Who is online.</b> A tag in the top right shows how many people are working on the aircraft right now.",
-        "cr-det-3": "<b>Copy for Excel where the P/Ns live.</b> Each card in the list copies its P/N with one tap, and the taxi return copies the full list for Excel.",
-        "cr-det-4": "<b>Two checks before the taxi return.</b> The return only goes through once all covers are refilled and the taxi is clean and ready.",
+        "cr-det-0": "<b>Finished seats at a glance.</b> The team needed to see on the seat map which seats were done. We made seats turn green as soon as their covers are confirmed in the list.",
+        "cr-det-1": "<b>The order count stays visible.</b> We put the number of requested covers on the List tab so mechanics can check it from any screen.",
+        "cr-det-2": "<b>Working on the same aircraft.</b> We added a count at the top right so mechanics can see how many people are working on the aircraft with them.",
+        "cr-det-3": "<b>Copying part numbers.</b> Mechanics might need one part number from the list or the full set when returning the taxi. We added one-tap copying to each card and a way to copy the full return list into Excel.",
+        "cr-det-4": "<b>Two checks before returning the taxi.</b> Before handing the taxi back, the team needs to refill the covers and leave it clean and ready. We added one checkbox for each task. Both have to be checked to complete the return.",
         "nav-prev": "<< PREVIOUS",
         "nav-next": "NEXT >>",
         "menu-about": "About"
@@ -4234,8 +4234,8 @@
         "cr-decided-3": "<b class=\"kw\">Nichts von Hand schreiben.</b> Handgeschriebene Teilenummern führen zu Fehlern, deshalb bleibt jede Bestellung digital.",
         "cr-decided-4": "<b class=\"kw\">Am Schichtende nichts zusammentragen.</b> Jede Bestellung des Tages steht schon auf der Nachfüllliste für das Cabin Taxi.",
         "cr-decided-5": "<b class=\"kw\">Bestellen und Holen gleichzeitig.</b> Die Bestellung in der Kabine und das Holen am Cabin Taxi laufen parallel.",
-        "cr-wfb-name": "Cabin Ready · iPhone-App: vier Tabs",
-        "cr-wfb-desc": "Die iPhone-App hat vier Tabs in der Reihenfolge der Arbeit: Flugzeug, Sitze, Liste, Sitzung. 01 Flugzeug. 02 Sitze. 03 Liste. 04 Sitzung.",
+        "cr-wfb-name": "Cabin Ready · Vier Tabs in Arbeitsreihenfolge",
+        "cr-wfb-desc": "Die vier Tabs folgen der Arbeitsreihenfolge. Von links nach rechts stehen Flugzeuge, Sitze, Liste und Sitzung.",
         "cr-flowcmp-title": "Zuerst das Flugzeug",
         "cr-proc-title": "Von sechs Schritten auf vier",
         "cr-proc-intro": "Wer direkt in der App bestellt, spart den Extraweg und das Zusammentragen am Schichtende. Bestellen in der Kabine und Holen am Cabin Taxi laufen jetzt gleichzeitig.",
@@ -4309,24 +4309,24 @@
         "cr-learn-d": "<b class=\"kw\">Der nächste Test misst Fehlerquoten.</b> Unsere Läufe haben die Zeit gemessen, nicht wie oft heute ein falscher Bezug geholt wird oder wie viele Fehler die App verhindert. Als Nächstes kommt ein direkter Vergleich beim Tausch: Papiernotizen gegen App, nach Zeit und Genauigkeit.",
         "cr-sec-learn": "Erkenntnisse",
         "cr-dec-title": "Designentscheidungen",
-        "cr-dec-intro": "Mit dem Schritt vom ersten Web-Prototyp zur nativen iPhone-App richtet sich der Aufbau des Tools stärker nach der Arbeit. Vier Entscheidungen prägen das neue Layout, dazu kommen kleinere Details auf den Screens.",
+        "cr-dec-intro": "Wir haben die ersten Entwürfe mit Nutzern getestet und mit Mechanikern über ihre Arbeit gesprochen. In den Tests sahen wir, an welchen Stellen die Bedienung unklar war. In den Gesprächen wurde klar, welche Informationen sie bei der Arbeit brauchten.",
         "cr-final-title": "Die fertige App",
-        "cr-d1-after": "In der Web-App lagen Flugzeugauswahl und Sitzungsabschluss zusammen in den Einstellungen. Auf dem iPhone hat jedes seinen eigenen Tab: Flugzeug zuerst, Sitzung zuletzt.",
+        "cr-d1-after": "Im ersten Entwurf lagen die Flugzeugauswahl und der Sitzungsabschluss zusammen in den Einstellungen. Im Test wirkte der Bildschirm auf die Nutzer überladen und sie fanden sich schwer zurecht. Deshalb gaben wir beiden Aufgaben einen eigenen Bildschirm.",
         "cr-d5-title": "Ein klarer nächster Schritt",
         "cr-d5-old-alt": "Früherer Sitzungsbildschirm mit grünem Button Sitzung abschließen und grünem Button Taxi-Rückgabe",
         "cr-d5-new-alt": "Aktueller Sitzungsbildschirm, auf dem Taxi-Rückgabe grau ist, mit dem Hinweis, zuerst die Sitzung abzuschließen",
-        "cr-d5-after": "Bei zwei grünen Buttons war unklar, welche Aktion zuerst kommt. Die iPhone-App gibt die Cabin-Taxi-Rückgabe jetzt erst frei, wenn der Mechaniker die Sitzung abgeschlossen hat.",
-        "cr-tabs-after": "Die vier Tabs folgen von links nach rechts dem Ablauf: Flugzeug wählen, Sitz antippen, Liste prüfen, Sitzung abschließen.",
+        "cr-d5-after": "In der ersten Version waren beide Buttons grün. Dadurch war unklar, welcher Schritt zuerst kommt. Wir haben die Reihenfolge festgelegt. Die Rückgabe des Cabin Taxis wird erst freigegeben, wenn die Sitzung abgeschlossen ist.",
+        "cr-tabs-after": "Mit der Aufteilung konnten wir die Tabs in der Reihenfolge anordnen, in der die Mechaniker arbeiten. Ganz links steht die Flugzeugauswahl. So ist sofort klar, wo man anfängt. Danach geht es nach rechts über die Sitze und die Liste bis zum Sitzungsabschluss. Das fühlte sich natürlicher an.",
         "cr-tabs-title": "Ein natürlicherer Ablauf",
         "cr-d6-title": "Meins oder alle",
-        "cr-d6-alt": "Oberer Teil der iPhone-App: Kennzeichen und Flugzeugtyp, der Schalter zwischen Persönlich und Alle und die Deck-Auswahl.",
-        "cr-d6-after": "Mechaniker wollten ihre eigenen Bestellungen im Blick behalten und trotzdem sehen, was der Rest des Teams angefordert hat. Ein Schalter auf dem Sitzplan und in der Liste wechselt zwischen beiden Ansichten.",
+        "cr-d6-alt": "Kennzeichen und Flugzeugtyp über dem Schalter zwischen Persönlich und Alle und der Deck-Auswahl.",
+        "cr-d6-after": "In Gesprächen mit Mechanikern wurde klar, dass sie ihre eigenen Bestellungen von denen des Teams unterscheiden müssen. So können sie beim Abholen direkt die Bezüge für die Sitze mitnehmen, an denen sie weiterarbeiten. Deshalb ergänzten wir auf dem Sitzplan und in der Liste einen Schalter zwischen der eigenen Auswahl und allen Bestellungen.",
         "cr-det-title": "Details, die den Ablauf unterstützen",
-        "cr-det-0": "<b>Bestätigt wird grün.</b> Sind die Bezüge eines Sitzes in der Liste bestätigt, wird der Sitz auf dem Sitzplan grün, und das ganze Team sieht, welche Sitze fertig sind.",
-        "cr-det-1": "<b>Zähler am Listen-Tab.</b> Ein Badge am Tab zeigt auf jedem Screen, wie viele Bezüge gerade auf der Liste stehen.",
-        "cr-det-2": "<b>Wer online ist.</b> Ein Label oben rechts zeigt, wie viele Leute gerade am Flugzeug arbeiten.",
-        "cr-det-3": "<b>Kopieren für Excel.</b> Jede Karte in der Liste kopiert ihre P/N mit einem Tipp, die Taxi-Rückgabe kopiert die ganze Liste für Excel.",
-        "cr-det-4": "<b>Zwei Checks vor der Rückgabe.</b> Die Taxi-Rückgabe geht erst durch, wenn alle Bezüge nachgefüllt sind und das Taxi sauber und bereit ist.",
+        "cr-det-0": "<b>Fertige Sitze auf einen Blick.</b> Das Team sollte direkt im Sitzplan sehen, welche Sitze fertig sind. Deshalb wird ein Sitz grün, sobald seine Bezüge in der Liste bestätigt sind.",
+        "cr-det-1": "<b>Die Anzahl bleibt sichtbar.</b> Wir haben die Zahl der bestellten Bezüge direkt an den Listen-Tab gesetzt. So sehen Mechaniker sie auf jedem Bildschirm.",
+        "cr-det-2": "<b>Gemeinsam am Flugzeug.</b> Wir haben oben rechts eine Anzeige ergänzt. Sie zeigt, wie viele Personen gerade am selben Flugzeug arbeiten.",
+        "cr-det-3": "<b>Teilenummern übernehmen.</b> Mal braucht man eine einzelne Teilenummer, bei der Taxi-Rückgabe die ganze Liste. Deshalb lässt sich die P/N direkt aus jeder Karte kopieren und die gesamte Rückgabeliste für Excel übernehmen.",
+        "cr-det-4": "<b>Zwei Checks vor der Taxi-Rückgabe.</b> Vor der Übergabe muss das Team die Bezüge nachfüllen und das Taxi sauber und einsatzbereit hinterlassen. Die Rückgabe lässt sich deshalb erst abschließen, wenn beides bestätigt ist.",
         "nav-prev": "<< ZURÜCK",
         "nav-next": "WEITER >>",
         "menu-about": "Über mich"
