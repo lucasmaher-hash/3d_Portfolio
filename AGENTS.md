@@ -2,7 +2,7 @@
 
 ## Portfolio media loading (2026-12-15)
 
-Homepage tiles use `public/js/project-previews.js`. Keep each Play/Pause button separate from the project link. Supply a poster, attach the video source when its tile is selected in the viewport, and allow a direct tap when the browser blocks autoplay. Preserve playback position and use lightweight exports for preview tiles.
+Homepage tiles use `public/js/project-previews.js`. Playback is automatic and the tiles have no playback buttons. Supply a poster, attach the video source when its tile is selected in the viewport, and retry after browser activation if autoplay is blocked. Preserve playback position and use lightweight exports for preview tiles.
 
 Below-the-fold recordings use `preload="none"` and start in view. Follow existing project playback for coordinated clips and use `public/js/viewport-media.js` for independent loops. Export decorative static collages as one responsive WebP per layout, keep their editable sources, and describe each composition accessibly. Check full-size media against its source before replacing files.
 
