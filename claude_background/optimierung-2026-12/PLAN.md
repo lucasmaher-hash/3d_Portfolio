@@ -47,12 +47,19 @@ pushen (Deploy läuft über GitHub Actions) und hier eintragen.
 | 5 | `js/site-nav.js` statt 8 Kopien (Menü, Übergang, Nav-Ausblenden) | erledigt, Verhalten = live | 7d04fac |
 | 6 | `exit-3d.js` überall `?v=warm-v2` | erledigt | 51ba1bf |
 | 7 | Mobile Videos Vaccine + Virtual Cooking; `viewport-media.js` lädt vor, kein Schwarz | erledigt | 477701d |
-| 8 | Sprache vor dem ersten Bild setzen (DE-Besucher sehen sonst kurz EN?) | offen | |
+| 8 | Sprache vor dem ersten Bild setzen | gemessen, Fix offen | |
 | 9 | UI-Prüfung aller Seiten 390/768/1440, Chrome + WebKit (Overflow, Ecken, Fehler) | offen | |
 | 10 | Aufräum-Kandidaten sammeln (siehe unten) → Fragen-Ordner | offen | |
 | 11 | Fragen-Ordner `~/Downloads/Portfolio-Fragen/` (Bild + Frage daneben) | offen | |
 | 12 | Abschlussmessung (`measure.mjs` live) + Bericht an Lucas | offen | |
 | 13 | Zwei Versionen bauen | wartet auf Lucas' klares Go | |
+
+Schritt 8, Befund (live, `tools/langflash.mjs`, Handy gedrosselt): Deutsche Besucher
+sehen auf allen 2D-Seiten 30–250 ms lang englischen Text, weil das HTML englisch ist
+und `applyLang()` erst am Ende von `<body>` läuft. Ausnahme to.morrow2d.html: HTML ist
+deutsch, dort sehen englische Besucher kurz Deutsch. Fix-Idee: die Übersetzung pro Seite
+direkt nach dem jeweiligen Block bzw. vor dem ersten Paint anwenden, oder `[data-i18n]`
+bis `applyLang()` unsichtbar halten (Risiko: Text fehlt, wenn ein Skript scheitert).
 
 Geprüft und verworfen: Mac-Lamp-Fotos 5/6/7.jpg als WebP (bei gleicher Qualität
 743 statt 753 KB). Desktop-CLS 0,07 (Unify) und 0,05 (Mac-Lamp) beim Scrollen:
