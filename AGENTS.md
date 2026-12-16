@@ -4,7 +4,7 @@
 
 Homepage tiles use `public/js/project-previews.js`. Playback is automatic and the tiles have no playback buttons. Supply a poster, attach the video source when its tile is selected in the viewport, and retry after browser activation if autoplay is blocked. Preserve playback position and use lightweight exports for preview tiles.
 
-Below-the-fold recordings use `preload="none"` and start in view. Start loading them one screen ahead and call `play()` only once the first frame is decoded: Safari hides the poster on `play()` and shows black until data arrives (Cabin Ready, 15.12.2026). Follow existing project playback for coordinated clips and use `public/js/viewport-media.js` for independent loops. Export decorative static collages as one responsive WebP per layout, keep their editable sources, and describe each composition accessibly. Check full-size media against its source before replacing files.
+Below-the-fold recordings use `preload="none"` and start in view. Start loading them one screen ahead and call `play()` only once the first frame is decoded: Safari hides the poster on `play()` and shows black until data arrives (Cabin Ready, 15.12.2026). Follow existing project playback for coordinated clips and use `public/js/viewport-media.js` for independent loops. Export decorative static collages as one responsive WebP per layout, keep their editable sources, and describe each composition accessibly. Check full-size media against its source before replacing files. The Cabin Ready desktop hero (`cabin-ready-hero-desktop(-en).mp4`) is H.264 CRF 26 + AAC 128 kbit/s, 16.8 MB (was 41 MB, SSIM 0.992; Lucas 16.12.2026): compress a re-export the same way and bump its `?v=`.
 
 ## Media hover labels (Lucas, 2026-12-15)
 
