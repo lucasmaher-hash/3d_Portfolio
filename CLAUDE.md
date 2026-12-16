@@ -339,7 +339,7 @@ pill, hamburger** use `--shadow-soft` (4px / 8px, phones 2.6px / 5.2px; was 5px 
 
 ## Unify case-study draft (`public/unify2d1.html`, 2026-09-18)
 
-The rebuild of the Unify page from `unify-casestudy-plan.md` happens in a **separate, unlinked
+The rebuild of the Unify page from `claude_background/notes/unify-casestudy-plan.md` happens in a **separate, unlinked
 file** so it can be committed and deployed without anyone reaching it: Lucas views it at
 `lucasmaher.com/unify2d1.html`. **Nothing on the site may link to it** (no Craft dropdown entry, no
 landing tile, no prev/next) and it carries `<meta name="robots" content="noindex, nofollow">`. (A
@@ -479,7 +479,7 @@ and the tail flip; only `.out` is blue). A timetable image is always grouped wit
 **The three timetables are DRAWN, not screenshots** (2026-09-25). They were crops of the edited
 WhatsApp shots, which were three views of the same real timetable, one of them with a dark
 gradient corner from its photo bubble. They are now built in
-`timetable-source.html` (repo root, not deployed — only `public/` is) → captured with CDP at 4x → `public/images/unify/problem/tt-ben|tt-sophia|tt-me.webp`
+`claude_background/notes/timetable-source.html` (not deployed — only `public/` is) → captured with CDP at 4x → `public/images/unify/problem/tt-ben|tt-sophia|tt-me.webp`
 (1800px wide, ~2x of their display size). **One style per person**, after Lucas's own app
 screenshots (`~/Downloads/nw1.jpg`, `nw2.jpg`): Ben a dark list with slate rows, Sophia light
 cards in amber/blue, Lucas a grey grid with a time rail and pastel blocks. All three are a SINGLE
@@ -1804,7 +1804,7 @@ Two things that will bite again:
 
 Historical layout record. The revised page was promoted to `public/to.morrow2d.html` on 2026-10-26. Current data status at the top of this file supersedes older draft descriptions below.
 
-The rebuild from `tomorrow-casestudy-plan.md`, in a **separate, unlinked file** like the Unify draft
+The rebuild from `claude_background/notes/tomorrow-casestudy-plan.md`, in a **separate, unlinked file** like the Unify draft
 (`<meta name="robots" content="noindex, nofollow">`; nothing may link to it; the nav recognises it because
 `to.morrow2d` is a substring match). It is a copy of `to.morrow2d.html` (same head, CSS, scripts, SkeuKit
 components, videos) with the body re-ordered; **the live `to.morrow2d.html` is untouched** until Lucas says the
@@ -1846,7 +1846,7 @@ at 390). The Live row is four frames (type + circled Go Live → Lock Screen →
 return path under it ("Zurück zum Anfang"); `.flow-arrow.is-go` sits at the pill's height. All "Mockup" tags are gone (`n-tag-mock`);
 The sketch remained an artwork placeholder at that stage; the retention chart was subsequently removed. The Live-button icon above "Live-Benachrichtigungen" and the Tools block
 are removed (Xcode + Remotion moved into the Skills tile); "SkeuKit" is no longer named in section 5's intro. Open items: see
-`tomorrow-casestudy-plan.md`, "Still open".
+`claude_background/notes/tomorrow-casestudy-plan.md`, "Still open".
 
 **Cuts 2026-10-25 (Lucas):** "Die Regel dahinter" card and its week diagram, the section-4 sketch, the nine-screen Windows strip (now `.win-row`,
 four static screens: windows2/1/4/7), the retention chart, the Schrift-und-Icons orbit block (one closing paragraph `icons-text` is left),
