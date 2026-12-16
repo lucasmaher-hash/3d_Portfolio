@@ -589,7 +589,7 @@
            Double Packaging 1920x1400 (r 1.371) -> 11.7% per side
          Average ~11.9%. For exactly 12% each they would need 12/11, 1.013 and 1.042
          respectively — i.e. three different tile heights. */
-      .project-tile.tile-crop-sides { aspect-ratio: 21/20; }
+      .project-tile.tile-crop-sides { aspect-ratio: 3 / 2; }  /* landscape like Cabin Ready (Lucas, 16.12.2026); the 21/20 side crop above is history */
 
       /* Kill any inline vertical transform on these three. Double Packaging's video carries
          transform: translateY(-15px) inline, which framed the old 16/10 box where cover
@@ -987,8 +987,8 @@
       .project-tile.morrow-video-tile { aspect-ratio: 4 / 5; }
       /* ...and the Unify tile likewise: the vertical cut (UnifyPromoV), 4:5. */
       .project-tile.unify-video-tile { aspect-ratio: 4 / 5; }
-      /* ...and Tausend Taschen: its portrait hero cut (1080x1592) in 4:5, so the bag is never cut off (Lucas, 16.12.2026). */
-      .project-tile.tt-video-tile { aspect-ratio: 4 / 5; }
+      /* ...but Tausend Taschen is landscape like Cabin Ready (Lucas, 16.12.2026, later the same day): the 16:9 hero in 3:2. */
+      .project-tile.tt-video-tile { aspect-ratio: 3 / 2; }
 
       /* Virtual Cooking's tile carries an inline `box-shadow: none` (the desktop
          render is a cut-out on a transparent ground, where a raised edge would
@@ -1441,7 +1441,7 @@
       </div>
       <a href="/tausend-taschen.html" class="portfolio-media-width" style="display:block;">
         <div class="project-tile tt-video-tile portfolio-media-rounded" style="box-shadow: none; overflow: hidden; cursor: pointer; background: #fff;">
-          <video preload="none" muted loop playsinline style="width: 100%; height: 100%; object-fit: cover; display: block;" aria-label="Glass handbags turning one after another behind the Tausend Taschen lettering" data-preview-src="/videos/tausend-taschen/hero.mp4?v=2" data-preview-mobile="/videos/tausend-taschen/hero-mobile.mp4?v=2" data-preview-poster="/images/tausend-taschen/poster.webp?v=2" data-poster-mobile="/images/tausend-taschen/poster-mobile.webp?v=2" width="960" height="540"></video>
+          <video preload="none" muted loop playsinline style="width: 100%; height: 100%; object-fit: cover; display: block;" aria-label="Glass handbags turning one after another behind the Tausend Taschen lettering" data-preview-src="/videos/tausend-taschen/hero.mp4?v=2" data-preview-poster="/images/tausend-taschen/poster.webp?v=2" width="960" height="540"></video>
         </div>
       </a>
     </div>
