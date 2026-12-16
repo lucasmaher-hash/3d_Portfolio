@@ -2,7 +2,7 @@
 (function () {
   const logoBtn = document.getElementById('logo-btn');
   const pathEl = document.getElementById('logo-morph-path');
-  const IS_LANDING = /^\/2D(\.html)?$/.test(PARENT_PATH) || IS_COLOR_PREVIEW;
+  const IS_LANDING = /^\/2D(\.html)?$/.test(PARENT_PATH);
   const IS_SKETCHES = /^\/sketches(\.html)?$/.test(PARENT_PATH);
 
   // Every outline has 12 clockwise cubic segments starting near 12 o'clock.
