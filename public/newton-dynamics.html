@@ -1013,7 +1013,9 @@
   <style>
     /* Newton Dynamics (Lucas, 16.12.2026): the hero is the store listing itself, the five
        V7 daylight screenshots in one row on the page surface, with room above them so the nav
-       never covers their tops. Phones scroll the row sideways. */
+       never covers their tops. Phones scroll the row sideways. data-nav-shaded on the hero:
+       nothing but page surface sits under the nav here, so the bar keeps its shading
+       (a plain .hero would switch the nav's shadow and light off, see top_row_permanent_V3). */
     .hero.nd-hero {
       aspect-ratio: auto; display: block; box-sizing: border-box; border-top: 0;
       background: var(--bg-surface);
@@ -1072,7 +1074,7 @@
 
     <!-- Hero video -->
     <!-- Hero: the five store screenshots (V7, daylight) -->
-    <div class="hero nd-hero">
+    <div class="hero nd-hero" data-nav-shaded>
       <div class="nd-row">
         <img src="/images/newton-dynamics/slide-1.webp" srcset="/images/newton-dynamics/slide-1-640.webp 640w, /images/newton-dynamics/slide-1.webp 1320w" sizes="(max-width: 640px) 40vw, 19vw" width="1320" height="2868" decoding="async" alt="Screenshot 1: a Newton drone carries a delivery box over a field. Headline: Delivery, Reimagined." />
         <img src="/images/newton-dynamics/slide-2.webp" srcset="/images/newton-dynamics/slide-2-640.webp 640w, /images/newton-dynamics/slide-2.webp 1320w" sizes="(max-width: 640px) 40vw, 19vw" width="1320" height="2868" decoding="async" alt="Screenshot 2: the shop list of the app with Bäckerei Wolf. Headline: Dein Bäcker fliegt jetzt." />

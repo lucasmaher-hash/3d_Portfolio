@@ -667,7 +667,10 @@
           // exists: shadows now darken what is under them and the light is cut out over
           // pictures (.nav-light). It also blinked the shading off/on while a picture slid past
           // the bar. Only the full-bleed hero rule below remains, now at every width.
-          var hero = doc.querySelector('.hero');
+          // A hero marked data-nav-shaded has plain page surface under the bar (its media starts
+          // below the nav, e.g. newton-dynamics.html), so the bar keeps its shading there.
+          // Without the mark a `.hero` switches the shadow AND the light off (Lucas, 16.12.2026).
+          var hero = doc.querySelector('.hero:not([data-nav-shaded])');
           if (hero && hero.offsetHeight > 0) {
             navIsland.classList.toggle('is-2d-mode', window.top.scrollY > hero.offsetHeight - 60);
           } else if (!hero && doc.readyState !== 'loading') {
