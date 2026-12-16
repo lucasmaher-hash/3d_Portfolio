@@ -28,7 +28,7 @@
           try { sessionStorage.setItem('_enter3d', '1'); } catch (e) {}
         } else {
           window._redirecting2d = true;
-          location.replace('/2D.html');
+          location.replace('/2D.html' + location.search);  // keeps ?alle (js/portfolio-mode.js)
         }
       })();
     </script>
@@ -38,6 +38,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Lucas Maher</title>
     <script src="/analytics.js"></script>
+    <script src="/js/portfolio-mode.js"></script>
   <link href="/fonts/roboto-flex-ui.css" rel="stylesheet" />
   <style>
     :root {
