@@ -587,7 +587,7 @@
     // 3D scene (index.html, at "/") is not. The one place to add a new 2D page.
     const PARENT_PATH = window.top.location.pathname;
     const IS_COLOR_PREVIEW = PARENT_PATH === '/a.html';
-    const IS_2D_VIEW = IS_COLOR_PREVIEW || ['2D', 'about2d', 'double-packaging', 'mac-lamp', 'cybercoffee',
+    const IS_2D_VIEW = IS_COLOR_PREVIEW || ['2D', '/about', 'double-packaging', 'mac-lamp', 'cybercoffee',
       'virtual-cooking', 'to-morrow', 'unify'].some(p => PARENT_PATH.includes(p));
 
     // The logo takes the host page's accent (--accent-orange), so it is purple on
@@ -641,7 +641,7 @@
 
     (function () {
       const is2DView = IS_2D_VIEW;
-      const isAbout2D = PARENT_PATH.includes('about2d');
+      const isAbout2D = /^\/about(\.html)?$/.test(PARENT_PATH);
       const navIsland = document.querySelector('.nav-island');
 
       // 3D view: clip hover shadow bleed to the island's own rounded edge
@@ -755,7 +755,7 @@
               window.top.location.href = '/gallery-baked.html';
             } else if (seg.dataset.page === 'about') {
               if (is2DView) {
-                window.top.location.href = '/about2d.html';
+                window.top.location.href = '/about.html';
               } else {
                 window.top.openAboutOverlay();
               }

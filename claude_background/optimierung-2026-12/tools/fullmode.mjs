@@ -100,8 +100,8 @@ for (const [name, launch] of engines) {
       else await checkHome(p, PAGES, lang, tag + ' after logo');
       // About (desktop pill or mobile menu link) -> about2d, then logo back home, still full
       if (w > 640) await navClick(p, '[data-page="about"]');
-      else { await p.goto(base + '/2D.html', { waitUntil: 'load' }); await p.evaluate(() => document.querySelector('.mobile-menu a[data-page="about"]').click()); await p.waitForURL('**/about2d.html'); }
-      if (path(p) !== '/about2d.html') fail(tag, 'about ->', path(p));
+      else { await p.goto(base + '/2D.html', { waitUntil: 'load' }); await p.evaluate(() => document.querySelector('.mobile-menu a[data-page="about"]').click()); await p.waitForURL('**/about.html'); }
+      if (path(p) !== '/about.html') fail(tag, 'about ->', path(p));
       await navClick(p, '#logo-btn');
       if (path(p) !== '/2D.html') fail(tag, 'about logo ->', path(p)); else await checkHome(p, PAGES, lang, tag + ' after about');
       // homepage row click -> project -> back: same scroll spot, still full

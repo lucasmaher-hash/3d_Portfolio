@@ -151,7 +151,7 @@
       } else if (IS_SKETCHES) {
         let back = null;
         try { back = window.top.document.querySelector('.back'); } catch (err) {}
-        const href = (back && back.getAttribute('href')) || '/about2d.html';
+        const href = (back && back.getAttribute('href')) || '/about.html';
         let fromHome = false;
         try {
           const ref = new URL(window.top.document.referrer);

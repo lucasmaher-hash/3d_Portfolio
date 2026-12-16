@@ -72,7 +72,7 @@
   menu.querySelectorAll('[data-page]').forEach(btn => {
     btn.addEventListener('click', e => {
       e.preventDefault(); closeMenu();
-      if (btn.dataset.page === 'about') window.location.href = '/about2d.html';
+      if (btn.dataset.page === 'about') window.location.href = '/about.html';
     });
   });
 

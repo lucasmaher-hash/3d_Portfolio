@@ -67,14 +67,15 @@ Geprüft und verworfen: Mac-Lamp-Fotos 5/6/7.jpg als WebP (bei gleicher Qualitä
 743 statt 753 KB). Desktop-CLS 0,07 (Unify) und 0,05 (Mac-Lamp) beim Scrollen:
 Ursache noch nicht gesucht → in Schritt 9.
 
-## Offen (wartet auf Lucas, Fragen-Ordner)
+## Lucas' Antworten (16.12.2026: dreimal „ja“), umgesetzt
 
-- Cabin-Ready-Desktop-Hero (de+en je 41 MB, `preload=auto`) durch CRF-26-Fassung ersetzen (16,8 MB, SSIM 0,992). Datei gehört der Cabin-Ready-Session.
-- Aufräumliste (`~/Downloads/Portfolio-Fragen/Aufraeumliste.md`) löschen/verschieben.
-- `about2d.html` → `about.html` mit Weiterleitung.
-- Erledigt 16.12.: `<html lang>` folgt jetzt auch dem manuellen Sprachwechsel (site-nav.js, cybercoffee.html; `tools/langswitch.mjs`).
+- Cabin-Ready-Desktop-Hero de+en: 41 → 16,8 MB (CRF 26, SSIM 0,992), `?v=6`. Commit 672abe1.
+- Aufräumliste gelöscht (`git rm`, Historie behält alles), Notizen nach `claude_background/notes/`. Commit f1e8fcf.
+- `about2d.html` → `about.html`, alter Name leitet weiter. Siehe git log.
+- `<html lang>` folgt dem manuellen Sprachwechsel. Commit 92b338b.
+- Übrig, nicht gefragt: `public/color-preview/` (gehörte nur zu a.html) und `IS_COLOR_PREVIEW` in den Navis sind jetzt ungenutzt; weitere Notizen im Hauptordner (`GALLERY-*.md`, `research_notes/`, `design-sources/`, `dev-tuner/`, `wash-tuner/`, `reports/`, `glb-backups/`) betreffen die 3D-Galerie und blieben.
 
-## Aufräum-Kandidaten (bisher gefunden, NICHT gelöscht)
+## Aufräum-Kandidaten (Stand vor dem Löschen, erledigt)
 
 - `public/videos/vaccine/vaccine_render_V1.mov`, `vr-cookbook/timer_V1.mov`,
   `manual_click_V2.mov`: Vorgänger der .mp4, nirgends verlinkt, werden mit deployt.

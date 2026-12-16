@@ -3677,7 +3677,7 @@ function openAbout() {
     })
   }
   closeNavSel()
-  window._nav('/about2d.html?from=3d&scene=' + GALLERY_ENTRY_ID, 'left')
+  window._nav('/about.html?from=3d&scene=' + GALLERY_ENTRY_ID, 'left')
 }
 
 function closeAbout() {

@@ -3,7 +3,7 @@
 const PROJECT_PATHS = new Set([
   '/unify.html', '/double-packaging.html', '/mac-lamp.html',
   '/virtual-cooking.html', '/to-morrow.html', '/cybercoffee.html',
-  '/about2d.html',
+  '/about.html',
 ])
 
 export function installProjectViewer({ onOpen, onClose }) {
