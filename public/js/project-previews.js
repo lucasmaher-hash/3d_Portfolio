@@ -81,7 +81,9 @@
     for (const preview of previews) {
       const rect = preview.host.getBoundingClientRect();
       const visible = Math.min(rect.bottom, innerHeight) - Math.max(rect.top, 0);
-      if (visible < Math.min(rect.height * 0.12, 45)) continue;
+      // visible <= 0 also skips a hidden row (display: none, a zero box): without it
+      // that row counted as "on screen" and loaded its video on the homepage.
+      if (visible <= 0 || visible < Math.min(rect.height * 0.12, 45)) continue;
       const delta = Math.abs(rect.top + rect.height / 2 - center);
       if (delta < distance) {
         nearest = preview;
