@@ -47,7 +47,7 @@ pushen (Deploy läuft über GitHub Actions) und hier eintragen.
 | 5 | `js/site-nav.js` statt 8 Kopien (Menü, Übergang, Nav-Ausblenden) | erledigt, Verhalten = live | 7d04fac |
 | 6 | `exit-3d.js` überall `?v=warm-v2` | erledigt | 51ba1bf |
 | 7 | Mobile Videos Vaccine + Virtual Cooking; `viewport-media.js` lädt vor, kein Schwarz | erledigt | 477701d |
-| 8 | Sprache vor dem ersten Bild setzen | gemessen, Fix offen | |
+| 8 | Sprache vor dem ersten Bild setzen (`lang-early`, CLAUDE.md „No source-language flash“) | erledigt, kein Quelltext mehr sichtbar (de + en) | siehe git log |
 | 9 | UI-Prüfung aller Seiten 390/768/1440, Chrome + WebKit (Overflow, Ecken, Fehler) | offen | |
 | 10 | Aufräum-Kandidaten sammeln (siehe unten) → Fragen-Ordner | offen | |
 | 11 | Fragen-Ordner `~/Downloads/Portfolio-Fragen/` (Bild + Frage daneben) | offen | |

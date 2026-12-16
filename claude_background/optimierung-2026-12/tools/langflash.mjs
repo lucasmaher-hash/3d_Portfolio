@@ -8,7 +8,7 @@ for (const pg of pages) {
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, locale: process.env.LOC || 'de-DE' });
   await ctx.addInitScript(() => {
     window.__frames = [];
-    const snap = () => { const els = [...document.querySelectorAll('[data-i18n],[data-i18n-html]')].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.top < innerHeight; }); window.__frames.push([Math.round(performance.now()), els.length, els.slice(0, 4).map(e => e.textContent.trim().slice(0, 16)).join('|')]); if (performance.now() < 6000) requestAnimationFrame(snap); };
+    const snap = () => { const els = [...document.querySelectorAll('[data-i18n],[data-i18n-html],[data-i18n-wait]')].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.top < innerHeight && getComputedStyle(e).visibility === 'visible'; }); window.__frames.push([Math.round(performance.now()), els.length, els.slice(0, 4).map(e => e.textContent.trim().slice(0, 16)).join('|')]); if (performance.now() < 6000) requestAnimationFrame(snap); };
     requestAnimationFrame(snap);
   });
   const p = await ctx.newPage(); const cdp = await ctx.newCDPSession(p);

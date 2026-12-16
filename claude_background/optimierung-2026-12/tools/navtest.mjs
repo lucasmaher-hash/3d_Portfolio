@@ -2,7 +2,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { chromium } = require('./node_modules/playwright-core');
 const base = process.argv[2];
-const pages = (process.argv[3] || '2D.html,about2d.html,unify2d.html,to.morrow2d.html,virtual_cooking2d.html,mac-lamp2d.html,vaccine2d.html,cabin-ready2d.html').split(',');
+const pages = (process.argv[3] || '2D.html,about2d.html,unify.html,to-morrow.html,virtual-cooking.html,mac-lamp.html,double-packaging.html,cabin-ready.html').split(',');
 const b = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' });
 for (const pg of pages) {
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });

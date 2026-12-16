@@ -1,8 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
   <meta charset="UTF-8" />
   <script>/* lang-detect (2026-11-22, Lucas): first visit only. No stored choice yet -> the first German or English entry in the browser's language list wins (de-DE, de-AT, de-CH -> de), anything else -> en. The de/en toggle overwrites localStorage.lang, so a manual choice always wins. Identical on every page: change all (grep lang-detect). */(function(){try{if(localStorage.getItem('lang'))return;var l=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''],r='en';for(var i=0;i<l.length;i++){var c=String(l[i]).toLowerCase().slice(0,2);if(c==='de'||c==='en'){r=c;break}}localStorage.setItem('lang',r)}catch(e){}})()</script>
+  <script>/* lang-early (2026-12-16): each page is written in one language (its lang attribute; to-morrow.html is German, the rest English) and translated by a script at the end of <body>. Until that has run, a visitor reading the other language would see the source text, so translatable text stays hidden until the page is parsed (DOMContentLoaded comes right after the translation). If the translation fails, the source text still shows then. Identical on every page: change all (grep lang-early). */(function(){try{var d=document.documentElement,l=localStorage.getItem('lang')||'de';if(l!=='de')l='en';if(l===d.lang)return;d.lang=l;d.classList.add('i18n-wait');document.addEventListener('DOMContentLoaded',function(){d.classList.remove('i18n-wait')})}catch(e){}})()</script>
+  <style>html.i18n-wait [data-i18n],html.i18n-wait [data-i18n-html],html.i18n-wait [data-i18n-wait]{visibility:hidden}</style>
   <!-- DARK MODE DETACHED 2026-10-06 (Lucas): kept for a future return, see CLAUDE.md "Dark mode — detached". This pre-paint script no longer runs, so nothing sets
        data-theme: no stored choice, no evening clock.
   <script>/* dark mode before first paint. A stored choice wins; with none, 20:00-08:00 local time opens dark. Same rule as read() in /theme/theme.js — change both. See /theme/dark-mobile.css */(function(){try{var t=localStorage.getItem('theme'),h=new Date().getHours();if(t==='dark'||(t!=='light'&&(h>=20||h<8)))document.documentElement.setAttribute('data-theme','dark')}catch(e){}})()</script> -->
@@ -2823,7 +2825,7 @@
         <button class="mobile-mode-btn" data-theme-choice="light" aria-label="Hell"><svg class="theme-pix" viewBox="0 0 13 13" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="11" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="5" y="3" width="3" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="0" y="6" width="2" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="11" y="6" width="2" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="5" y="9" width="3" height="1"/><rect x="2" y="10" width="1" height="1"/><rect x="10" y="10" width="1" height="1"/><rect x="1" y="11" width="1" height="1"/><rect x="6" y="11" width="1" height="1"/><rect x="11" y="11" width="1" height="1"/><rect x="6" y="12" width="1" height="1"/></svg></button>
         <button class="mobile-mode-btn" data-theme-choice="dark" aria-label="Dunkel"><svg class="theme-pix" viewBox="0 0 13 13" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="0" width="5" height="1"/><rect x="2" y="1" width="4" height="1"/><rect x="1" y="2" width="4" height="1"/><rect x="1" y="3" width="3" height="1"/><rect x="0" y="4" width="4" height="1"/><rect x="0" y="5" width="4" height="1"/><rect x="0" y="6" width="4" height="1"/><rect x="0" y="7" width="4" height="1"/><rect x="0" y="8" width="5" height="1"/><rect x="11" y="8" width="1" height="1"/><rect x="1" y="9" width="6" height="1"/><rect x="10" y="9" width="2" height="1"/><rect x="1" y="10" width="11" height="1"/><rect x="2" y="11" width="9" height="1"/><rect x="4" y="12" width="5" height="1"/></svg></button>
       </div> -->
-      <a class="mobile-nav-btn" data-page="about" data-i18n="menu-about">About</a>
+      <a class="mobile-nav-btn" data-page="about" data-i18n="menu-about">Über mich</a>
       <!-- Language toggle. Deliberately the SAME component as the 2D/3D toggle
            above — same two classes, no styling of its own — so the pair can
            never drift apart. The nav bar's own de/en text is hidden below
@@ -3662,7 +3664,7 @@ description: Use when designing or extending any screen
         <div class="project-nav-item-inner">
           <div class="project-nav-top">
             <span class="project-nav-number">02</span>
-            <span class="project-nav-label" data-i18n="nav-prev">&lt;&lt; PREVIOUS</span>
+            <span class="project-nav-label" data-i18n="nav-prev">&lt;&lt; ZURÜCK</span>
           </div>
           <span class="project-nav-title">Unify</span>
         </div>
@@ -3670,7 +3672,7 @@ description: Use when designing or extending any screen
       <a href="/virtual-cooking.html" class="project-nav-item" style="text-align: right;">
         <div class="project-nav-item-inner">
           <div class="project-nav-top">
-            <span class="project-nav-label" data-i18n="nav-next">NEXT &gt;&gt;</span>
+            <span class="project-nav-label" data-i18n="nav-next">WEITER &gt;&gt;</span>
             <span class="project-nav-number">04</span>
           </div>
           <span class="project-nav-title">Virtual Cooking</span>

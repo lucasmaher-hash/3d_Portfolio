@@ -7,7 +7,7 @@ const { chromium } = require('./node_modules/playwright-core');
 
 const BASE = process.argv[2] || 'https://lucasmaher.com';
 const OUT = process.argv[3] || 'out.json';
-const PAGES = (process.argv[4] || '2D.html,about2d.html,sketches.html,unify2d.html,to.morrow2d.html,virtual_cooking2d.html,mac-lamp2d.html,vaccine2d.html,cabin-ready2d.html').split(',');
+const PAGES = (process.argv[4] || '2D.html,about2d.html,sketches.html,unify.html,to-morrow.html,virtual-cooking.html,mac-lamp.html,double-packaging.html,cabin-ready.html').split(',');
 const ONLY = process.argv[5];
 
 const PROFILES = {
