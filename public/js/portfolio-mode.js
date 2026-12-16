@@ -3,7 +3,8 @@
 // Full: every project. Opened by a triple click on empty space in the homepage
 // footer, or by the link /2D.html?alle. It lasts for this tab (sessionStorage), so
 // Home and prev/next stay in it; a new tab starts public. There is no visible switch.
-// A second triple click goes back to public.
+// A second triple click goes back to public. The switch happens in place, without a
+// reload, and the footer stays where it is on screen (Lucas: no jump either way).
 //
 // This list is the one place that decides which projects are public. The homepage
 // marks each row with data-project="<id>"; project pages renumber their prev/next
@@ -19,40 +20,42 @@
     { id: 'double-packaging', title: 'Double Packaging', url: '/double-packaging.html', public: true },
   ];
   var KEY = 'portfolioAll';
-  var REVEAL_KEY = 'portfolioAllReveal';
+  var ALLE = /[?&]alle(=|&|$)/;
 
   var all = false;
   try {
-    if (/[?&]alle(=|&|$)/.test(location.search)) sessionStorage.setItem(KEY, '1');
+    if (ALLE.test(location.search)) sessionStorage.setItem(KEY, '1');
     all = sessionStorage.getItem(KEY) === '1';
   } catch (e) {}
 
-  var shown = PROJECTS.filter(function (p) { return all || p.public; });
+  var shown = [];
+  var hideStyle = document.createElement('style');
+  document.head.appendChild(hideStyle);
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
 
-  if (all) document.documentElement.classList.add('all-projects');
-  var hiddenSelector = PROJECTS.filter(function (p) { return !all && !p.public; })
-    .map(function (p) { return '[data-project="' + p.id + '"]'; }).join(',');
-  if (hiddenSelector) {
-    var style = document.createElement('style');
-    style.textContent = hiddenSelector + '{display:none!important}';
-    document.head.appendChild(style);
-  }
+  var api = window.PORTFOLIO = {
+    // Every project page, hidden ones too: the nav iframe reads it to know it sits on a 2D page.
+    pages: PROJECTS.map(function (p) { return p.url; }),
+    layoutHomepage: layoutHomepage,
+  };
 
-  function setMode(on) {
-    try {
-      if (on) { sessionStorage.setItem(KEY, '1'); sessionStorage.setItem(REVEAL_KEY, '1'); }
-      else sessionStorage.removeItem(KEY);
-    } catch (e) { return; }
-    // ?alle in the address would switch it straight back on after the reload.
-    if (!on && /[?&]alle(=|&|$)/.test(location.search)) location.replace(location.pathname);
-    else location.reload();
+  function applyMode() {
+    shown = PROJECTS.filter(function (p) { return all || p.public; });
+    api.all = all;
+    api.projects = shown;
+    document.documentElement.classList.toggle('all-projects', all);
+    hideStyle.textContent = PROJECTS.filter(function (p) { return !all && !p.public; })
+      .map(function (p) { return '[data-project="' + p.id + '"]{display:none!important}'; }).join('');
   }
+  applyMode();
 
   // Homepage: number the rows in the current version and keep the sides
-  // alternating. Call it right after the last row, before the page's applyLang().
+  // alternating. Rows are authored for the public order, so the public version
+  // changes nothing. Call it right after the last row, before the page's applyLang().
   function layoutHomepage() {
-    if (!all) return;
+    var lang = 'en';
+    try { lang = localStorage.getItem('lang') || 'de'; } catch (e) {}
+    var word = lang === 'de' ? 'Projekt ' : 'Project ';
     var rows = document.querySelectorAll('.project-section[data-project]');
     var publicPos = 0;
     shown.forEach(function (p, i) {
@@ -60,26 +63,50 @@
       for (var r = 0; r < rows.length; r++) if (rows[r].dataset.project === p.id) row = rows[r];
       if (!row) return;
       var label = row.querySelector('.project-label');
-      if (label) {
+      if (label && label.getAttribute('data-i18n') !== 'label-project-' + pad(i + 1)) {
         label.setAttribute('data-i18n', 'label-project-' + pad(i + 1));
-        label.textContent = 'Project ' + pad(i + 1);
+        label.textContent = word + pad(i + 1);
       }
-      // Each row's side is authored for the public order; flip the rows whose
-      // position changed parity because a hidden project now sits above them.
-      if (p.public) { if (publicPos % 2 !== i % 2) row.setAttribute('data-flip', ''); publicPos++; }
+      // Flip the rows whose position changed parity because a hidden project now sits above them.
+      if (p.public) { row.toggleAttribute('data-flip', publicPos % 2 !== i % 2); publicPos++; }
     });
   }
 
-  // Project pages: point prev/next at the neighbours in the full order.
+  // Homepage footer: switch in place and keep the footer still on screen.
+  function setMode(on, footer) {
+    try { if (on) sessionStorage.setItem(KEY, '1'); else sessionStorage.removeItem(KEY); } catch (e) { return; }
+    // ?alle in the address would switch it straight back on after a reload.
+    if (!on && ALLE.test(location.search)) {
+      var q = location.search.slice(1).split('&').filter(function (s) { return !/^alle(=|$)/.test(s); }).join('&');
+      history.replaceState(history.state, '', location.pathname + (q ? '?' + q : '') + location.hash);
+    }
+    var root = document.documentElement;
+    var before = footer.getBoundingClientRect().top;
+    root.style.overflowAnchor = 'none';   // the browser's own anchoring would move it a second time
+    all = on;
+    applyMode();
+    layoutHomepage();
+    window.scrollTo(0, window.scrollY + footer.getBoundingClientRect().top - before);
+    requestAnimationFrame(function () { root.style.overflowAnchor = ''; });
+    // The page got taller or shorter: scroll dots and the nav light re-measure on resize.
+    window.dispatchEvent(new Event('resize'));
+  }
+
+  // Project pages: point prev/next at the neighbours in the full order. Public pages
+  // are authored for the public order and need nothing in the public version.
   function layoutProjectNav() {
-    if (!all) return;
-    var here = -1;
     // GitHub Pages also serves /unify for /unify.html.
     var path = location.pathname.replace(/\.html$/, '') + '.html';
-    shown.forEach(function (p, i) { if (p.url === path) here = i; });
-    if (here < 0) return;
+    var at = -1;
+    PROJECTS.forEach(function (p, i) { if (p.url === path) at = i; });
+    if (at < 0) return;
+    var isShown = function (p) { return shown.indexOf(p) >= 0; };
+    if (isShown(PROJECTS[at]) && !all) return;
+    // A page outside this version (Cybercoffee opened by its own link in the public
+    // version) links the nearest shown projects, numbered as on the homepage.
+    var neighbours = [PROJECTS.slice(0, at).filter(isShown).pop(), PROJECTS.slice(at + 1).filter(isShown)[0]];
     var items = document.querySelectorAll('.project-nav > .project-nav-item');
-    [shown[here - 1], shown[here + 1]].forEach(function (p, side) {
+    neighbours.forEach(function (p, side) {
       var item = items[side];
       if (!p || !item || item.tagName !== 'A') return;
       item.setAttribute('href', p.url);
@@ -102,30 +129,12 @@
       var now = Date.now();
       count = now - last < 500 ? count + 1 : 1;
       last = now;
-      if (count === 3) { count = 0; setMode(!all); }
+      if (count === 3) { count = 0; setMode(!all, footer); }
     });
-    // After switching on, show where the change is: the first project only the
-    // full version has.
-    var reveal = false;
-    try { reveal = sessionStorage.getItem(REVEAL_KEY) === '1'; sessionStorage.removeItem(REVEAL_KEY); } catch (e) {}
-    if (!reveal || !all) return;
-    var first = PROJECTS.filter(function (p) { return !p.public; })[0];
-    var row = first && document.querySelector('.project-section[data-project="' + first.id + '"]');
-    if (!row) return;
-    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    requestAnimationFrame(function () { row.scrollIntoView({ block: 'center' }); });
   }
 
   document.addEventListener('DOMContentLoaded', function () {
     layoutProjectNav();
     bindFooter();
   });
-
-  window.PORTFOLIO = {
-    all: all,
-    projects: shown,
-    // Every project page, hidden ones too: the nav iframe reads it to know it sits on a 2D page.
-    pages: PROJECTS.map(function (p) { return p.url; }),
-    layoutHomepage: layoutHomepage,
-  };
 })();

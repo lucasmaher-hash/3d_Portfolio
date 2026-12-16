@@ -54,6 +54,7 @@ pushen (Deploy läuft über GitHub Actions) und hier eintragen.
 | 12 | Abschlussmessung (`measure.mjs` live) + Bericht an Lucas | offen | |
 | 13 | Zwei Versionen (Dreifachklick Footer, `?alle`) | erledigt, Chrome + WebKit | 89e2a69 |
 | 14 | Saubere Projekt-URLs, alte Namen leiten weiter | erledigt | siehe git log |
+| 15 | Volle Version geprüft (`tools/fullmode.mjs`, `gallery3d.mjs`): alle Wege, Chrome + WebKit, 1440/390, de/en; Umschalten jetzt ohne Neuladen, Footer bleibt stehen | erledigt, ALL PASS | siehe git log |
 
 Schritt 8, Befund (live, `tools/langflash.mjs`, Handy gedrosselt): Deutsche Besucher
 sehen auf allen 2D-Seiten 30–250 ms lang englischen Text, weil das HTML englisch ist
@@ -72,7 +73,8 @@ Ursache noch nicht gesucht → in Schritt 9.
   `manual_click_V2.mov`: Vorgänger der .mp4, nirgends verlinkt, werden mit deployt.
 - `public/js/vendor/flubber-0.4.2.min.js`: nur noch Rückfallebene des Blobs, behalten.
 - Entwürfe: `public/a.html`, `to.morrow2d1.html`, `to.morrow2d2.html`,
-  `to.morrow2d2-unison.html`, `to-shove2d.html`, `Questionmark_Button3d.html`.
+  `to.morrow2d2-unison.html`, `to-shove2d.html`. NICHT `Questionmark_Button3d.html`:
+  die 3D-Galerie lädt sie (gesehen im Frame-Test 16.12.).
 - Root: alte Notizen `shove95-*`, `*-casestudy-plan.md`, `timetable-source.html` –
   prüfen, ob Lucas sie braucht.
 - `public/de-desktop-full.png`, `de-mobil-full.png` (ungetrackt, 7,7 MB) – gehören
