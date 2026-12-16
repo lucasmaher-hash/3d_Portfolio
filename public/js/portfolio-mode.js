@@ -15,9 +15,9 @@
     { id: 'unify', title: 'Unify', url: '/unify.html', public: true },
     { id: 'tomorrow', title: 'to.morrow', url: '/to-morrow.html', public: true },
     { id: 'virtual-cooking', title: 'Virtual Cooking', url: '/virtual-cooking.html', public: true },
-    { id: 'cybercoffee', title: 'Cybercoffee', url: '/cybercoffee.html', public: false },
     { id: 'mac-lamp', title: 'Mac-Lamp', url: '/mac-lamp.html', public: true },
     { id: 'double-packaging', title: 'Double Packaging', url: '/double-packaging.html', public: true },
+    { id: 'cybercoffee', title: 'Cybercoffee', url: '/cybercoffee.html', public: false },
     { id: 'tausend-taschen', title: 'Tausend Taschen', url: '/tausend-taschen.html', public: false },
     { id: 'newton-dynamics', title: 'Newton Dynamics', url: '/newton-dynamics.html', public: false },
   ];
@@ -114,7 +114,7 @@
       var item = items[side];
       if (!p || !item) return;
       // An empty slot (the last public project has no 'next') becomes a link to the
-      // hidden neighbour, e.g. Double Packaging -> Tausend Taschen in the full version.
+      // hidden neighbour, e.g. Double Packaging -> Cybercoffee in the full version.
       if (item.tagName !== 'A') {
         if (item.children.length) return;
         var de = (function () { try { return localStorage.getItem('lang') !== 'en'; } catch (e) { return true; } })();

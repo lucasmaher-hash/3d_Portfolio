@@ -332,14 +332,7 @@
 
     .process-steps > * + * { margin-top: clamp(64px, 9vw, 120px); }
 
-    /* ── Sticky scroll-spin ──────────────────────────────────────
-       A tall spacer pins .spin-sticky; scroll progress spins the machine
-       (centered), then slides it center→right while the copy fades in.
-       The end (pinned) state = machine right + text left. */
-    .spin-scrolly {
-      position: relative;   /* no pin any more: the machine turns on its own clock (5 s per turn) */
-    }
-
+    /* Transparent turntable, animated only while visible. */
     .spin-sticky {
       position: static;
       padding: clamp(24px, 4vw, 56px) 0;
@@ -375,7 +368,7 @@
       will-change: transform;
     }
 
-    .spin video { width: 100%; height: auto; display: block; }
+    .spin img { width: 100%; height: auto; display: block; }
 
     /* Process stills — constrained + staggered, caption below image,
        natural aspect ratio (no crop) */
@@ -476,39 +469,14 @@
          .result-egg's own flex centring, so nothing else moves. */
       .result-egg { justify-self: stretch; }
       .result-copy { order: 2; }
-      /* Sticky spin on small screens: layout goes STACKED (machine above caption)
-         but the pin is KEPT, so the section holds still until the full 56-frame
-         turn has played instead of scrolling past mid-spin.
-         .spin-scrolly deliberately does NOT get `height: auto` here — it inherits
-         the 240vh spacer that gives the pin its scroll room. The slide/fade phases
-         are still skipped (that is the innerWidth check in initSpin), so the spin
-         is remapped to span the WHOLE pinned range on mobile rather than finishing
-         at SPIN_END = 0.55 and then holding you for another 45% doing nothing.
-         min-height rather than height: the stacked machine + caption is content-sized,
-         so this centres it in the viewport when it fits and simply grows if it doesn't,
-         instead of overflowing a hard 100vh box on a short phone. svh (not vh) so the
-         mobile browser's collapsing toolbar can't make it jump. */
+      /* Stack the machine above the caption on phones. */
       .spin-sticky { position: static; height: auto; min-height: 0; }
       .spin-stage {
         position: static; width: 100%; height: auto;
         display: flex; flex-direction: column; align-items: center; gap: 18px;
       }
       .spin-copy { position: static; transform: none; opacity: 1; width: 100%; order: 2; }
-      /* The frames are 640x619 — nearly square — so WIDTH is what drives the
-         machine's height, and that height is what decides how much dead space is
-         left above and below it inside the pinned box.
-         `calc(100% + 40px)` lets the machine ALONE break out of the section's
-         20px gutter and run edge to edge: the stage is only 350px wide at a
-         390px viewport, so this buys back the full 390 and takes the machine
-         from 325px to 377px tall — 26px less blank above and below. The caption
-         is deliberately NOT broken out; it keeps the gutter, so body text never
-         touches the screen edge.
-         That is the whole lever. Blank inside a pin is `viewport - content`, and
-         the content cannot grow any other way: the frames are already tightly
-         cropped (measured across the turn: only 6% empty margin horizontally,
-         4.5% vertically), and shrinking the pinned box BACKFIRES, because the
-         sticky element is the only child of the 240vh spacer, so whatever height
-         it gives up reappears as blank spacer below it during the pin. */
+      /* Extend the machine across the two 20px gutters. */
       .spin { position: static; transform: none; width: min(520px, calc(100% + 40px)); order: 1; }
       .spin-stage { gap: 12px; }
     }
@@ -1116,15 +1084,12 @@
 
       <p class="guide-text" data-i18n-html="process-intro">Brushed aluminium, a stark digital typeface and a CRT-era colour palette set the tone — but the goal was never nostalgia for its own sake. Every material and type choice had to keep the machine reading as familiar and futuristic at once.</p>
 
-      <!-- Sticky scroll-spin: machine starts centred + spins a full turn while
-           pinned, then slides to the right as the caption fades in on the left.
-           The turntable plays only while visible. -->
       <section class="spin-scrolly" id="spin-scrolly" style="margin-top: clamp(40px, 6vw, 80px);">
         <div class="spin-sticky">
           <div class="spin-stage">
             <p class="spin-copy guide-text" id="spin-copy" data-i18n-html="process-1">How the machine came together — from the first rough shape to the finished build.</p>
             <div class="spin" id="spin">
-              <video src="/videos/kaffeemaschine/turntable.mp4" poster="/images/cybercoffee/spin/frame_001.webp" width="640" height="620" loop muted playsinline preload="none" data-viewport-video="motion" aria-label="Cybercoffee machine rotating"></video>
+              <img id="spin-img" src="/images/cybercoffee/spin/frame_001.webp" width="640" height="619" decoding="async" alt="Cybercoffee machine rotating" />
             </div>
           </div>
         </div>
@@ -1171,24 +1136,16 @@
 
     <!-- Project nav -->
     <div class="project-nav">
-      <a href="/virtual-cooking.html" class="project-nav-item">
+      <a href="/double-packaging.html" class="project-nav-item">
         <div class="project-nav-item-inner">
           <div class="project-nav-top">
-            <span class="project-nav-number">04</span>
+            <span class="project-nav-number">06</span>
             <span class="project-nav-label" data-i18n="nav-prev">&lt;&lt; PREVIOUS</span>
           </div>
-          <span class="project-nav-title">Virtual Cooking</span>
+          <span class="project-nav-title">Double Packaging</span>
         </div>
       </a>
-      <a href="/mac-lamp.html" class="project-nav-item" style="text-align: right;">
-        <div class="project-nav-item-inner">
-          <div class="project-nav-top">
-            <span class="project-nav-label" data-i18n="nav-next">NEXT &gt;&gt;</span>
-            <span class="project-nav-number">06</span>
-          </div>
-          <span class="project-nav-title">Mac-Lamp</span>
-        </div>
-      </a>
+      <div class="project-nav-item"></div>
     </div>
 
   </div>
@@ -1419,7 +1376,39 @@
     })();
   </script>
 
-  <script src="/js/viewport-media.js" defer></script>
+  <script>
+    // Preload one viewport ahead. Keep the transparent still if decoding fails.
+    (function initSpin() {
+      const img = document.getElementById('spin-img');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const frames = Array.from({ length: 56 }, (_, i) =>
+        img.src.replace('frame_001', 'frame_' + String(i + 1).padStart(3, '0')));
+      let ready = false, visible = false, timer = null, current = 0;
+      function update() {
+        clearInterval(timer);
+        if (!ready || !visible || document.hidden) return;
+        timer = setInterval(() => {
+          current = (current + 1) % frames.length;
+          img.src = frames[current];
+        }, 3500 / frames.length);
+      }
+      const preload = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        preload.disconnect();
+        Promise.all(frames.map(src => {
+          const frame = new Image();
+          frame.src = src;
+          return frame.decode();
+        })).then(() => { ready = true; update(); }).catch(() => {});
+      }, { rootMargin: '100% 0px' });
+      preload.observe(img);
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        update();
+      }).observe(img);
+      document.addEventListener('visibilitychange', update);
+    })();
+  </script>
 <script src="/js/dot-lines.js"></script>
 </body>
 </html>

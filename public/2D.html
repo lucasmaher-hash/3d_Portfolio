@@ -542,33 +542,7 @@
          font-size rule for .btn-view-work in the last @media block below is now inert. */
       .btn-view-work { display: none; }
 
-      /* Cybercoffee: tile ratio set to the video's OWN intrinsic ratio, so the video
-         fills the tile edge to edge with no letterboxing and no crop — it previously
-         used a squarer tile (16/21) its near-square video could not fill, leaving
-         dead space left/right. Ratio is the file's measured pixel dimensions (mdls),
-         not the intrinsic ratio CSS could infer — a tile can't read its child's
-         ratio. If the video is re-exported at a different size, update this number. */
-      .project-tile.tile-tall-media { aspect-ratio: 1064 / 1104; }  /* Cybercoffee */
-
-      /* Cybercoffee's video has #D7D7DE (215,215,222) baked in behind the machine
-         while the page is #DCDCE3 (220,220,227) — a uniform +5 per channel. Once the
-         video fills the tile edge to edge (ratio match above) that 5-level step meets
-         the page directly and reads as a visible flat patch. brightness() is
-         multiplicative and lands it exactly: 215 x 1.023 = 219.9 -> 220 and
-         222 x 1.023 = 227.1 -> 227. The same 2.3% lift on the artwork is
-         imperceptible (near-black outlines go 26 -> 27).
-
-         ENGINE SPLIT — do not "correct" this from a Chrome measurement:
-           · iOS Safari renders the video's RAW baked value, so the seam is real
-             there and this filter removes it. Confirmed on device.
-           · Chromium colour-manages the video's BT.709 profile and already
-             composites the background to #DCDCE3 on its own, so measuring the
-             composited pixel in Chrome shows NO seam, and this filter measures
-             +5 light there (#E1E1E7).
-         Reading the raw frame via canvas drawImage() gives #D7D7DE in Chrome too —
-         i.e. the decode and the composite disagree, which is what makes Chrome the
-         wrong place to calibrate this. The device is the source of truth. */
-      /* (removed 2026-10-23: the new loop sits on navy, nothing to match to the page) */
+      .project-tile.tile-tall-media { aspect-ratio: 3 / 2; }  /* Cybercoffee */
 
       /* Virtual Cooking, Mac-Lamp, Double Packaging: a TALLER tile, so object-fit: cover
          crops the LEFT AND RIGHT only. This replaces an earlier transform: scale(), which
@@ -1354,33 +1328,6 @@
       </a>
     </div>
 
-    <div class="project-section reverse" data-project="cybercoffee" style="align-items: stretch;">
-      <a href="/cybercoffee.html" class="portfolio-media-width" style="display:block;">
-        <!-- The Cybercoffee loop (2026-10-23): the interactive machine with its 3D egg, filmed
-             frame by frame on a virtual clock by scripts/kaffeemaschine/film/ (film.html =
-             the steps and the touch cursor, render.mjs = capture + encode), on the hero
-             render's navy. Same steps and framing as the old flat recording it replaced.
-             Desktop: 1340x1104 = the tile's own 680/560; phones (<=640px): its middle
-             1064x1104, the old file's ratio, which the phone tile uses (.tile-tall-media). -->
-          <div class="project-tile tile-tall-media portfolio-media-rounded" style="box-shadow: none; overflow: hidden; cursor: pointer;">
-          <video class="cc-loop" loop muted playsinline preload="none" style="width: 100%; height: 100%; object-fit: cover; display: block;" data-preview-src="/videos/kaffeemaschine/cybercoffee-loop.mp4?v=2" data-preview-mobile="/videos/kaffeemaschine/cybercoffee-loop-mobile.mp4?v=2" data-preview-poster="/images/cybercoffee/loop-poster.webp?v=20261023b" data-poster-mobile="/images/cybercoffee/loop-poster-mobile.webp?v=20261023b" width="920" height="758"></video>
-        </div>
-      </a>
-      <div class="project-content">
-        <div class="project-title-block">
-          <p class="project-label" style="font-family: 'Roboto Flex UI', 'Roboto Flex', sans-serif; font-size-adjust: 0.4; font-size: 20px;" data-i18n="label-project-05">Project 05</p>
-          <h2 class="project-title">Cybercoffee</h2>
-        </div>
-        <div class="project-tags">
-          <div class="tag">2026</div>
-          <div class="tag">UI/UX</div>
-          <div class="tag">Figma</div>
-          <div class="tag">Prototyping</div>
-        </div>
-        <a href="/cybercoffee.html" class="btn-view-work" data-i18n="btn-view-work" style="margin-top: auto; align-self: flex-start;">View Work</a>
-      </div>
-    </div>
-
     <div class="project-section reverse" data-project="mac-lamp" style="align-items: stretch;">
       <div class="project-tile tile-crop-sides portfolio-media-width" style="position: relative;">
         <a href="/mac-lamp.html" class="portfolio-media-rounded" style="position: absolute; inset: 0; overflow: hidden; text-decoration: none; display: block;">
@@ -1423,9 +1370,30 @@
       </div>
     </div>
 
-    <!-- Tausend Taschen: hidden project (full version only), at the end of the list. -->
+    <div class="project-section reverse" data-project="cybercoffee" style="align-items: stretch;">
+      <a href="/cybercoffee.html" class="portfolio-media-width" style="display:block;">
+        <!-- The mobile cut extends the navy backdrop to 3:2, keeping the whole machine visible. -->
+        <div class="project-tile tile-tall-media portfolio-media-rounded" style="box-shadow: none; overflow: hidden; cursor: pointer;">
+          <video class="cc-loop" loop muted playsinline preload="none" style="width: 100%; height: 100%; object-fit: cover; display: block;" data-preview-src="/videos/kaffeemaschine/cybercoffee-loop.mp4?v=2" data-preview-mobile="/videos/kaffeemaschine/cybercoffee-loop-mobile.mp4?v=3" data-preview-poster="/images/cybercoffee/loop-poster.webp?v=20261023b" data-poster-mobile="/images/cybercoffee/loop-poster-mobile.webp?v=3" width="920" height="758"></video>
+        </div>
+      </a>
+      <div class="project-content">
+        <div class="project-title-block">
+          <p class="project-label" style="font-family: 'Roboto Flex UI', 'Roboto Flex', sans-serif; font-size-adjust: 0.4; font-size: 20px;" data-i18n="label-project-07">Project 07</p>
+          <h2 class="project-title">Cybercoffee</h2>
+        </div>
+        <div class="project-tags">
+          <div class="tag">2026</div>
+          <div class="tag">UI/UX</div>
+          <div class="tag">Figma</div>
+          <div class="tag">Prototyping</div>
+        </div>
+        <a href="/cybercoffee.html" class="btn-view-work" data-i18n="btn-view-work" style="margin-top: auto; align-self: flex-start;">View Work</a>
+      </div>
+    </div>
+
     <div class="project-section" data-project="tausend-taschen" style="align-items: stretch;">
-      <!-- Position 8 in the full version: text left, tile right (Double Packaging above is flipped to tile-left there). -->
+      <!-- Position 8 in the full version: text left, tile right. -->
       <div class="project-content">
         <div class="project-title-block">
           <p class="project-label" style="font-family: 'Roboto Flex UI', 'Roboto Flex', sans-serif; font-size-adjust: 0.4; font-size: 20px;" data-i18n="label-project-08">Project 08</p>
