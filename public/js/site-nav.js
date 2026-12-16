@@ -98,7 +98,11 @@
     });
   });
   window.addEventListener('message', e => {
-    if (e.data && e.data.type === 'lang-change') markLang(e.data.lang);
+    if (!e.data || e.data.type !== 'lang-change') return;
+    markLang(e.data.lang);
+    // <html lang> follows the reader's language (lang-early sets it on load), so
+    // hyphenation and screen readers match the text after a manual switch too.
+    document.documentElement.lang = e.data.lang === 'de' ? 'de' : 'en';
   });
 })();
 

@@ -72,7 +72,7 @@ Ursache noch nicht gesucht → in Schritt 9.
 - Cabin-Ready-Desktop-Hero (de+en je 41 MB, `preload=auto`) durch CRF-26-Fassung ersetzen (16,8 MB, SSIM 0,992). Datei gehört der Cabin-Ready-Session.
 - Aufräumliste (`~/Downloads/Portfolio-Fragen/Aufraeumliste.md`) löschen/verschieben.
 - `about2d.html` → `about.html` mit Weiterleitung.
-- Klein, ohne Frage: `<html lang>` folgt beim manuellen Sprachwechsel nur auf to-morrow.html (applyLang setzt es nur dort).
+- Erledigt 16.12.: `<html lang>` folgt jetzt auch dem manuellen Sprachwechsel (site-nav.js, cybercoffee.html; `tools/langswitch.mjs`).
 
 ## Aufräum-Kandidaten (bisher gefunden, NICHT gelöscht)
 
