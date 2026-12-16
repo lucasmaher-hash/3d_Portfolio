@@ -178,3 +178,32 @@
   window.addEventListener('resize', scheduleSnap);
   if (mq.addEventListener) mq.addEventListener('change', scheduleSnap);
 })();
+
+// ── One divider between sections, never two (Lucas, 16.12.2026) ─────────────
+// When a section with a border-bottom sits directly on one with a border-top, the
+// two 1px lines stack into a single thick line. The common case (section above
+// .project-nav) is handled in /theme/content-ink.css before first paint; this
+// catches every other pair among .page-wrapper's direct children: it drops the
+// upper border and logs which elements met, so the markup can be fixed too.
+(function () {
+  function px(cs, side) {
+    return cs['border' + side + 'Style'] !== 'none' ? parseFloat(cs['border' + side + 'Width']) || 0 : 0;
+  }
+  function collapse() {
+    var wrap = document.querySelector('.page-wrapper');
+    if (!wrap) return;
+    var kids = Array.prototype.filter.call(wrap.children, function (el) {
+      return getComputedStyle(el).display !== 'none' && el.getBoundingClientRect().height > 0;
+    });
+    for (var i = 0; i + 1 < kids.length; i++) {
+      var a = kids[i], b = kids[i + 1];
+      var ca = getComputedStyle(a), cb = getComputedStyle(b);
+      if (!px(ca, 'Bottom') || !px(cb, 'Top')) continue;
+      if (Math.abs(b.getBoundingClientRect().top - a.getBoundingClientRect().bottom) > 1.5) continue;
+      a.style.borderBottomWidth = '0';
+      console.warn('page-chrome: stacked divider removed between', a, 'and', b);
+    }
+  }
+  document.addEventListener('DOMContentLoaded', collapse);
+  window.addEventListener('load', collapse);
+})();

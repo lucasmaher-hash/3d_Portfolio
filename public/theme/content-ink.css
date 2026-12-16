@@ -25,3 +25,13 @@
 .page-wrapper .fact-src {
   opacity: 1;
 }
+
+/* One divider between sections, never two (Lucas, 16.12.2026: "the bottom line is
+   doubled, this happens real often"). .project-nav draws its own border-top, so the
+   section right above it must not also draw a border-bottom: the two 1px lines land
+   on top of each other and read as one thick line. New pages are copied from older
+   ones whose last section had border-bottom: none inline; this rule makes that
+   unnecessary. /js/page-chrome.js catches any other stacked pair at runtime. */
+.page-wrapper > :has(+ .project-nav) {
+  border-bottom-width: 0 !important;
+}
