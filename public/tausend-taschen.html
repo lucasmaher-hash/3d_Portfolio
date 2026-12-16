@@ -1016,7 +1016,7 @@
     .hero { aspect-ratio: 16 / 9; background: #fff; }
     .hero video { width: 100%; height: 100%; max-width: none; object-fit: cover; }
     @media (max-width: 640px) {
-      .hero { aspect-ratio: 3 / 5; box-sizing: border-box; border-top: 0; padding-bottom: 0; }
+      .hero { aspect-ratio: 1080 / 1592; box-sizing: border-box; border-top: 0; padding-bottom: 0; }
       .hero video { width: 100%; height: 100%; }
     }
   </style>
@@ -1053,7 +1053,8 @@
 
     <!-- Hero video -->
     <div class="hero">
-      <video poster="/images/tausend-taschen/poster.webp?v=1" width="1920" height="1080" loop muted playsinline autoplay aria-label="Glass handbags turning one after another behind the Tausend Taschen lettering"><source src="/videos/tausend-taschen/hero.mp4?v=1" media="(min-width: 641px)"><source src="/videos/tausend-taschen/hero-mobile.mp4?v=1"></video>
+      <video poster="/images/tausend-taschen/poster.webp?v=2" width="1920" height="1080" loop muted playsinline autoplay aria-label="Glass handbags turning one after another behind the Tausend Taschen lettering"><source src="/videos/tausend-taschen/hero.mp4?v=2" media="(min-width: 641px)"><source src="/videos/tausend-taschen/hero-mobile.mp4?v=2"></video>
+      <script>/* phones play the portrait cut: give them its own first frame as poster */(function(){var v=document.currentScript.previousElementSibling;if(matchMedia('(max-width: 640px)').matches)v.poster='/images/tausend-taschen/poster-mobile.webp?v=2';})()</script>
     </div>
 
     <!-- Header -->
@@ -1093,6 +1094,18 @@
         </div>
       </div>
     </div>
+    <div class="project-nav">
+      <a href="/double-packaging.html" class="project-nav-item">
+        <div class="project-nav-item-inner">
+          <div class="project-nav-top">
+            <span class="project-nav-number">07</span>
+            <span class="project-nav-label" data-i18n="nav-prev">&lt;&lt; PREVIOUS</span>
+          </div>
+          <span class="project-nav-title">Double Packaging</span>
+        </div>
+      </a>
+      <div class="project-nav-item"></div>
+    </div>
   </div>
   <script src="/js/site-nav.js"></script>
   <script>
@@ -1106,6 +1119,7 @@
         'label-role': 'Role', 'val-role': 'Design & Development',
         'label-skills': 'Skills', 'val-skills': 'Blender · Three.js<br/>Shopify Theme<br/>HTML · CSS · JS',
         'section-glance': 'At a Glance',
+        'nav-prev': '<< PREVIOUS',
         'glance-lead': 'An online shop for my own vintage designer bags from the 2000s. The site puts every piece behind glass in a Y2K look, and the hero turns 3D bags I modelled in Blender. Built as a custom Shopify theme.',
       },
       de: {
@@ -1115,6 +1129,7 @@
         'label-role': 'Rolle', 'val-role': 'Design & Entwicklung',
         'label-skills': 'Werkzeuge', 'val-skills': 'Blender · Three.js<br/>Shopify-Theme<br/>HTML · CSS · JS',
         'section-glance': 'Auf einen Blick',
+        'nav-prev': '<< ZURÜCK',
         'glance-lead': 'Ein Onlineshop für meine eigenen Vintage-Designertaschen aus den 2000ern. Die Seite stellt jedes Stück im Y2K-Look hinter Glas, im Hero drehen sich 3D-Taschen, die ich in Blender modelliert habe. Umgesetzt als eigenes Shopify-Theme.',
       }
     };

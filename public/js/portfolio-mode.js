@@ -89,6 +89,8 @@
     layoutHomepage();
     window.scrollTo(0, window.scrollY + footer.getBoundingClientRect().top - before);
     requestAnimationFrame(function () { root.style.overflowAnchor = ''; });
+    // The nav icon (/js/full-mode-icon.js, inside the nav frame) listens for this.
+    window.dispatchEvent(new Event('portfolio-mode'));
     // The page got taller or shorter: scroll dots and the nav light re-measure on resize.
     window.dispatchEvent(new Event('resize'));
   }
@@ -109,7 +111,22 @@
     var items = document.querySelectorAll('.project-nav > .project-nav-item');
     neighbours.forEach(function (p, side) {
       var item = items[side];
-      if (!p || !item || item.tagName !== 'A') return;
+      if (!p || !item) return;
+      // An empty slot (the last public project has no 'next') becomes a link to the
+      // hidden neighbour, e.g. Double Packaging -> Tausend Taschen in the full version.
+      if (item.tagName !== 'A') {
+        if (item.children.length) return;
+        var de = (function () { try { return localStorage.getItem('lang') !== 'en'; } catch (e) { return true; } })();
+        var label = '<span class="project-nav-label" data-i18n="' + (side ? 'nav-next">' + (de ? 'WEITER &gt;&gt;' : 'NEXT &gt;&gt;') : 'nav-prev">' + (de ? '&lt;&lt; ZURÜCK' : '&lt;&lt; PREVIOUS')) + '</span>';
+        var num = '<span class="project-nav-number"></span>';
+        var link = document.createElement('a');
+        link.className = 'project-nav-item';
+        if (side) link.style.textAlign = 'right';
+        link.innerHTML = '<div class="project-nav-item-inner"><div class="project-nav-top">' + (side ? label + num : num + label) +
+          '</div><span class="project-nav-title"></span></div>';
+        item.replaceWith(link);
+        item = link;
+      }
       item.setAttribute('href', p.url);
       var number = item.querySelector('.project-nav-number');
       if (number) number.textContent = pad(shown.indexOf(p) + 1);
