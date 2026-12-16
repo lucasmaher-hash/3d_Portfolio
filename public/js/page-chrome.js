@@ -207,3 +207,22 @@
   document.addEventListener('DOMContentLoaded', collapse);
   window.addEventListener('load', collapse);
 })();
+
+// ── Autoplay refused (iOS Low Power / Low Data Mode) ────────────────────────
+// A video that should autoplay but is still paused gets started on the first
+// touch, click or key press, which counts as user activation. Only videos that
+// still carry autoplay: pages that drive playback themselves switch it off.
+(function () {
+  function kick() {
+    document.querySelectorAll('video').forEach(function (v) {
+      if (!v.autoplay || !v.paused || v.ended) return;
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    });
+  }
+  ['touchend', 'click', 'keydown'].forEach(function (type) {
+    document.addEventListener(type, kick, { once: true, passive: true, capture: true });
+  });
+  // bfcache: a restored page keeps its videos paused on iOS.
+  window.addEventListener('pageshow', function (e) { if (e.persisted) kick(); });
+})();

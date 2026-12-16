@@ -982,6 +982,8 @@
       .project-tile.morrow-video-tile { aspect-ratio: 4 / 5; }
       /* ...and the Unify tile likewise: the vertical cut (UnifyPromoV), 4:5. */
       .project-tile.unify-video-tile { aspect-ratio: 4 / 5; }
+      /* ...and Tausend Taschen: its portrait hero cut (1080x1592) in 4:5, so the bag is never cut off (Lucas, 16.12.2026). */
+      .project-tile.tt-video-tile { aspect-ratio: 4 / 5; }
 
       /* Virtual Cooking's tile carries an inline `box-shadow: none` (the desktop
          render is a cut-out on a transparent ground, where a raised edge would
@@ -1417,12 +1419,8 @@
     </div>
 
     <!-- Tausend Taschen: hidden project (full version only), at the end of the list. -->
-    <div class="project-section reverse" data-project="tausend-taschen" style="align-items: stretch;">
-      <a href="/tausend-taschen.html" class="portfolio-media-width" style="display:block;">
-        <div class="project-tile portfolio-media-rounded" style="box-shadow: none; overflow: hidden; cursor: pointer; background: #fff;">
-          <video preload="none" muted loop playsinline style="width: 100%; height: 100%; object-fit: cover; display: block;" aria-label="Glass handbags turning one after another behind the Tausend Taschen lettering" data-preview-src="/videos/tausend-taschen/hero.mp4?v=2" data-preview-mobile="/videos/tausend-taschen/hero-mobile.mp4?v=2" data-preview-poster="/images/tausend-taschen/poster.webp?v=2" data-poster-mobile="/images/tausend-taschen/poster-mobile.webp?v=2" width="960" height="540"></video>
-        </div>
-      </a>
+    <div class="project-section" data-project="tausend-taschen" style="align-items: stretch;">
+      <!-- Position 8 in the full version: text left, tile right (Double Packaging above is flipped to tile-left there). -->
       <div class="project-content">
         <div class="project-title-block">
           <p class="project-label" style="font-family: 'Roboto Flex UI', 'Roboto Flex', sans-serif; font-size-adjust: 0.4; font-size: 20px;" data-i18n="label-project-08">Project 08</p>
@@ -1436,6 +1434,11 @@
         </div>
         <a href="/tausend-taschen.html" class="btn-view-work" data-i18n="btn-view-work" style="margin-top: auto; align-self: flex-start;">View Work</a>
       </div>
+      <a href="/tausend-taschen.html" class="portfolio-media-width" style="display:block;">
+        <div class="project-tile tt-video-tile portfolio-media-rounded" style="box-shadow: none; overflow: hidden; cursor: pointer; background: #fff;">
+          <video preload="none" muted loop playsinline style="width: 100%; height: 100%; object-fit: cover; display: block;" aria-label="Glass handbags turning one after another behind the Tausend Taschen lettering" data-preview-src="/videos/tausend-taschen/hero.mp4?v=2" data-preview-mobile="/videos/tausend-taschen/hero-mobile.mp4?v=2" data-preview-poster="/images/tausend-taschen/poster.webp?v=2" data-poster-mobile="/images/tausend-taschen/poster-mobile.webp?v=2" width="960" height="540"></video>
+        </div>
+      </a>
     </div>
 
     <script>window.PORTFOLIO && PORTFOLIO.layoutHomepage();</script>
