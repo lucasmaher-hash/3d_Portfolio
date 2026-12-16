@@ -19,6 +19,7 @@
     { id: 'mac-lamp', title: 'Mac-Lamp', url: '/mac-lamp.html', public: true },
     { id: 'double-packaging', title: 'Double Packaging', url: '/double-packaging.html', public: true },
     { id: 'tausend-taschen', title: 'Tausend Taschen', url: '/tausend-taschen.html', public: false },
+    { id: 'newton-dynamics', title: 'Newton Dynamics', url: '/newton-dynamics.html', public: false },
   ];
   var KEY = 'portfolioAll';
   var ALLE = /[?&]alle(=|&|$)/;

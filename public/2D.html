@@ -984,6 +984,9 @@
       .project-tile.unify-video-tile { aspect-ratio: 4 / 5; }
       /* ...and Tausend Taschen: its portrait hero cut (1080x1592) in 4:5, so the bag is never cut off (Lucas, 16.12.2026). */
       .project-tile.tt-video-tile { aspect-ratio: 4 / 5; }
+    /* ...and Newton Dynamics: its three store screenshots side by side (1.44:1) need a wider tile. */
+    .project-tile.nd-tile { aspect-ratio: 3 / 2; }
+    .project-tile.nd-tile img { padding: 4% !important; }
 
       /* Virtual Cooking's tile carries an inline `box-shadow: none` (the desktop
          render is a cut-out on a transparent ground, where a raised edge would
@@ -1441,6 +1444,30 @@
       </a>
     </div>
 
+    <div class="project-section reverse" data-project="newton-dynamics" style="align-items: stretch;">
+      <!-- Position 9 in the full version: tile left. Three of the five store screenshots (V7, daylight). -->
+      <a href="/newton-dynamics.html" class="portfolio-media-width" style="display:block;">
+        <div class="project-tile nd-tile portfolio-media-rounded" style="box-shadow: none; overflow: hidden; cursor: pointer;">
+          <img src="/images/newton-dynamics/tile.webp" width="1872" height="1304" loading="lazy" decoding="async"
+               alt="Three store screenshots of the Newton drone delivery app side by side"
+               style="width: 100%; height: 100%; object-fit: contain; padding: 7%; box-sizing: border-box; display: block;" />
+        </div>
+      </a>
+      <div class="project-content">
+        <div class="project-title-block">
+          <p class="project-label" style="font-family: 'Roboto Flex UI', 'Roboto Flex', sans-serif; font-size-adjust: 0.4; font-size: 20px;" data-i18n="label-project-09">Project 09</p>
+          <h2 class="project-title">Newton Dynamics</h2>
+        </div>
+        <div class="project-tags">
+          <div class="tag">2026</div>
+          <div class="tag">UI</div>
+          <div class="tag">iOS</div>
+          <div class="tag">Android</div>
+        </div>
+        <a href="/newton-dynamics.html" class="btn-view-work" data-i18n="btn-view-work" style="margin-top: auto; align-self: flex-start;">View Work</a>
+      </div>
+    </div>
+
     <script>window.PORTFOLIO && PORTFOLIO.layoutHomepage();</script>
 
     <!-- Footer -->
@@ -1526,7 +1553,7 @@
         'menu-about': 'About',
         'label-project-01': 'Project 01', 'label-project-02': 'Project 02',
         'label-project-03': 'Project 03', 'label-project-04': 'Project 04',
-        'label-project-05': 'Project 05', 'label-project-06': 'Project 06', 'label-project-07': 'Project 07', 'label-project-08': 'Project 08',
+        'label-project-05': 'Project 05', 'label-project-06': 'Project 06', 'label-project-07': 'Project 07', 'label-project-08': 'Project 08', 'label-project-09': 'Project 09',
         'tag-industrial': 'Industrial', 'tag-fabrication': 'Fabrication',
         'tag-lighting': 'Lighting', 'tag-texturing': 'Texturing',
         'footer-top': 'top',
@@ -1542,7 +1569,7 @@
         'menu-about': 'Über mich',
         'label-project-01': 'Projekt 01', 'label-project-02': 'Projekt 02',
         'label-project-03': 'Projekt 03', 'label-project-04': 'Projekt 04',
-        'label-project-05': 'Projekt 05', 'label-project-06': 'Projekt 06', 'label-project-07': 'Projekt 07', 'label-project-08': 'Projekt 08',
+        'label-project-05': 'Projekt 05', 'label-project-06': 'Projekt 06', 'label-project-07': 'Projekt 07', 'label-project-08': 'Projekt 08', 'label-project-09': 'Projekt 09',
         'tag-industrial': 'Industrie', 'tag-fabrication': 'Fertigung',
         'tag-lighting': 'Beleuchtung', 'tag-texturing': 'Texturierung',
         'footer-top': 'hoch',
