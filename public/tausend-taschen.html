@@ -1008,7 +1008,7 @@
       .project-nav-title { font-size: calc(clamp(20px, 3vw, 36px) * 0.8); }
     }
   </style>
-  <link rel="stylesheet" href="/theme/content-ink.css" />
+  <link rel="stylesheet" href="/theme/content-ink.css?v=2" />
   <link rel="stylesheet" href="/theme/media-corners.css" />
   <style>
     /* Tausend Taschen (Lucas, 16.12.2026): the hero is a seamless loop of the shop's own hero,
@@ -1054,7 +1054,13 @@
     <!-- Hero video -->
     <div class="hero">
       <video poster="/images/tausend-taschen/poster.webp?v=2" width="1920" height="1080" loop muted playsinline autoplay aria-label="Glass handbags turning one after another behind the Tausend Taschen lettering"><source src="/videos/tausend-taschen/hero.mp4?v=2" media="(min-width: 641px)"><source src="/videos/tausend-taschen/hero-mobile.mp4?v=2"></video>
-      <script>/* phones play the portrait cut: give them its own first frame as poster */(function(){var v=document.currentScript.previousElementSibling;if(matchMedia('(max-width: 640px)').matches)v.poster='/images/tausend-taschen/poster-mobile.webp?v=2';})()</script>
+      <script>/* Poster as the hero's own background; the video stays invisible until it really plays,
+         so iOS never shows its native play button when autoplay is refused (Lucas, 16.12.2026). */
+      (function(){var v=document.currentScript.previousElementSibling,h=v.parentElement,
+        poster=matchMedia('(max-width: 640px)').matches?'/images/tausend-taschen/poster-mobile.webp?v=2':'/images/tausend-taschen/poster.webp?v=2';
+        v.removeAttribute('poster');h.style.background='#fff url('+poster+') center/cover no-repeat';v.style.opacity='0';
+        v.addEventListener('playing',function(){v.style.opacity='1';});
+        var p=v.play();if(p&&p.catch)p.catch(function(){});})()</script>
     </div>
 
     <!-- Header -->
