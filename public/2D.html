@@ -257,6 +257,11 @@
       /* The tile clips the overscanned video once, including at the corners. */
       border-radius: 0 !important;
     }
+    /* Newton Dynamics: three store screenshots in the image's own shape, so the row is exactly as
+       wide as the other tiles' videos at every width (Lucas, 16.12.2026). No frame radius: each
+       screenshot has its own round corners, and 18px would cut only the outer ones. */
+    .project-tile.portfolio-media-rounded.nd-tile,
+    .project-tile.portfolio-media-rounded.nd-tile > img { aspect-ratio: 1872 / 1304; border-radius: 0 !important; }
     .project-tile.unify-video-tile {
       position: relative;
       aspect-ratio: 3 / 2;
@@ -984,9 +989,6 @@
       .project-tile.unify-video-tile { aspect-ratio: 4 / 5; }
       /* ...and Tausend Taschen: its portrait hero cut (1080x1592) in 4:5, so the bag is never cut off (Lucas, 16.12.2026). */
       .project-tile.tt-video-tile { aspect-ratio: 4 / 5; }
-    /* ...and Newton Dynamics: its three store screenshots side by side (1.44:1) need a wider tile. */
-    .project-tile.nd-tile { aspect-ratio: 3 / 2; }
-    .project-tile.nd-tile img { padding: 4% !important; }
 
       /* Virtual Cooking's tile carries an inline `box-shadow: none` (the desktop
          render is a cut-out on a transparent ground, where a raised edge would
@@ -1450,7 +1452,7 @@
         <div class="project-tile nd-tile portfolio-media-rounded" style="box-shadow: none; overflow: hidden; cursor: pointer;">
           <img src="/images/newton-dynamics/tile.webp" width="1872" height="1304" loading="lazy" decoding="async"
                alt="Three store screenshots of the Newton drone delivery app side by side"
-               style="width: 100%; height: 100%; object-fit: contain; padding: 7%; box-sizing: border-box; display: block;" />
+               style="width: 100%; height: 100%; object-fit: contain; display: block;" />
         </div>
       </a>
       <div class="project-content">
