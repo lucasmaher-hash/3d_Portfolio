@@ -48,10 +48,10 @@ pushen (Deploy läuft über GitHub Actions) und hier eintragen.
 | 6 | `exit-3d.js` überall `?v=warm-v2` | erledigt | 51ba1bf |
 | 7 | Mobile Videos Vaccine + Virtual Cooking; `viewport-media.js` lädt vor, kein Schwarz | erledigt | 477701d |
 | 8 | Sprache vor dem ersten Bild setzen (`lang-early`, CLAUDE.md „No source-language flash“) | erledigt, kein Quelltext mehr sichtbar (de + en) | siehe git log |
-| 9 | UI-Prüfung aller Seiten 390/768/1440, Chrome + WebKit (Overflow, Ecken, Fehler) | offen | |
-| 10 | Aufräum-Kandidaten sammeln (siehe unten) → Fragen-Ordner | offen | |
-| 11 | Fragen-Ordner `~/Downloads/Portfolio-Fragen/` (Bild + Frage daneben) | offen | |
-| 12 | Abschlussmessung (`measure.mjs` live) + Bericht an Lucas | offen | |
+| 9 | UI-Prüfung aller Seiten 390/768/1440, Chrome + WebKit (`tools/uiaudit.mjs`, `corners.mjs`) | erledigt: kein Overflow, keine Fehler/404, Ecken einheitlich. Desktop-CLS Unify 0,07 / Mac-Lamp 0,05 = gewollte Höhenanimation des Telefonpaars (`.scrolly-media`), unter 0,1, nicht geändert | – |
+| 10 | Aufräum-Kandidaten sammeln (`/private/tmp`-Skript orphans.mjs, Ergebnis unten) | erledigt, ≈130 MB, nichts gelöscht | – |
+| 11 | Fragen-Ordner `~/Downloads/Portfolio-Fragen/`: 01 Cabin-Hero 41→16,8 MB, 02 Aufräumen, 03 about.html | erledigt, wartet auf Lucas | – |
+| 12 | Abschlussmessung live (`messungen/live-nachher-2026-12-16.json`) + Bericht | erledigt. Dabei gefunden und behoben: versteckte Cybercoffee-Zeile lud ihr Video (552 KB) auf der Startseite | siehe git log |
 | 13 | Zwei Versionen (Dreifachklick Footer, `?alle`) | erledigt, Chrome + WebKit | 89e2a69 |
 | 14 | Saubere Projekt-URLs, alte Namen leiten weiter | erledigt | siehe git log |
 | 15 | Volle Version geprüft (`tools/fullmode.mjs`, `gallery3d.mjs`): alle Wege, Chrome + WebKit, 1440/390, de/en; Umschalten jetzt ohne Neuladen, Footer bleibt stehen | erledigt, ALL PASS | siehe git log |
@@ -66,6 +66,13 @@ bis `applyLang()` unsichtbar halten (Risiko: Text fehlt, wenn ein Skript scheite
 Geprüft und verworfen: Mac-Lamp-Fotos 5/6/7.jpg als WebP (bei gleicher Qualität
 743 statt 753 KB). Desktop-CLS 0,07 (Unify) und 0,05 (Mac-Lamp) beim Scrollen:
 Ursache noch nicht gesucht → in Schritt 9.
+
+## Offen (wartet auf Lucas, Fragen-Ordner)
+
+- Cabin-Ready-Desktop-Hero (de+en je 41 MB, `preload=auto`) durch CRF-26-Fassung ersetzen (16,8 MB, SSIM 0,992). Datei gehört der Cabin-Ready-Session.
+- Aufräumliste (`~/Downloads/Portfolio-Fragen/Aufraeumliste.md`) löschen/verschieben.
+- `about2d.html` → `about.html` mit Weiterleitung.
+- Klein, ohne Frage: `<html lang>` folgt beim manuellen Sprachwechsel nur auf to-morrow.html (applyLang setzt es nur dort).
 
 ## Aufräum-Kandidaten (bisher gefunden, NICHT gelöscht)
 
