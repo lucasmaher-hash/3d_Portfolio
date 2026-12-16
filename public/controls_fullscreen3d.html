@@ -650,12 +650,22 @@
         if (started) return;
         started = true;
         setTimeout(function () {
-          // One transition step per dot = typed, not wiped. The tiling script
-          // above has already set backgroundSize to the exact divisor.
-          var tile = parseFloat(divider.style.backgroundSize) || 10;
-          var dots = Math.max(8, Math.round(divider.offsetWidth / tile));
-          divider.style.transition = 'clip-path 1600ms steps(' + dots + ', end)';
-          divider.style.clipPath = 'inset(0 0 0 0)';
+          // One transition step per dot = typed, not wiped. /js/dot-lines.js
+          // draws whole 10px tiles between data-dot-pad-l and -r, so the clip
+          // runs from the first tile's left edge to the last tile's right
+          // edge and every step uncovers exactly one whole dot.
+          if (window.dotLines) window.dotLines.refresh();
+          var dots = +divider.dataset.dots || 0;
+          var padL = +divider.dataset.dotPadL || 0;
+          var padR = +divider.dataset.dotPadR || 0;
+          if (dots > 0) {
+            divider.style.clipPath = 'inset(0 calc(100% - ' + padL + 'px) 0 0)';
+            void divider.offsetWidth;
+            divider.style.transition = 'clip-path 1600ms steps(' + dots + ', end)';
+            divider.style.clipPath = 'inset(0 ' + padR + 'px 0 0)';
+          } else {
+            divider.style.clipPath = 'inset(0 0 0 0)';
+          }
           setTimeout(function () {
             // Measure the target HERE, not at load. At load the webfonts may
             // not have arrived, so the natural height was still the fallback
@@ -745,20 +755,6 @@
       window.addEventListener('storage', function (e) { if (e.key === 'lang') apply(e.newValue || 'de'); });
     })();
 
-    // Exact-divisor dot tiling (Safari clips partial gradient tiles — see CLAUDE.md)
-    (function () {
-      function fixDividers() {
-        document.querySelectorAll('.header-divider').forEach(function (el) {
-          var w = el.offsetWidth;
-          if (!w) return;
-          var n = Math.max(2, Math.round(w / 10));
-          el.style.backgroundSize = (w / n) + 'px 4px';
-        });
-      }
-      document.addEventListener('DOMContentLoaded', fixDividers);
-      window.addEventListener('load', fixDividers);
-      window.addEventListener('resize', fixDividers);
-    })();
 
     // Scene-loading state, driven by the parent (index.html). Standalone there
     // is no scene to wait for, so the class is only set inside a frame.
@@ -786,5 +782,6 @@
   </script>
   <script src="/js/room-accent.js"></script>
   <script defer src="/js/full-mode-icon.js?v=1"></script>
+<script src="/js/dot-lines.js"></script>
 </body>
 </html>

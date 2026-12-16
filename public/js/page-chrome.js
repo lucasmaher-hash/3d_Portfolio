@@ -108,32 +108,7 @@
   track.addEventListener('pointercancel', endDrag);
 })();
 
-// Dot-divider exact-tiling fix: background-repeat:space is unreliable on
-// gradient backgrounds in Safari (last dot can render half-clipped even
-// though space is supposed to guarantee whole tiles). Root-cause fix:
-// measure each divider's real width in JS and set background-size to an
-// EXACT integer divisor of it, so there is no remainder tile left for
-// any browser's tiling engine to mishandle.
-(function () {
-  function fixDotDividers() {
-    document.querySelectorAll('.dot-divider').forEach(function (el) {
-      var w = el.offsetWidth;
-      if (!w) return;
-      var count = Math.max(2, Math.round(w / 10));
-      var tile = w / count;
-      el.style.backgroundSize = tile + 'px 4px';
-      el.style.backgroundRepeat = 'repeat-x';
-    });
-  }
-  var raf;
-  function scheduleFix() {
-    cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(fixDotDividers);
-  }
-  document.addEventListener('DOMContentLoaded', scheduleFix);
-  window.addEventListener('load', scheduleFix);
-  window.addEventListener('resize', scheduleFix);
-})();
+// Dotted lines (whole dots or none) live in /js/dot-lines.js, loaded by each page.
 
 // Mobile only: pixel-snap the card's BOTTOM border.
 //
@@ -150,7 +125,7 @@
 // Fix: measure the real fractional bottom and grow padding-bottom by exactly enough
 // to land it on a whole CSS pixel, so the border fills an exact device-pixel band
 // with nothing hanging past the end of the document. Same measure-then-set approach
-// as the dot-divider fix above, and for the same reason: a static CSS value cannot
+// as the dotted lines in /js/dot-lines.js, and for the same reason: a static CSS value cannot
 // know where the box happens to land. The added padding is always < 1px, and it sits
 // below .project-nav (whose -12px margin cancels the base 12px), so nothing moves
 // visibly.
