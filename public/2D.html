@@ -213,7 +213,7 @@
     @media (hover: none) { .tagline-block p:last-child { background-size: 0 0 !important; transform: none !important; } }
 
     /* The to.morrow tile is the promo loop (2026-10-04) — the 16:9 cut of the
-       to.morrow2d.html hero (that page uses a taller cut) — flat, with the
+       to-morrow.html hero (that page uses a taller cut) — flat, with the
        rounded corners of the other tiles but not their raised plate; it
        replaced the app icon that sat straight on the page. The film is 16:9 and
        the tiles here are 680/560, which would cut ~16% off each side and clip
@@ -986,7 +986,7 @@
          outline empty space). Below 640px it shows the kitchen PHOTO instead, a
          full rectangle like every other tile, so it gets the same raised shadow
          they have. !important only because the value it beats is inline. */
-      a[href="/virtual_cooking2d.html"] > .project-tile { box-shadow: none !important; }   /* was the raised shadow; gone with every tile's (Lucas, 2026-10-08) */
+      a[href="/virtual-cooking.html"] > .project-tile { box-shadow: none !important; }   /* was the raised shadow; gone with every tile's (Lucas, 2026-10-08) */
     }
   
     /* Former pixel-font labels that are buttons or carry weight: one step
@@ -1243,7 +1243,7 @@
     <!-- Cabin Ready is first.
          Mirrored (video left) so the left/right alternation of the list carries on below it. -->
     <div class="project-section reverse" data-project="cabin-ready" style="align-items: stretch;">
-      <a href="/cabin-ready2d.html" class="portfolio-media-width" style="display:block;">
+      <a href="/cabin-ready.html" class="portfolio-media-width" style="display:block;">
         <div class="project-tile cabin-video-tile portfolio-media-rounded" style="cursor: pointer;">
           <video preload="none" muted loop playsinline
                  aria-label="Cabin Ready trailer: mechanics order seat covers from the cabin while the Cabin Taxi packs them at the same time" data-preview-src="/videos/cabin-ready/cabin-ready-preview.mp4?v=2" data-preview-en="/videos/cabin-ready/cabin-ready-preview-en.mp4?v=2" data-preview-poster="/images/cabin-ready/trailer-poster-preview.webp" poster="/images/cabin-ready/trailer-poster-preview.webp" width="864" height="576"></video>
@@ -1260,7 +1260,7 @@
           <div class="tag">iOS</div>
           <div class="tag">Aviation</div>
         </div>
-        <a href="/cabin-ready2d.html" class="btn-view-work" data-i18n="btn-view-work" style="margin-top: auto; align-self: flex-start;">View Work</a>
+        <a href="/cabin-ready.html" class="btn-view-work" data-i18n="btn-view-work" style="margin-top: auto; align-self: flex-start;">View Work</a>
       </div>
     </div>
 
@@ -1276,9 +1276,9 @@
           <div class="tag">Mobile</div>
           <div class="tag">Campus</div>
         </div>
-        <a href="/unify2d.html" class="btn-view-work" data-i18n="btn-view-work" style="margin-top: auto; align-self: flex-start;">View Work</a>
+        <a href="/unify.html" class="btn-view-work" data-i18n="btn-view-work" style="margin-top: auto; align-self: flex-start;">View Work</a>
       </div>
-      <a href="/unify2d.html" class="portfolio-media-width" style="display:block;">
+      <a href="/unify.html" class="portfolio-media-width" style="display:block;">
         <div class="project-tile unify-video-tile portfolio-media-rounded" style="cursor: pointer;">
           <!-- The Unify promo loop (2026-10-05): its own 3:2 tile cut above 640px
                (the film re-framed for this shape, not a crop), the vertical (4:5)
@@ -1293,7 +1293,7 @@
     </div>
 
     <div class="project-section reverse" data-project="tomorrow" style="align-items: stretch;">
-      <a href="/to.morrow2d.html" class="portfolio-media-width" style="display:block;">
+      <a href="/to-morrow.html" class="portfolio-media-width" style="display:block;">
         <div class="project-tile morrow-video-tile portfolio-media-rounded" style="cursor: pointer;">
           <!-- The promo loop: the landscape cut above 640px, the vertical (4:5) one
                on a phone. Landscape FIRST, so a browser that ignores `media`
@@ -1313,7 +1313,7 @@
           <div class="tag">SwiftUI</div>
           <div class="tag">Design System</div>
         </div>
-        <a href="/to.morrow2d.html" class="btn-view-work" data-i18n="btn-view-work" style="margin-top: auto; align-self: flex-start;">View Work</a>
+        <a href="/to-morrow.html" class="btn-view-work" data-i18n="btn-view-work" style="margin-top: auto; align-self: flex-start;">View Work</a>
       </div>
     </div>
 
@@ -1329,11 +1329,11 @@
           <div class="tag">Blender</div>
           <div class="tag">Three.js</div>
         </div>
-        <a href="/virtual_cooking2d.html" class="btn-view-work" data-i18n="btn-view-work" style="margin-top: auto; align-self: flex-start;">View Work</a>
+        <a href="/virtual-cooking.html" class="btn-view-work" data-i18n="btn-view-work" style="margin-top: auto; align-self: flex-start;">View Work</a>
       </div>
-      <a href="/virtual_cooking2d.html" class="portfolio-media-width" style="display:block;">
+      <a href="/virtual-cooking.html" class="portfolio-media-width" style="display:block;">
         <div class="project-tile tile-crop-sides portfolio-media-rounded" style="box-shadow: none; overflow: hidden; cursor: pointer;">
-          <!-- Same phone-only swap as the hero on virtual_cooking2d.html: ≤640px gets
+          <!-- Same phone-only swap as the hero on virtual-cooking.html: ≤640px gets
                the kitchen photo, everything wider falls through to the original render.
                <picture> is layout-transparent, so the img's inline 100%/100% still
                resolves against the tile. -->
@@ -1346,7 +1346,7 @@
     </div>
 
     <div class="project-section reverse" data-project="cybercoffee" style="align-items: stretch;">
-      <a href="/kaffeemaschine2d.html" class="portfolio-media-width" style="display:block;">
+      <a href="/cybercoffee.html" class="portfolio-media-width" style="display:block;">
         <!-- The Cybercoffee loop (2026-10-23): the interactive machine with its 3D egg, filmed
              frame by frame on a virtual clock by scripts/kaffeemaschine/film/ (film.html =
              the steps and the touch cursor, render.mjs = capture + encode), on the hero
@@ -1368,13 +1368,13 @@
           <div class="tag">Figma</div>
           <div class="tag">Prototyping</div>
         </div>
-        <a href="/kaffeemaschine2d.html" class="btn-view-work" data-i18n="btn-view-work" style="margin-top: auto; align-self: flex-start;">View Work</a>
+        <a href="/cybercoffee.html" class="btn-view-work" data-i18n="btn-view-work" style="margin-top: auto; align-self: flex-start;">View Work</a>
       </div>
     </div>
 
     <div class="project-section reverse" data-project="mac-lamp" style="align-items: stretch;">
       <div class="project-tile tile-crop-sides portfolio-media-width" style="position: relative;">
-        <a href="/mac-lamp2d.html" class="portfolio-media-rounded" style="position: absolute; inset: 0; overflow: hidden; text-decoration: none; display: block;">
+        <a href="/mac-lamp.html" class="portfolio-media-rounded" style="position: absolute; inset: 0; overflow: hidden; text-decoration: none; display: block;">
           <img width="2780" height="2085" decoding="async" loading="lazy" src="/images/mac-lamp/IMG_3729_SnapseedCopy.webp" srcset="/images/mac-lamp/hero-960.webp 960w, /images/mac-lamp/hero-1600.webp 1600w, /images/mac-lamp/IMG_3729_SnapseedCopy.webp 2780w" sizes="(max-width: 640px) 100vw, 58vw" alt="Mac-Lamp" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
         </a>
       </div>
@@ -1389,7 +1389,7 @@
           <div class="tag" data-i18n="tag-fabrication">Fabrication</div>
           <div class="tag">Studio</div>
         </div>
-        <a href="/mac-lamp2d.html" class="btn-view-work" data-i18n="btn-view-work" style="margin-top: auto; align-self: flex-start;">View Work</a>
+        <a href="/mac-lamp.html" class="btn-view-work" data-i18n="btn-view-work" style="margin-top: auto; align-self: flex-start;">View Work</a>
       </div>
     </div>
 
@@ -1405,10 +1405,10 @@
           <div class="tag" data-i18n="tag-lighting">Lighting</div>
           <div class="tag" data-i18n="tag-texturing">Texturing</div>
         </div>
-        <a href="/vaccine2d.html" class="btn-view-work" data-i18n="btn-view-work" style="margin-top: auto; align-self: flex-start;">View Work</a>
+        <a href="/double-packaging.html" class="btn-view-work" data-i18n="btn-view-work" style="margin-top: auto; align-self: flex-start;">View Work</a>
       </div>
       <div class="project-tile tile-crop-sides portfolio-media-width" style="position: relative;">
-        <a href="/vaccine2d.html" class="portfolio-media-rounded" style="position: absolute; inset: 0; overflow: hidden; background: #000; text-decoration: none;">
+        <a href="/double-packaging.html" class="portfolio-media-rounded" style="position: absolute; inset: 0; overflow: hidden; background: #000; text-decoration: none;">
           <video preload="none" muted loop playsinline style="width: 100%; height: 100%; object-fit: cover; display: block; transform: translateY(-15px);" data-preview-src="/videos/vaccine/vaccine-preview.mp4" data-preview-poster="/images/vaccine/preview-poster.webp" width="960" height="700"></video>
         </a>
       </div>

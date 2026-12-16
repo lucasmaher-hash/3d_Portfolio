@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script>/* lang-detect (2026-11-22, Lucas): first visit only. No stored choice yet -> the first German or English entry in the browser's language list wins (de-DE, de-AT, de-CH -> de), anything else -> en. The de/en toggle overwrites localStorage.lang, so a manual choice always wins. Identical on every page: change all (grep lang-detect). */(function(){try{if(localStorage.getItem('lang'))return;var l=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''],r='en';for(var i=0;i<l.length;i++){var c=String(l[i]).toLowerCase().slice(0,2);if(c==='de'||c==='en'){r=c;break}}localStorage.setItem('lang',r)}catch(e){}})()</script>
+  <!-- DARK MODE DETACHED 2026-10-06 (Lucas): kept for a future return, see CLAUDE.md "Dark mode — detached". This pre-paint script no longer runs, so nothing sets
+       data-theme: no stored choice, no evening clock.
+  <script>/* dark mode before first paint. A stored choice wins; with none, 20:00-08:00 local time opens dark. Same rule as read() in /theme/theme.js — change both. See /theme/dark-mobile.css */(function(){try{var t=localStorage.getItem('theme'),h=new Date().getHours();if(t==='dark'||(t!=='light'&&(h>=20||h<8)))document.documentElement.setAttribute('data-theme','dark')}catch(e){}})()</script> -->
+  <script>/* MacBook-shaped screen (landscape, 1.45:1-1.7:1) -> html[data-screen="macbook"], read by --page-pad. Before first paint so the column never jumps. */(function(){try{var w=screen.width,h=screen.height,r=w/h;if(w>h&&r>=1.45&&r<1.7)document.documentElement.setAttribute('data-screen','macbook')}catch(e){}})()</script>
+  <link rel="icon" type="image/svg+xml" href="/images/site/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/site/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/images/site/favicon-180.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>lucasmaher.com</title>
+  <meta name="robots" content="noindex, nofollow">
+  <script src="/analytics.js"></script>
+  <script src="/js/portfolio-mode.js"></script>
+  <link href="/fonts/roboto-flex-ui.css" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: 'OCR-A-BT';
+      src: url('/OCR-A-BT-DE.ttf?v=20261019b') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    :root {
+      --bg-surface: #DCDCE3;
+      --text-primary: #1A1A1A;
+      --text-secondary: #8E8E93;
+      --text-tertiary: #c7c7cc;
+      --accent-orange: #809BBC;
+      --border-color: #6f6f6f;
+
+      --shadow-raised-sm: 5px 5px 12px rgba(174,174,192,0.65), -5px -5px 12px rgba(255,255,255,1);
+      --shadow-raised: 8px 8px 18px rgba(174,174,192,0.65), -8px -8px 18px rgba(255,255,255,1);
+      --shadow-pressed: inset 5px 5px 10px rgba(174,174,192,0.6), inset -5px -5px 10px rgba(255,255,255,1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      /* clip (not hidden): prevents horizontal scroll without becoming a
+         scroll container — hidden here silently breaks the sticky spin pin. */
+      overflow-x: clip;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: 'Roboto Flex', sans-serif; font-size-adjust: none;
+      line-height: 1.6;
+      /* Fluid outer padding: full clamp() ceiling (55px) at/above 1440px,
+         shrinks linearly to exactly 0 by 860px — matches the vertical
+         border-removal breakpoint below, so the disappearance is continuous
+         instead of jumping straight from ~25px to 0. */
+      padding: 0 clamp(0px, calc(9.483vw - 81.552px), 55px);
+    }
+
+    /* Desktop-only shrink cap: once the padded/bordered layout has fully
+       collapsed (below 860px), stop reflowing further — narrowing the real
+       browser window just clips the extra width (no horizontal scrollbar);
+       vertical scroll is unaffected. pointer:fine + hover:hover targets
+       mouse/trackpad devices specifically, so actual touchscreens (phones,
+       tablets) are excluded and keep reflowing normally down to their real
+       widths via the existing @media (max-width: 640px) rules below. */
+    @media (hover: hover) and (pointer: fine) {
+      html, body { min-width: 860px; }
+    }
+
+    #top-bar {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 140px;
+      border: none;
+      z-index: 10;
+      pointer-events: auto;
+      background: transparent;
+      overflow: visible;
+      transition: transform 300ms ease;
+    }
+
+    #top-bar.hide { transform: translateY(-220px); }
+
+    .page-wrapper {
+      padding-top: 0;
+      padding-bottom: 12px;
+      border: 1px solid var(--border-color);
+      margin: 12px auto;
+      /* Cap the content card on wide monitors; page bg fills the sides.
+         Only bites above ~1550px — 13"/14" MacBooks stay edge-to-edge. */
+      max-width: 1440px;
+      /* clip (not hidden): clips shadow bleed to the bordered card without
+         becoming a scroll container, which would break the sticky spin pin. */
+      overflow: clip;
+    }
+
+    /* ── Hero (full-width machine render) ── */
+    .hero {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      position: relative;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .hero img {
+      position: absolute;
+      top: -1px; left: -1px;
+      width: calc(100% + 2px);
+      height: calc(100% + 2px);   /* explicit size, not inset alone — absolutely positioned replaced elements with auto width/height ignore inset and fall back to intrinsic size */
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+    }
+
+    /* ── Final result: interactive egg + overview text ── */
+    .result-row {
+      display: grid;
+      grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
+      gap: clamp(32px, 6vw, 88px);
+      align-items: center;
+      margin-top: clamp(24px, 4vw, 40px);
+    }
+
+    .result-egg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .result-copy {
+      font-size: 14.4px;
+      line-height: 1.72;
+      color: var(--text-secondary);
+    }
+
+    .machine-frame-wrap {
+      width: min(480px, 100%);
+      aspect-ratio: 969 / 1344;
+      position: relative;
+    }
+
+    .machine-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /* A blurred STILL of the 3D egg (2026-10-23), not a backdrop-filter over the live
+         iframe: Safari blurred a stale frame of the old flat egg there. The still is
+         /images/cybercoffee/machine-overlay.webp (scripts/kaffeemaschine/film/
+         overlay-still.mjs), rendered at this box's own size; the live iframe stays
+         invisible under it until the overlay is clicked away. */
+      background: none;
+      cursor: pointer;
+      transition: opacity 350ms ease;
+    }
+
+    .machine-overlay-img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      filter: blur(3px); pointer-events: none;
+    }
+    .machine-overlay::before {
+      content: ''; position: absolute; inset: 0; z-index: 1;
+      background: rgba(220, 220, 227, 0.68);
+    }
+    .machine-overlay-btn { position: relative; z-index: 2; }
+    .machine-frame-wrap iframe { opacity: 0; transition: opacity 350ms ease; }
+    .machine-frame-wrap.live iframe { opacity: 1; }
+
+    .machine-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @keyframes overlay-bounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    .machine-overlay-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: 'Roboto Flex UI', 'Roboto Flex', sans-serif; font-size-adjust: 0.4;
+      font-size: 28px;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+      pointer-events: none;
+      animation: overlay-bounce 2s ease-in-out infinite;
+    }
+
+    .machine-frame-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* ── Shared section padding ── */
+    .section {
+      border-bottom: 1px solid var(--border-color);
+      padding: clamp(32px, 5vw, 56px) clamp(40px, 8vw, 80px);
+    }
+
+    /* ── Header ── */
+    .project-header { display: flex; flex-direction: column; gap: 16px; }
+
+    .title-row { display: flex; align-items: baseline; gap: 12px; }
+
+    .project-title {
+      font-family: 'OCR-A-BT', monospace; font-size-adjust: none;
+      font-size: clamp(40px, 7vw, 96px);
+      line-height: 1.05;
+      color: var(--text-primary);
+      letter-spacing: -0.04em;
+    }
+
+    /* Sits ON the text baseline like a full stop. An empty flex item has no baseline
+       of its own, so one is synthesised from its bottom edge — with margin-bottom 0
+       that edge IS the dot's bottom, so it lands on the baseline at ANY heading size.
+       The old align-items: flex-end + margin-bottom: 12px aligned to the LINE BOX
+       bottom instead, and the gap from there down to the baseline is the font's
+       descent, which scales with font-size — so one fixed value could only ever be
+       right at one size. Measured: 7.8px BELOW the baseline on the 96px desktop
+       heading, 4.2px ABOVE it on the 35px mobile one. */
+
+    .dot-divider {
+      width: 100%; height: 4px;
+      background-image: radial-gradient(circle, var(--text-primary) 1.5px, transparent 1.5px);
+      background-size: 10px 4px;
+      background-repeat: space no-repeat;
+    }
+
+    /* ── Meta grid ── */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: clamp(16px, 3vw, 48px);
+    }
+
+    .meta-tile {
+      background: var(--bg-surface);
+      border-radius: 24px;
+      box-shadow: var(--shadow-raised);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 180px;
+    }
+
+    .meta-label {
+      font-family: 'Roboto Flex UI', 'Roboto Flex', sans-serif; font-size-adjust: 0.4;
+      font-size: 24px;
+      color: var(--accent-orange);
+      text-transform: uppercase;
+    }
+
+    .meta-inset {
+      flex: 1;
+      background: var(--bg-surface);
+      border-radius: 14px;
+      padding: 14px 18px;
+      box-shadow: var(--shadow-pressed);
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    /* ── Section heading ── */
+    .section-heading-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .section-title {
+      font-family: 'OCR-A-BT', monospace; font-size-adjust: none;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.05;
+      color: var(--text-primary);
+      letter-spacing: -0.04em;
+    }
+
+    .step-badge {
+      width: 38px; height: 38px;
+      background: var(--accent-orange);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Roboto Flex UI', 'Roboto Flex', sans-serif; font-size-adjust: 0.4;
+      font-size: 22px;
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+
+    /* ── At a glance lead paragraph (big, light) ── */
+    .glance-lead {
+      font-family: 'Roboto Flex', sans-serif; font-size-adjust: none;
+      font-weight: 300;
+      font-size: clamp(18px, 2.2vw, 24px);
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      color: var(--text-secondary);
+    }
+
+    .guide-text {
+      font-size: 14.4px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+    }
+
+    /* ── Process steps — alternating stagger-row / process-shot,
+       ported from the shared pattern; natural image aspect ratios ── */
+    .process-steps {
+      display: flex;
+      flex-direction: column;
+      /* Fluid centring (same as Unify's .character-list): full-width on a
+         MacBook, progressively narrows + centres on wider screens. */
+      width: calc(520px + 40vw);
+      max-width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .process-steps > * + * { margin-top: clamp(64px, 9vw, 120px); }
+
+    /* ── Sticky scroll-spin ──────────────────────────────────────
+       A tall spacer pins .spin-sticky; scroll progress spins the machine
+       (centered), then slides it center→right while the copy fades in.
+       The end (pinned) state = machine right + text left. */
+    .spin-scrolly {
+      position: relative;   /* no pin any more: the machine turns on its own clock (5 s per turn) */
+    }
+
+    .spin-sticky {
+      position: static;
+      padding: clamp(24px, 4vw, 56px) 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .spin-stage {
+      position: relative;
+      width: 100%;
+      max-width: calc(520px + 40vw);   /* same fluid width as .process-steps */
+      height: clamp(300px, 44vw, 460px);
+      margin: 0 auto;
+    }
+
+    .spin-copy {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: min(42%, 440px);
+      opacity: 1;
+      will-change: opacity, transform;
+    }
+
+    .spin {
+      position: absolute;
+      right: 0;                         /* natural (end) position: right */
+      top: 50%;
+      transform: translateY(-50%);
+      width: clamp(280px, 40vw, 460px);
+      will-change: transform;
+    }
+
+    .spin video { width: 100%; height: auto; display: block; }
+
+    /* Process stills — constrained + staggered, caption below image,
+       natural aspect ratio (no crop) */
+    .process-shot {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(14px, 1.6vw, 20px);
+    }
+
+    .process-shot.shift-right { width: 66%; margin-left: 34%; }
+    .process-shot.shift-left  { width: 72%; }
+
+    .process-shot img { width: 100%; height: auto; display: block; border-radius: 12px; }
+
+    /* ── Project nav ── */
+    .project-nav {
+      display: flex;
+      border-top: 1px solid var(--border-color);
+      position: relative;
+      min-height: clamp(160px, 18vw, 220px);
+      margin-bottom: -12px;   /* cancels .page-wrapper padding-bottom so the real border below reaches the outer card edge */
+    }
+
+    .project-nav-item + .project-nav-item {
+      border-left: 1px solid var(--border-color);   /* real border on the flex item — always spans its full height, unlike an absolutely positioned divider */
+    }
+
+    .project-nav-item {
+      flex: 1;
+      padding: clamp(24px, 3vw, 40px) clamp(40px, 8vw, 80px);
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    /* Hover scale lives on this inner wrapper, not .project-nav-item itself —
+       .project-nav-item carries the real border-left divider (see rule above),
+       and scaling that element would visibly grow/shift the divider line too. */
+    .project-nav-item-inner {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      transition: transform 200ms ease;
+    }
+
+    .project-nav-item:hover .project-nav-item-inner { transform: translateY(-2px) scale(1.03); transition: transform 150ms ease; }
+
+    .project-nav-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .project-nav-number {
+      font-family: 'Roboto Flex UI', 'Roboto Flex', sans-serif; font-size-adjust: 0.4;
+      font-size: clamp(14px, 1.5vw, 18px);
+      color: var(--text-secondary);
+      letter-spacing: 1px;
+    }
+
+    .project-nav-label {
+      font-family: 'Roboto Flex UI', 'Roboto Flex', sans-serif; font-size-adjust: 0.4;
+      font-size: clamp(14px, 1.5vw, 18px);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-secondary);
+    }
+
+    .project-nav-title {
+      font-family: 'OCR-A-BT', monospace; font-size-adjust: none;
+      font-size: clamp(20px, 3vw, 36px);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: auto;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 860px) {
+      .meta-grid { grid-template-columns: 1fr 1fr; }
+      .process-shot.shift-right,
+      .process-shot.shift-left { width: 100%; margin-left: 0; }
+      .result-row {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 32px;
+      }
+      /* Without this the egg does not render AT ALL between 641px and 860px —
+         iPad portrait and every landscape phone. `justify-items: center` above
+         makes .result-egg shrink-to-fit, and its child .machine-frame-wrap is
+         `width: min(480px, 100%)`: that percentage resolves against a parent
+         whose width depends on the child, which is circular, so the browser
+         resolves it to 0 and the whole frame collapses to 0x0. Measured at HEAD
+         before this fix: 0x0 at 641/744/768/844/860, fine at 390 (the old
+         override there used vw, not %) and fine at 1440 (two-column grid, so
+         the track is definite). Stretching the item gives the percentage a
+         definite width to resolve against; the wrap still centres itself via
+         .result-egg's own flex centring, so nothing else moves. */
+      .result-egg { justify-self: stretch; }
+      .result-copy { order: 2; }
+      /* Sticky spin on small screens: layout goes STACKED (machine above caption)
+         but the pin is KEPT, so the section holds still until the full 56-frame
+         turn has played instead of scrolling past mid-spin.
+         .spin-scrolly deliberately does NOT get `height: auto` here — it inherits
+         the 240vh spacer that gives the pin its scroll room. The slide/fade phases
+         are still skipped (that is the innerWidth check in initSpin), so the spin
+         is remapped to span the WHOLE pinned range on mobile rather than finishing
+         at SPIN_END = 0.55 and then holding you for another 45% doing nothing.
+         min-height rather than height: the stacked machine + caption is content-sized,
+         so this centres it in the viewport when it fits and simply grows if it doesn't,
+         instead of overflowing a hard 100vh box on a short phone. svh (not vh) so the
+         mobile browser's collapsing toolbar can't make it jump. */
+      .spin-sticky { position: static; height: auto; min-height: 0; }
+      .spin-stage {
+        position: static; width: 100%; height: auto;
+        display: flex; flex-direction: column; align-items: center; gap: 18px;
+      }
+      .spin-copy { position: static; transform: none; opacity: 1; width: 100%; order: 2; }
+      /* The frames are 640x619 — nearly square — so WIDTH is what drives the
+         machine's height, and that height is what decides how much dead space is
+         left above and below it inside the pinned box.
+         `calc(100% + 40px)` lets the machine ALONE break out of the section's
+         20px gutter and run edge to edge: the stage is only 350px wide at a
+         390px viewport, so this buys back the full 390 and takes the machine
+         from 325px to 377px tall — 26px less blank above and below. The caption
+         is deliberately NOT broken out; it keeps the gutter, so body text never
+         touches the screen edge.
+         That is the whole lever. Blank inside a pin is `viewport - content`, and
+         the content cannot grow any other way: the frames are already tightly
+         cropped (measured across the turn: only 6% empty margin horizontally,
+         4.5% vertically), and shrinking the pinned box BACKFIRES, because the
+         sticky element is the only child of the 240vh spacer, so whatever height
+         it gives up reappears as blank spacer below it during the pin. */
+      .spin { position: static; transform: none; width: min(520px, calc(100% + 40px)); order: 1; }
+      .spin-stage { gap: 12px; }
+    }
+
+    /* Reduced motion: collapse the pinned spin to the same static stacked
+       block as mobile — machine + caption shown at rest, no spin/slide/fade. */
+    @media (prefers-reduced-motion: reduce) {
+      .spin-scrolly { height: auto; }
+      .spin-sticky { position: static; height: auto; }
+      .spin-stage {
+        position: static; width: 100%; height: auto;
+        display: flex; flex-direction: column; align-items: center; gap: 18px;
+      }
+      .spin-copy { position: static; transform: none; opacity: 1; width: 100%; order: 2; }
+      .spin { position: static; transform: none; width: min(320px, 78%); order: 1; }
+    }
+
+    /* Endpoint of the fluid shrink above: padding is already 0 by here via
+       the clamp(), but the page-wrapper's own border/margin need an explicit
+       cut — a 1px border can't fade gradually, so it's removed outright at
+       the exact width the padding hits zero, which reads as continuous. */
+    @media (max-width: 860px) {
+      html, body { padding: 0; }
+      .page-wrapper { margin: 0; border-left: none; border-right: none; }
+
+      /* Keep the wrapper's border-bottom off the document's LAST row.
+         That border is the final painted line in the document, and the document
+         does not end on a whole pixel — so its last fraction falls outside the
+         scrollable area. The pixel-snap script near the bottom of this file
+         rounds the wrapper's own bottom edge, but that only makes the border
+         start on a whole pixel; it cannot stop it from being the terminal row,
+         and WebKit drops that sliver outright. Chrome happens not to, which is
+         why this only ever showed on the phone.
+         One pixel of sill beneath the card demotes the border to an ordinary
+         interior row with something after it, so there is no edge case left. */
+      body { padding-bottom: 1px; }
+    }
+
+    @media (max-width: 640px) {
+      #top-bar { height: 140px; }
+      #top-bar.hide { transform: translateY(-90px); }
+      .section { padding: 24px 20px; }
+      .project-title { font-size: clamp(32px, 9vw, 56px); }
+      .meta-grid { grid-template-columns: 1fr 1fr; gap: 11px; }
+      .meta-tile { padding: 8px; gap: 8px; height: 155px; min-height: 0; }
+      .meta-inset { padding: 8px 10px; }
+      /* The interactive egg fills the phone edge to edge. It was capped at
+         min(300px, 82vw) — 300px on a 390px phone — inside a 350px content
+         column, so it used 77% of the screen for the one thing on this page you
+         are meant to actually touch (the side buttons are only ~12% of its width
+         each). .result-egg breaks out of .section's 20px gutter rather than the
+         gutter being removed, so every other block on the page keeps its
+         alignment (justify-self: stretch comes from the 860px block above).
+         The 480px cap is the desktop wrap width: above a 480px viewport the
+         breakout would make the egg LARGER on "mobile" than on desktop, and it
+         also keeps the iframe's own width query (below) on the correct side. */
+      .result-egg {
+        margin-left: -20px;
+        margin-right: -20px;
+      }
+      .machine-frame-wrap { width: min(480px, 100%); }
+
+      /* Hero cropped to a portrait frame so the machine reads at phone scale.
+         The render (02_straight_on_widescreen.png) is 3556x2000, i.e. 16:9 — a
+         shape built for a desktop banner. Letterboxed into a phone-width strip
+         the machine came out ~117px wide, a thumbnail of the page's own subject.
+
+         Turning the frame portrait and letting the base rule's `object-fit:
+         cover` do the work crops the empty floor off the SIDES and shows the
+         full height, which is where all the subject actually is. Measured off
+         the source, the machine body sits at x 0.352 -> 0.650 (width 0.298,
+         centre 0.501 — already dead centre, so no object-position shift is
+         needed) and y 0.284 -> 0.810.
+
+         4/5 specifically: under full-height cover the machine's rendered width
+         is 0.298 x (16/9) / aspect of the hero width, so 4/5 puts it at 0.663 —
+         matching the reference. It ends up ~258px wide at a 390px viewport,
+         2.2x its previous size. 5/6 or 27/32 would leave it at 0.63-0.64.
+
+         This REPLACES the earlier "+30% taller with a dark band above" treatment
+         (aspect 160/117, image pinned to the bottom at 76.9231% height). That
+         band existed to add height without re-cropping; here re-cropping is the
+         point, so the image fills the frame and the band never shows. The
+         background colour stays — it is sampled from the render's own top row
+         (20,27,48), so it covers the frame with the right tone before the 4.9MB
+         PNG has painted rather than flashing white.
+
+         The base .hero img rule is deliberately left alone now: its
+         top/left -1px + calc(100% + 2px) overscan and centre-centre cover are
+         exactly what this needs. */
+      .hero {
+        aspect-ratio: 4 / 5;
+        background: #141B30;
+      }
+    }
+
+    /* ── Mobile menu overlay ── */
+    .mobile-menu {
+      position: fixed; inset: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(0,0,0,0.55);
+      opacity: 0; pointer-events: none; transition: opacity 250ms ease;
+    }
+    .mobile-menu.open { opacity: 1; pointer-events: auto; }
+    .mobile-menu-panel {
+      width: 64%;
+      background: var(--bg-surface);
+      border-radius: 28px;
+      /* No outer shadow/highlight — a neumorphic glow would read as a halo
+         against the darkened backdrop. Depth lives on the buttons inside. */
+      padding: 20px; display: flex; flex-direction: column; gap: 24px;
+      transform: translateY(10px); transition: transform 250ms ease;
+    }
+    .mobile-menu.open .mobile-menu-panel { transform: translateY(0); }
+    .mobile-view-toggle {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5px;
+      background: var(--bg-surface); border-radius: 9999px;
+      box-shadow: var(--shadow-raised-sm);
+      padding: 5px;
+    }
+    /* No extra margin on any one control: every item in the burger menu is
+       separated by the panel's own uniform 24px gap (2026-09-15). The theme
+       toggle moved to the TOP of the panel, which silently handed it a
+       `:first-child { margin-bottom: 22px }` rule written for the 2D/3D toggle
+       that used to lead — so it alone sat further from its neighbour than
+       anything else. Removed rather than re-targeted: the menu reads better
+       evenly spaced, and a rule keyed on position breaks again the next time
+       the order changes. */
+
+    .mobile-mode-btn {
+      border: none; background: transparent; border-radius: 9999px;
+      padding: 11px 0; font-family: 'Roboto Flex UI', 'Roboto Flex', sans-serif; font-size-adjust: 0.4; /* Matched to .mobile-nav-btn: same 22px VT323 and the same inherited 1.6
+         line-height, so a segment's text box is identical to a nav button's. The
+         segment keeps 11px vertical padding, which is exactly what makes the TRACK
+         come out level with a nav button: the track adds its own 5px padding top and
+         bottom, so 5+11 and 11+5 sum to the nav button's 16px — the two pills end up
+         the same height without hardcoding one. line-height is stated explicitly
+         because these are <button>s, which do not reliably inherit it. */
+      font-size: 22px;
+      line-height: 1.6;
+      color: #555; cursor: pointer; text-align: center;
+      -webkit-tap-highlight-color: transparent;
+      transition: box-shadow 150ms ease, color 150ms ease, transform 150ms ease;
+    }
+    .mobile-mode-btn.is-active {
+      /* Shared by BOTH toggles: the selected segment is a recessed well. The inset is
+         --shadow-pressed's 5px offset / 10px blur reduced 35%, matching the desktop nav's
+         .pill__seg.is-active in top_row_permanent_V3.html. Scoped to the segments INSIDE
+         the toggle — .mobile-view-toggle's own raised track shadow is untouched, mirroring
+         the desktop .pill track.
+         background must be a real colour, NOT transparent: an inset shadow paints over the
+         element's own background, so without one the segment would read as a hole punched
+         through to the track rather than a well.
+         Deliberately sets NO color — selecting a segment must not darken its text, so both
+         toggles keep the base #555 and the inset alone marks the language selection. */
+      background: var(--bg-surface);
+      box-shadow: inset 3.25px 3.25px 6.5px rgba(174, 174, 192, 0.6), inset -3.25px -3.25px 6.5px rgba(255, 255, 255, 1);
+    }
+
+    .mobile-mode-btn:active:not(.is-active) {
+      /* Scale is the tap feedback both toggles share. */
+      transform: scale(0.96);
+    }
+
+    /* Press inset for the LANGUAGE toggle only. A tap should preview the state it lands
+       in: a language segment lands in an inset well, but a 2D/3D segment now lands in a
+       flat orange pill, so flashing an inset there would animate to something that no
+       longer exists in that control. Same reduced spread as the settled state. */
+    .mobile-mode-btn[data-lang]:active:not(.is-active) {
+      box-shadow: inset 3.25px 3.25px 6.5px rgba(174, 174, 192, 0.6), inset -3.25px -3.25px 6.5px rgba(255, 255, 255, 1);
+    }
+    .mobile-nav-btn {
+      display: block; background: var(--bg-surface); border-radius: 9999px;
+      box-shadow: var(--shadow-raised-sm);
+      padding: 16px 24px; font-family: 'Roboto Flex UI', 'Roboto Flex', sans-serif; font-size-adjust: 0.4; font-size: 22px;
+      color: #555; text-transform: none; text-decoration: none;
+      text-align: center; cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: box-shadow 150ms ease, transform 150ms ease;
+    }
+    .mobile-nav-btn:active {
+      transform: scale(0.98);
+      box-shadow: var(--shadow-pressed);
+    }
+    html { scrollbar-width: none; }
+    html::-webkit-scrollbar { display: none; }
+    #scroll-track {
+      position: fixed; right: 16px; top: 24px; bottom: 24px;
+      width: 6px; z-index: 999; pointer-events: none;
+      transform: translateZ(0); will-change: transform;
+    }
+    /* Mobile only: sit the scroll dots closer to the screen edge. Same
+       specificity as the rule above, so this wins purely on source order —
+       keep it immediately after. Desktop keeps right: 16px. */
+    @media (max-width: 640px) {
+      #scroll-track { right: 6px; }
+    }
+    #scroll-thumb {
+      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .scroll-dot {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: var(--accent-orange, #809BBC); display: block; flex-shrink: 0;
+    }
+    /* Desktop: the dot column doubles as a real scrollbar — drag the dots, or
+       click the strip to jump there (macOS behaviour). The grab area is
+       widened to 20px while the dots stay optically put: the extra width is
+       added on the left and `right` shrinks by the same amount, so the centre
+       line (19px from the edge) is unchanged.
+       Touch keeps the base `pointer-events: none` — a live 20px strip down the
+       screen edge would swallow swipe-scrolling on a phone. */
+    @media (hover: hover) and (pointer: fine) {
+      #scroll-track {
+        width: 20px;
+        right: 9px;            /* 16 + 6/2 = 19 centre; 19 − 20/2 = 9 */
+        pointer-events: auto;
+        cursor: pointer;
+      }
+      #scroll-thumb { cursor: grab; }
+      #scroll-track.is-dragging,
+      #scroll-track.is-dragging #scroll-thumb { cursor: grabbing; }
+      /* Affordance: dots swell while the strip is hovered or dragged. Transform
+         only — no layout shift, so the thumb's measured height never changes
+         (the scroll maths reads offsetHeight). */
+      .scroll-dot { transition: transform 160ms cubic-bezier(.2,.7,.2,1); }
+      #scroll-track:hover .scroll-dot,
+      #scroll-track.is-dragging .scroll-dot { transform: scale(1.3); }
+    }
+    /* ── Reduced motion (apple-design §14): drop non-essential movement,
+       keep layout + opacity cues. No effect unless the OS pref is set. */
+    @media (prefers-reduced-motion: reduce) {
+      .machine-overlay-btn,
+      .spin-scrolly .spin { animation: none !important; }
+      .project-nav-item:hover .project-nav-item-inner,
+      .meta-tile:hover,
+      .machine-frame-wrap:hover,
+      .tag:hover { transform: none !important; }
+    }
+
+    /* Past the 1440px card cap, freeze the fluid spread to its 1440 value
+       (calc(520 + 40*14.4) = 1096) so wide monitors match the MacBook look. */
+    @media (min-width: 1440px) {
+      .process-steps { width: 1096px; }
+      .spin-stage { max-width: 1096px; }
+    }
+
+    /* Wide-aspect monitors only (not the ~1.6 MacBook ratio): pull the card
+       in another 20px each side for a touch more breathing room. Nav stays
+       its current width. 17/10 (not 1.7) — Safari ignores the decimal form. */
+    @media (min-aspect-ratio: 17/10) {
+      .page-wrapper { max-width: 1390px; }
+    }
+
+    /* ── Mobile only: readable type scale ──────────────────────────────────
+       At 390px these all sat under the platform minimum — body copy was 14.4px,
+       the smallest text on the page despite carrying the most reading load
+       (iOS body default is 17px; Material's body-large is 16sp).
+       Tiers: 16px proportional body · 15px short-but-real content (meta values)
+       · 16px VT323 UI labels — VT323 has a small x-height and 1px strokes, so it
+       reads ~2-3px smaller than a proportional face at the same declared size.
+       Deliberately does NOT touch the coffee-machine iframe: its 8px/12px
+       Digital-7 readout is a simulated LCD, where small type is the point.
+       MUST stay last in the stylesheet: several of these selectors already set
+       font-size in earlier max-width blocks and these overrides have equal
+       specificity, so they win on source order alone. */
+    @media (max-width: 640px) {
+      /* proportional body copy */
+      .guide-text,
+      .result-copy,
+      .spin-copy { font-size: 16px; }
+      /* short but real content, kept below body size */
+      .meta-inset { font-size: 15px; }
+
+      /* Project nav — mobile only. The project TITLE under the label is hidden, so
+         the footer reads just "NEXT >>" / "<< PREVIOUS" and the number. It is dropped
+         rather than shrunk because the destination is already named by the big title
+         at the top of the page you land on, and at 390px the OCR-A-BT title wrapped to
+         two lines inside a box that was mostly empty anyway.
+         With the title gone the label/number pair is the only content left, so it
+         takes the primary (near-black) text colour instead of the secondary grey and
+         a step up in size. It is NOT in the 16px VT323 group above any more: that
+         size was calibrated for a secondary label sitting BELOW a title, which is no
+         longer the relationship. min-height drops from clamp(160px, 18vw, 220px) —
+         160px at phone widths — to 84px, which is the ~70px the remaining content
+         actually occupies (24px padding x2 + one ~22px line) plus a little air. */
+      .project-nav-title { display: none; }
+      .project-nav-label,
+      .project-nav-number { font-size: 18px; color: var(--text-primary); }
+      .project-nav { min-height: 84px; }
+    }
+
+    /* Comma carriers inserted before each <br> in the meta values by the script at
+       the bottom of this file. Hidden by default so DESKTOP is untouched — it keeps
+       the <br> and its stacked values. The mobile block below swaps which of the two
+       is visible. Inserting them unconditionally (rather than only under the media
+       query) is what makes resizing across 640px work in both directions. */
+    .meta-sep { display: none; }
+
+    /* ── TRIAL (mobile only, this page only): meta tiles as a spec list ─────────
+       Why the 2x2 tile grid struggles on a phone:
+         · every tile is locked to height: 155px, so a one-word value like "Nur ich"
+           leaves most of its inset empty while the block still costs ~700px;
+         · a raised tile wrapping a pressed inset puts two opposing shadow systems
+           inside a ~170px-wide box — at that size the depth reads as noise, not
+           hierarchy;
+         · two columns leave each value ~150px wide, so "Mai 2026 — Jun. 2026"
+           wraps mid-phrase.
+
+       This replaces it with ONE raised card holding four label/value rows,
+       hairline-separated — same tokens (--shadow-raised, VT323 orange labels,
+       --text-secondary values), no nesting, height driven by content.
+
+       Measured at 390px: 321px -> 307px, so this is NOT a space saving — it is a
+       legibility one. What actually improves is the value column, 169px -> 212px
+       (+25%), and each row now costs only what its content needs (Team 52px vs the
+       old flat 155px) instead of every tile paying for the tallest.
+
+       Deliberately CSS-only and appended LAST: the markup and every data-i18n key
+       are untouched, and this sits after the earlier mobile rules it overrides
+       (grid-template-columns + height: 155px, ~line 542) so it wins on source
+       order alone. Deleting this one block restores the previous design exactly. */
+    @media (max-width: 640px) {
+      .meta-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        background: var(--bg-surface);
+        border-radius: 24px;
+        /* Pressed, not raised: the card reads as a recess holding the spec rows
+           rather than a slab sitting on top of the page. --shadow-pressed is the
+           same token the old .meta-inset panels used, so the depth language is
+           unchanged — it just moved from four small insets to one big one. */
+        box-shadow: var(--shadow-pressed);
+        padding: 6px 18px;
+      }
+
+      /* Strip the per-tile card: the row is now just layout, the card is the parent */
+      .meta-tile {
+        display: grid;
+        grid-template-columns: 88px 1fr;
+        align-items: start;
+        gap: 14px;
+        height: auto;
+        min-height: 0;
+        padding: 14px 0;
+        background: none;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      /* A real border on a full-width row spans it exactly — no pseudo-element
+         offsets to get wrong, and no dotted-divider JS to wire up (the site's
+         .dot-divider needs a measured exact-divisor script to avoid half dots). */
+      .meta-tile + .meta-tile {
+        border-top: 1px solid rgba(111, 111, 111, 0.18);
+      }
+
+      /* 24px VT323 would overrun an 88px column — "WERKZEUGE" is 9 characters */
+      .meta-label {
+        font-size: 18px;
+        line-height: 1.25;
+      }
+
+      /* Was the pressed panel; now plain value text. font-size stays 15px from
+         the type-scale block above.
+
+         The pieces run inline, comma-separated, instead of one per line.
+         Hiding the <br> is what un-breaks them; the comma comes from a real
+         .meta-sep node the script at the bottom of this file inserts before each
+         <br>. That split is necessary, not incidental — measured in Blink:
+           · br{display:none} / br{display:contents}  -> one line, but the runs
+             merge into "FigmaPrototypingClaude Code" with nothing between them;
+           · br::after{content:", "}                  -> adds 0px, i.e. generated
+             content on a <br> never renders, so CSS alone cannot supply the comma;
+           · <br> as a flex item                      -> still forces the break.
+         So the separator has to exist in the DOM, and CSS only decides whether to
+         show it. Desktop hides .meta-sep and keeps the <br>, so it stacks exactly
+         as before — no TRANSLATIONS value or data-i18n key changes either. */
+      .meta-inset {
+        flex: none;
+        padding: 0;
+        background: none;
+        border-radius: 0;
+        box-shadow: none;
+        line-height: 1.5;
+      }
+
+      .meta-inset br { display: none; }
+      .meta-sep { display: inline; }
+    }
+
+    /* ══ Mobile content pass ═══════════════════════════════════════════
+       PHONES ONLY — see the identical block on the other project pages.
+       Desktop is untouched: everything is inside max-width: 640px.
+
+       ONE COLUMN, ONE WIDTH: every media block shares the content
+       column's left/right edges. This page has no .stagger-row in its
+       markup (the class exists in the stylesheet but is unused), so only
+       the still/figure blocks need it. The sticky scroll-spin above keeps
+       its own mobile sizing — it is a pinned full-width stage, not a
+       block in this column. */
+    @media (max-width: 640px) {
+      .process-shot,
+      .guide-media { width: 100%; margin-left: 0; margin-right: 0; }
+    }
+  
+    /* Keyword emphasis for skimming — inert by default (desktop unchanged);
+       the mobile block below supplies the darker ink. */
+    b.kw { font-weight: inherit; color: inherit; }
+
+    /* ── Mobile breathing room (design pass, 2026-07-31) ─────────────────
+       Appended LAST so it wins earlier ≤640px rules on source order. Same
+       treatment as virtual-cooking.html (tianqicraft / junhyungpark-hanwha
+       references): more air border-to-border, air below the divider before
+       the body, darker skim keywords. Sticky/scrolly sections keep their own
+       geometry — padding on .guide-section only adds air around the spacer. */
+    @media (max-width: 640px) {
+      .section { padding: 32px 20px; }
+      /* This page has no .guide-section — content sections are plain .section.
+         The ones carrying a real heading get the full 52px tier; header/meta
+         blocks keep 32px. Graceful without :has() support: they stay at 32px. */
+      .section:has(.section-title) { padding: 52px 20px; }
+      .section .dot-divider { margin-bottom: 12px; }
+      /* The At-a-Glance lead reads as the project's one-paragraph pitch — full
+         primary ink, no partial highlights (they were unwrapped from this key). */
+      .glance-lead { color: var(--text-primary); }
+    }
+    /* Mobile: neumorphic shadow spread/radius reduced 35% (offsets & blur ×0.65),
+       matching the nav's 2D/3D toggle segment. Redefining only the tokens keeps
+       desktop untouched; every var(--shadow-*) user inherits this automatically. */
+    @media (max-width: 640px) {
+      :root {
+        --shadow-raised-sm: 3.25px 3.25px 7.8px rgba(174,174,192,0.65), -3.25px -3.25px 7.8px rgba(255,255,255,1);
+        --shadow-raised: 5.2px 5.2px 11.7px rgba(174,174,192,0.65), -5.2px -5.2px 11.7px rgba(255,255,255,1);
+        --shadow-pressed: inset 3.25px 3.25px 6.5px rgba(174,174,192,0.6), inset -3.25px -3.25px 6.5px rgba(255,255,255,1);
+      }
+    }
+  
+    /* Former pixel-font labels that are buttons or carry weight: one step
+       heavier than body text so they still read as UI (Lucas, 2026-10-06). */
+    .meta-label,
+    .step-badge,
+    .project-nav-label,
+    .project-nav-number,
+    .mobile-nav-btn,
+    .mobile-mode-btn,
+    .machine-overlay-btn { font-weight: 500; }
+  
+    /* ── Inset content column from 1280px up (2026-10-06, Lucas) ───────────
+       The format from the Unify case study (unify.html): every
+       content section's side padding goes from 80px to --page-pad — 160px on
+       a wide monitor, 112px on a MacBook-shaped SCREEN (Lucas's dialled
+       value). "MacBook-shaped" is the screen's ratio, not the window's (a
+       MacBook browser window is as wide as a 16:9 monitor's): the inline
+       script at the top of <head> sets html[data-screen="macbook"] for a
+       landscape screen between 1.45:1 and 1.7:1. Full-bleed heroes, films
+       and the project nav are untouched; the scrollys carry their padding
+       on their sticky child. Below 1280px nothing changes. */
+    :root { --page-pad: 160px; }
+    html[data-screen="macbook"] { --page-pad: 112px; }
+    @media (min-width: 1280px) {
+      .page-wrapper > :is(.section, .guide-section, .process-section, .hero-top) { padding-inline: var(--page-pad); }
+    }
+  
+    /* ── Meta panel on desktop (2026-10-08, Lucas) ──
+       The phone's design — one pressed card, hairlines between its parts, flat
+       label/value pairs — carried up to desktop, but side by side: the four tiles
+       are columns of ONE panel with vertical dividers instead of rows with
+       horizontal ones. Same tokens as the ≤640 block above; values run inline
+       there too (the .meta-sep commas from the script near the end). */
+    @media (min-width: 641px) {
+      .meta-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0;
+        background: var(--bg-surface);
+        border-radius: 24px;
+        box-shadow: var(--shadow-pressed);
+        padding: 22px 0;
+      }
+      .meta-tile {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        height: auto;
+        min-height: 0;
+        padding: 4px clamp(18px, 2.4vw, 32px);
+        background: none;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .meta-tile + .meta-tile { border-left: 1px solid rgba(111, 111, 111, 0.18); }
+      .meta-label { font-size: 18px; line-height: 1.25; }
+      .meta-inset {
+        flex: none;
+        padding: 0;
+        background: none;
+        border-radius: 0;
+        box-shadow: none;
+        font-size: 15px;
+        line-height: 1.5;
+      }
+      .meta-inset br { display: none; }
+      .meta-sep { display: inline; }
+    }
+</style>
+  <!-- <link rel="stylesheet" href="/theme/dark-mobile.css" />  dark mode detached 2026-10-06 -->
+  <link rel="stylesheet" href="/theme/mobile-menu.css" />
+  <!-- <script src="/theme/theme.js" defer></script>  dark mode detached 2026-10-06 -->
+  <style>
+    /* Desktop type scale (Lucas, 2026-10-19): headings, project titles and the
+       At-a-Glance lead about 20% smaller from 861px up. Each rule restates the
+       page's own size above × 0.8, so phones and tablets are untouched. Keep this
+       the last <style> on the page and add a line here for any new heading size. */
+    @media (min-width: 861px) {
+      .project-title { font-size: calc(clamp(40px, 7vw, 96px) * 0.64); }  /* the project title another 20% down (Lucas, 2026-10-19) */
+      .section-title { font-size: calc(clamp(28px, 4vw, 44px) * 0.8); }
+      .glance-lead { font-size: calc(clamp(18px, 2.2vw, 24px) * 0.8); }
+      .project-nav-title { font-size: calc(clamp(20px, 3vw, 36px) * 0.8); }
+    }
+  </style>
+  <link rel="stylesheet" href="/theme/content-ink.css" />
+  <link rel="stylesheet" href="/theme/media-corners.css" />
+</head>
+<body>
+  <iframe id="top-bar" src="/top_row_permanent_V3.html" allowtransparency="true" scrolling="no"></iframe>
+
+  <div id="mobile-menu" class="mobile-menu">
+    <div class="mobile-menu-panel">
+      <!-- DARK MODE DETACHED 2026-10-06 (Lucas): kept for a future return, see CLAUDE.md "Dark mode — detached". The burger menu's light/dark toggle — restore by
+     un-commenting it and re-linking the two /theme files in <head>.
+     Light/dark toggle, first in the panel above Craft, built from the
+           same two classes, so the pair always match. Mobile-only, like the menu.
+           The labels are 13x13 pixel-art glyphs (sun / moon), not text, so they carry
+           no data-i18n — /theme/theme.js sets the aria-label in the current language.
+      <div class="mobile-view-toggle mobile-theme-toggle">
+        <button class="mobile-mode-btn" data-theme-choice="light" aria-label="Hell"><svg class="theme-pix" viewBox="0 0 13 13" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="11" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="5" y="3" width="3" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="0" y="6" width="2" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="11" y="6" width="2" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="5" y="9" width="3" height="1"/><rect x="2" y="10" width="1" height="1"/><rect x="10" y="10" width="1" height="1"/><rect x="1" y="11" width="1" height="1"/><rect x="6" y="11" width="1" height="1"/><rect x="11" y="11" width="1" height="1"/><rect x="6" y="12" width="1" height="1"/></svg></button>
+        <button class="mobile-mode-btn" data-theme-choice="dark" aria-label="Dunkel"><svg class="theme-pix" viewBox="0 0 13 13" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="0" width="5" height="1"/><rect x="2" y="1" width="4" height="1"/><rect x="1" y="2" width="4" height="1"/><rect x="1" y="3" width="3" height="1"/><rect x="0" y="4" width="4" height="1"/><rect x="0" y="5" width="4" height="1"/><rect x="0" y="6" width="4" height="1"/><rect x="0" y="7" width="4" height="1"/><rect x="0" y="8" width="5" height="1"/><rect x="11" y="8" width="1" height="1"/><rect x="1" y="9" width="6" height="1"/><rect x="10" y="9" width="2" height="1"/><rect x="1" y="10" width="11" height="1"/><rect x="2" y="11" width="9" height="1"/><rect x="4" y="12" width="5" height="1"/></svg></button>
+      </div> -->
+      <a class="mobile-nav-btn" data-page="about" data-i18n="menu-about">About</a>
+      <!-- Language toggle. Deliberately the SAME component as the 2D/3D toggle
+           above — same two classes, no styling of its own — so the pair can
+           never drift apart. The nav bar's own de/en text is hidden below
+           640px; this replaces it. -->
+      <div class="mobile-view-toggle mobile-lang-toggle">
+        <button class="mobile-mode-btn" data-lang="de">Deutsch</button>
+        <button class="mobile-mode-btn" data-lang="en">English</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-wrapper">
+
+    <!-- Hero: full-width machine render -->
+    <div class="hero">
+      <img src="/images/cybercoffee/02_straight_on_widescreen.webp" alt="Cybercoffee machine — straight-on render" />
+    </div>
+
+    <!-- Header -->
+    <div class="section" style="border-bottom: none;">
+      <div class="project-header">
+        <div class="title-row">
+          <h1 class="project-title">Cybercoffee</h1>
+        </div>
+        <div class="dot-divider"></div>
+      </div>
+    </div>
+
+    <!-- At a Glance -->
+    <div class="section" style="border-bottom: none; padding-bottom: 0;">
+      <h2 class="section-title" data-i18n="section-glance">At a Glance</h2>
+      <p class="glance-lead" style="margin-top: clamp(20px, 3vw, 32px);" data-i18n-html="glance-lead">Coffee machines have some of the most forgettable interfaces in the world. I wanted to push that mundanity somewhere visually specific — a retro-futuristic interface controlled entirely by six physical side buttons, with CRT scanlines and a Digital-7 readout pulled straight from a sci-fi film. Designed in Figma, rebuilt pixel-perfect in HTML, then modeled into a full 3D machine in Blender so it could actually sit on a counter.</p>
+    </div>
+
+    <!-- Meta tiles -->
+    <div class="section">
+      <div class="meta-grid">
+        <div class="meta-tile">
+          <div class="meta-label" data-i18n="label-timeline">Timeline</div>
+          <div class="meta-inset" data-i18n-html="val-timeline">May 2026 —<br>Jun 2026</div>
+        </div>
+        <div class="meta-tile">
+          <div class="meta-label" data-i18n="label-team">Team</div>
+          <div class="meta-inset" data-i18n="val-team">Lucas Maher</div>
+        </div>
+        <div class="meta-tile">
+          <div class="meta-label" data-i18n="label-role">Role</div>
+          <div class="meta-inset" data-i18n-html="val-role">UI/UX<br>User Testing</div>
+        </div>
+        <div class="meta-tile">
+          <div class="meta-label" data-i18n="label-skills">Skills</div>
+          <div class="meta-inset" data-i18n-html="val-skills">Figma<br>Prototyping<br>Claude Code</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Design process -->
+    <div class="section" style="border-bottom: none;">
+      <div class="section-heading-row" style="margin-bottom: clamp(20px, 3vw, 28px);">
+        <h2 class="section-title" data-i18n="section-process">Design process</h2>
+        <span class="step-badge">1</span>
+      </div>
+      <div class="dot-divider" style="margin-bottom: clamp(20px, 3vw, 28px);"></div>
+
+      <p class="guide-text" data-i18n-html="process-intro">Brushed aluminium, a stark digital typeface and a CRT-era colour palette set the tone — but the goal was never nostalgia for its own sake. Every material and type choice had to keep the machine reading as familiar and futuristic at once.</p>
+
+      <!-- Sticky scroll-spin: machine starts centred + spins a full turn while
+           pinned, then slides to the right as the caption fades in on the left.
+           The turntable plays only while visible. -->
+      <section class="spin-scrolly" id="spin-scrolly" style="margin-top: clamp(40px, 6vw, 80px);">
+        <div class="spin-sticky">
+          <div class="spin-stage">
+            <p class="spin-copy guide-text" id="spin-copy" data-i18n-html="process-1">How the machine came together — from the first rough shape to the finished build.</p>
+            <div class="spin" id="spin">
+              <video src="/videos/kaffeemaschine/turntable.mp4" poster="/images/cybercoffee/spin/frame_001.webp" width="640" height="620" loop muted playsinline preload="none" data-viewport-video="motion" aria-label="Cybercoffee machine rotating"></video>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="process-steps" style="margin-top: clamp(40px, 6vw, 80px);">
+        <div class="process-shot shift-left">
+          <div class="guide-media portfolio-media-width">
+            <img width="1578" height="1262" decoding="async" loading="lazy" class="portfolio-media-rounded" src="/images/cybercoffee/03_low_hero_egg_focus.webp" alt="Cybercoffee machine — low hero, egg in focus" />
+          </div>
+          <p class="guide-text" data-i18n-html="process-2">Materials stay deliberately minimal: brushed aluminium for the body, white plastic for the buttons and handles, with a hint of red on the interface controls to match the display's own black-and-red palette.</p>
+        </div>
+
+        <div class="process-shot shift-right">
+          <div class="guide-media portfolio-media-width">
+            <img width="1446" height="1157" decoding="async" loading="lazy" class="portfolio-media-rounded" src="/images/cybercoffee/07_custom_view.webp" alt="Cybercoffee machine — custom angle render" />
+          </div>
+          <p class="guide-text" data-i18n-html="process-3">Every one of the six side buttons maps to a single dedicated action — the whole point was to design out arrow keys and confirm presses entirely, so each click simply moves you to what's next.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Final result: interactive egg + overview text -->
+    <div class="section" style="border-bottom: none;">
+      <div class="section-heading-row" style="margin-bottom: clamp(20px, 3vw, 28px);">
+        <h2 class="section-title" data-i18n="section-result">Final result</h2>
+        <span class="step-badge">2</span>
+      </div>
+      <div class="dot-divider" style="margin-bottom: clamp(20px, 3vw, 28px);"></div>
+
+      <div class="result-row">
+        <div class="result-egg">
+          <div class="machine-frame-wrap">
+            <iframe src="/kaffeemaschine/kaffeemaschine.html" aria-label="Cybercoffee" loading="lazy" allowtransparency="true"></iframe>
+            <div class="machine-overlay" id="machine-overlay">
+              <img width="960" height="1332" decoding="async" loading="lazy" class="machine-overlay-img" src="/images/cybercoffee/machine-overlay.webp" alt="" aria-hidden="true">
+              <button class="machine-overlay-btn"><span style="font-size: 1.6em; line-height: 1;">[</span><span style="position: relative; top: -5px;" data-i18n="machine-click"> click me </span><span style="font-size: 1.6em; line-height: 1;">]</span></button>
+            </div>
+          </div>
+        </div>
+        <p class="result-copy" data-i18n="hero-desc">Boot it up and you land on an always-on display showing what's left in the beans, water, and milk. Press any button and you're straight into the drink menu — every screen here runs on one rule: each of the six side buttons does a single dedicated thing, so a press always moves you forward, with no arrow keys or confirm button anywhere in the system. From there, drop into a saved preset or configure a drink from scratch — milk, water, beans — tracking your progress along the top bar, and saving the setup as a new preset while it brews. A few details reward using it for real: the side chevrons light up red the moment a button becomes actionable, a wrong press shakes the display instead of just sitting there, and you can set a wake-up timer for the first cup tomorrow morning.</p>
+      </div>
+    </div>
+
+    <!-- Project nav -->
+    <div class="project-nav">
+      <a href="/virtual-cooking.html" class="project-nav-item">
+        <div class="project-nav-item-inner">
+          <div class="project-nav-top">
+            <span class="project-nav-number">04</span>
+            <span class="project-nav-label" data-i18n="nav-prev">&lt;&lt; PREVIOUS</span>
+          </div>
+          <span class="project-nav-title">Virtual Cooking</span>
+        </div>
+      </a>
+      <a href="/mac-lamp.html" class="project-nav-item" style="text-align: right;">
+        <div class="project-nav-item-inner">
+          <div class="project-nav-top">
+            <span class="project-nav-label" data-i18n="nav-next">NEXT &gt;&gt;</span>
+            <span class="project-nav-number">06</span>
+          </div>
+          <span class="project-nav-title">Mac-Lamp</span>
+        </div>
+      </a>
+    </div>
+
+  </div>
+
+  <script>
+    // ── Page transitions ──────────────────────────────────────────
+    (function() {
+      var KF = '@keyframes _sR{from{transform:translateX(100%)}to{transform:translateX(0)}}@keyframes _sL{from{transform:translateX(-100%)}to{transform:translateX(0)}}';
+      var s = document.createElement('style'); s.textContent = KF; document.head.appendChild(s);
+      var DUR = 380, EASE = 'cubic-bezier(0.4,0,0.2,1)';
+
+      function _getWrap() {
+        var w = document.getElementById('_sw');
+        if (!w) {
+          w = document.createElement('div'); w.id = '_sw';
+          Array.from(document.body.children).forEach(function(c) {
+            if (c.id !== 'top-bar' && c.id !== '_sw') w.appendChild(c);
+          });
+          document.body.appendChild(w);
+        }
+        return w;
+      }
+
+      var _rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var dir = sessionStorage.getItem('_sv');
+      if (dir) sessionStorage.removeItem('_sv');
+      if (dir && !_rm) {
+        var wrap = _getWrap();
+        wrap.style.transform = dir === 'right' ? 'translateX(100%)' : 'translateX(-100%)';
+        var done = false;
+        function reveal() {
+          if (done) return; done = true;
+          requestAnimationFrame(function() {
+            wrap.style.transform = '';
+            wrap.style.animation = (dir === 'right' ? '_sR' : '_sL') + ' ' + DUR + 'ms ' + EASE + ' both';
+            setTimeout(function() { wrap.style.animation = ''; }, DUR + 60);
+          });
+        }
+        if (document.fonts && document.fonts.ready) { document.fonts.ready.then(reveal); } else { requestAnimationFrame(function() { requestAnimationFrame(reveal); }); }
+        setTimeout(reveal, 300);
+      }
+
+      window._nav = function(url, into) {
+        sessionStorage.setItem('_sv', into);
+        var dim = document.createElement('div');
+        dim.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0);z-index:9999;transition:background 220ms ease;pointer-events:none;';
+        document.body.appendChild(dim);
+        requestAnimationFrame(function() { dim.style.background = 'rgba(0,0,0,0.28)'; });
+        setTimeout(function() { location.href = url; }, 220);
+      };
+
+      window.addEventListener('message', function(e) {
+        if (e.data && e.data.type === 'page-slide') window._nav(e.data.url, e.data.enterFrom);
+      });
+    })();
+
+    // ── Mobile menu ───────────────────────────────────────────────
+    (function () {
+      const menu = document.getElementById('mobile-menu');
+      /* The mobile menu is an opaque neumorphic panel using the site's own
+         surface colour and shadow tokens, so it no longer adapts its shading
+         to the page behind it (that was needed only for the old glass look). */
+      function openMenu()  { menu.classList.add('open'); }
+      function closeMenu() { menu.classList.remove('open'); }
+      window.addEventListener('message', e => {
+        if (e.data.type === 'mobile-menu-toggle')
+          menu.classList.contains('open') ? closeMenu() : openMenu();
+      });
+      menu.addEventListener('click', e => { if (e.target === menu) closeMenu(); });
+      menu.querySelectorAll('[data-page]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.preventDefault(); closeMenu();
+          if (btn.dataset.page === 'about') window.location.href = '/about2d.html';
+        });
+      });
+
+      // Language toggle. It does NOT translate this page directly — it writes
+      // the preference and hands the change to the nav iframe, which is already
+      // the site's single owner of language and broadcasts 'lang-change' back to
+      // the handler this page has always had. One path, so nothing desyncs.
+      const langBtns = menu.querySelectorAll('[data-lang]');
+      function markLang(l) {
+        langBtns.forEach(b => b.classList.toggle('is-active', b.dataset.lang === l));
+      }
+      // Seed the highlight synchronously; the nav also broadcasts the stored
+      // language ~100ms after it loads, which corrects a stale value (e.g. an
+      // old 'fr' preference, which the nav rewrites to 'en').
+      try { markLang(localStorage.getItem('lang') || 'de'); } catch (e) { markLang('de'); }
+      langBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const l = btn.dataset.lang;
+          try { localStorage.setItem('lang', l); } catch (e) {}
+          markLang(l);
+          const bar = document.getElementById('top-bar');
+          if (bar && bar.contentWindow) bar.contentWindow.postMessage({ type: 'lang-change', lang: l }, '*');
+        });
+      });
+      window.addEventListener('message', e => {
+        if (e.data && e.data.type === 'lang-change') markLang(e.data.lang);
+      });
+    })();
+
+    // ── Machine overlay dismiss ───────────────────────────────────
+    (function() {
+      const overlay = document.getElementById('machine-overlay');
+      overlay.addEventListener('click', function() {
+        overlay.parentElement.classList.add('live');   // the live machine fades in under the fading still
+        overlay.classList.add('hidden');
+        setTimeout(() => overlay.style.display = 'none', 350);
+      });
+    })();
+
+    // ── Scroll-hide nav ───────────────────────────────────────────
+    let lastScrollY = 0, lastToggleY = 0;
+    const topBar = document.getElementById('top-bar');
+
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (y === 0) { topBar.classList.remove('hide'); lastToggleY = 0; }
+      else if (y > lastScrollY && Math.abs(y - lastToggleY) > 250) { topBar.classList.add('hide'); lastToggleY = y; }
+      else if (y < lastScrollY && Math.abs(y - lastToggleY) > 126) {  // was 180: 30% sooner (Lucas, 2026-10-19)
+        topBar.classList.remove('hide'); lastToggleY = y; }
+      lastScrollY = y;
+    });
+
+    // ── i18n ─────────────────────────────────────────────────────
+    const TRANSLATIONS = {
+      en: {
+        'menu-about': 'About',
+        'machine-click': ' click me ',
+        'hero-desc': 'Boot it up and you land on an always-on display showing what\'s left in the beans, water, and milk. Press any button and you\'re straight into the drink menu — every screen here runs on one rule: each of the six side buttons does a single dedicated thing, so a press always moves you forward, with no arrow keys or confirm button anywhere in the system. From there, drop into a saved preset or configure a drink from scratch — milk, water, beans — tracking your progress along the top bar, and saving the setup as a new preset while it brews. A few details reward using it for real: the side chevrons light up red the moment a button becomes actionable, a wrong press shakes the display instead of just sitting there, and you can set a wake-up timer for the first cup tomorrow morning.',
+        'section-glance': 'At a Glance',
+        'glance-lead': 'Coffee machines have some of the most forgettable interfaces in the world. I wanted to push that mundanity somewhere visually specific — a retro-futuristic interface controlled entirely by six physical side buttons, with CRT scanlines and a Digital-7 readout pulled straight from a sci-fi film. Designed in Figma, rebuilt pixel-perfect in HTML, then modeled into a full 3D machine in Blender so it could actually sit on a counter.',
+        'label-timeline': 'Timeline', 'val-timeline': 'May 2026 —<br>Jun 2026',
+        'label-team': 'Team', 'val-team': 'Lucas Maher',
+        'label-role': 'Role', 'val-role': 'UI/UX<br>User Testing',
+        'label-skills': 'Skills', 'val-skills': 'Figma<br>Prototyping<br>Claude Code',
+        'section-process': 'Design process',
+        'process-intro': '<b class="kw">Brushed aluminium</b>, a stark digital typeface and a CRT-era colour palette set the tone — but the goal was never nostalgia for its own sake. Every material and type choice had to keep the machine reading as <b class="kw">familiar and futuristic</b> at once.',
+        'process-1': 'How the machine came together — from the first rough shape to the finished build.',
+        'process-2': 'Materials stay <b class="kw">deliberately minimal</b>: brushed aluminium for the body, white plastic for the buttons and handles, with a hint of red on the interface controls to match the display\'s own black-and-red palette.',
+        'process-3': 'Every one of the six side buttons maps to a <b class="kw">single dedicated action</b> — the whole point was to design out arrow keys and confirm presses entirely, so each click simply moves you to what\'s next.',
+        'section-result': 'Final result',
+        'nav-prev': '<< PREVIOUS', 'nav-next': 'NEXT >>',
+      },
+      de: {
+        'menu-about': 'Über mich',
+        'machine-click': ' klick mich ',
+        'hero-desc': 'Beim Start landest du auf einem Always-on-Display, das zeigt, wie viel Bohnen, Wasser und Milch noch übrig sind. Ein Tastendruck führt direkt ins Getränkemenü — jede der sechs Seitentasten hat genau eine feste Funktion, ein Druck bringt dich also immer weiter, ganz ohne Pfeiltasten oder Bestätigungstaste. Von dort wählst du ein gespeichertes Preset oder stellst ein Getränk selbst zusammen — Milch, Wasser, Bohnen —, verfolgst den Fortschritt oben und speicherst die Einstellung als neues Preset, während es brüht. Ein paar Details zahlen sich erst im echten Gebrauch aus: Die seitlichen Pfeile leuchten rot, sobald eine Taste aktiv wird, ein Fehldruck lässt das Display zittern, und du kannst einen Wecktimer für die erste Tasse morgen früh stellen.',
+        'section-glance': 'Auf einen Blick',
+        'glance-lead': 'Kaffeemaschinen haben einige der unauffälligsten Oberflächen der Welt. Genau daraus wollte ich etwas visuell Eigenständiges machen — eine retro-futuristische Oberfläche, gesteuert über sechs physische Seitentasten, mit CRT-Scanlines und einer Digital-7-Anzeige wie aus einem Sci-Fi-Film. In Figma entworfen, pixelgenau in HTML umgesetzt und in Blender zur vollen 3D-Maschine modelliert.',
+        'label-timeline': 'Zeitraum', 'val-timeline': 'Mai 2026 —<br>Jun. 2026',
+        'label-team': 'Team', 'val-team': 'Lucas Maher',
+        'label-role': 'Rolle', 'val-role': 'UI/UX<br>Nutzertests',
+        'label-skills': 'Werkzeuge', 'val-skills': 'Figma<br>Prototyping<br>Claude Code',
+        'section-process': 'Designprozess',
+        'process-intro': '<b class="kw">Gebürstetes Aluminium</b>, eine schroffe digitale Schrift und eine CRT-Farbpalette geben den Ton an — um Nostalgie ging es dabei nie. Jede Material- und Schriftentscheidung musste die Maschine gleichzeitig <b class="kw">vertraut und futuristisch</b> wirken lassen.',
+        'process-1': 'Wie die Maschine entstanden ist — von der ersten groben Form bis zum fertigen Modell.',
+        'process-2': 'Die Materialien bleiben <b class="kw">bewusst minimal</b>: gebürstetes Aluminium für den Korpus, weißer Kunststoff für Tasten und Griffe, mit einem Hauch Rot an den Bedienelementen passend zur Schwarz-Rot-Palette des Displays.',
+        'process-3': 'Jede der sechs Seitentasten ist <b class="kw">genau einer festen Aktion</b> zugeordnet — es ging darum, Pfeiltasten und Bestätigungsklicks komplett wegzulassen, sodass jeder Klick einfach zum nächsten Schritt führt.',
+        'section-result': 'Endergebnis',
+        'nav-prev': '<< ZURÜCK', 'nav-next': 'WEITER >>',
+      }
+    };
+    function applyLang(lang) {
+      const t = TRANSLATIONS[lang] || TRANSLATIONS.en;
+      document.querySelectorAll('[data-i18n]').forEach(el => { if (t[el.dataset.i18n] !== undefined) el.textContent = t[el.dataset.i18n]; });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => { if (t[el.dataset.i18nHtml] !== undefined) el.innerHTML = t[el.dataset.i18nHtml]; });
+    }
+    applyLang(localStorage.getItem('lang') || 'de');
+
+    window.addEventListener('message', function(e) {
+      if (!e.data || !e.data.type) return;
+      if (e.data.type === 'lang-change') applyLang(e.data.lang);
+    });
+  </script>
+  <div id="scroll-track">
+    <div id="scroll-thumb">
+      <span class="scroll-dot"></span>
+      <span class="scroll-dot"></span>
+      <span class="scroll-dot"></span>
+      <span class="scroll-dot"></span>
+      <span class="scroll-dot"></span>
+    </div>
+  </div>
+  <script src="/js/page-chrome.js"></script>
+
+  <script src="/js/exit-3d.js?v=warm-v2"></script>
+
+  <script>
+    /* Insert a comma carrier before every <br> in the meta values.
+       Needed because CSS cannot supply that comma: a <br> can be un-broken with
+       display:none/contents, but generated content on a <br> renders nowhere in
+       Blink or WebKit (measured: br::after adds 0px), and as a flex item it still
+       forces the break. So the separator has to be a real node.
+       Deliberately NOT gated on the viewport: the nodes are always present and
+       `.meta-sep { display: none }` hides them on desktop, so resizing across
+       640px works in both directions with no JS involvement.
+       The MutationObserver is required, not defensive — the i18n layer reassigns
+       innerHTML from TRANSLATIONS on every language switch, which drops the
+       carriers and restores the raw <br>s. It self-terminates: after a pass every
+       <br> already has a carrier, so the guard below makes the next callback a
+       no-op. */
+    (function () {
+      var insets = document.querySelectorAll('.meta-inset');
+      if (!insets.length) return;
+
+      function addSeps(el) {
+        el.querySelectorAll('br').forEach(function (br) {
+          var prev = br.previousSibling;
+          if (prev && prev.nodeType === 1 && prev.classList.contains('meta-sep')) return;
+          var before = (prev && prev.nodeType === 3) ? prev.textContent.replace(/\s+$/, '') : '';
+          var sep = document.createElement('span');
+          sep.className = 'meta-sep';
+          /* A comma is wrong where the text already ends in punctuation that joins
+             the two halves — Timeline reads "May 2026 —" / "Jun 2026", which a comma
+             turns into "May 2026 —, Jun 2026". Fall back to a plain space there. */
+          sep.textContent = /[—–,;:/-]$/.test(before) ? ' ' : ', ';
+          br.parentNode.insertBefore(sep, br);
+        });
+      }
+
+      insets.forEach(function (el) {
+        addSeps(el);
+        new MutationObserver(function () { addSeps(el); })
+          .observe(el, { childList: true });
+      });
+    })();
+  </script>
+
+  <script src="/js/viewport-media.js" defer></script>
+</body>
+</html>

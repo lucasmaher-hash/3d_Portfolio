@@ -1408,13 +1408,13 @@ const MACLAMP_TABLE_MESHES = [
 const PROJECT_ARROWS = [
   // `inRow`: the anchor lives in the row behind the building (see HIDDEN_ROW), so with
   // PERF.hideRow the arrow is skipped instead of warning that its anchor is gone.
-  { title: 'Mac-Lamp',         url: '/mac-lamp2d.html',        match: byKey('Pivot_MacLamp'), inRow: true },
-  { title: 'Mac-Lamp',         url: '/mac-lamp2d.html',        match: c => MACLAMP_TABLE_MESHES.includes(c.name) },
-  { title: 'Double Packaging', url: '/vaccine2d.html',         match: byKey('bottle_body_Podest') },
-  { title: 'Double Packaging', url: '/vaccine2d.html',         match: byKey('bottle_body'), inRow: true },
+  { title: 'Mac-Lamp',         url: '/mac-lamp.html',        match: byKey('Pivot_MacLamp'), inRow: true },
+  { title: 'Mac-Lamp',         url: '/mac-lamp.html',        match: c => MACLAMP_TABLE_MESHES.includes(c.name) },
+  { title: 'Double Packaging', url: '/double-packaging.html',         match: byKey('bottle_body_Podest') },
+  { title: 'Double Packaging', url: '/double-packaging.html',         match: byKey('bottle_body'), inRow: true },
   // Unify deliberately has NO arrow (removed 2026-08-28 per Lucas) — the blob
   // itself is the landmark. The object stays clickable via CONTENT.
-  { title: 'Virtual Cooking',  url: '/virtual_cooking2d.html', match: byKey('Pivot_VRPanel') },
+  { title: 'Virtual Cooking',  url: '/virtual-cooking.html', match: byKey('Pivot_VRPanel') },
 ]
 const projectArrows = []
 let arrowTime = 0
@@ -2313,22 +2313,22 @@ const CONTENT = {
   // Only the product objects themselves are clickable (NewRoom_Podium, the
   // display pedestal, is deliberately NOT a key — clicking the podium itself
   // should do nothing, only the bottle sitting on it).
-  'bottle_body_Podest': { title: 'Double Packaging', url: '/vaccine2d.html' },        // bottle on NewRoom_Podium
-  'bottle_body':        { title: 'Double Packaging', url: '/vaccine2d.html' },        // second bottle instance (Pivot_Bottle)
-  'Pivot_MacLamp':       { title: 'Mac-Lamp',         url: '/mac-lamp2d.html' },
+  'bottle_body_Podest': { title: 'Double Packaging', url: '/double-packaging.html' },        // bottle on NewRoom_Podium
+  'bottle_body':        { title: 'Double Packaging', url: '/double-packaging.html' },        // second bottle instance (Pivot_Bottle)
+  'Pivot_MacLamp':       { title: 'Mac-Lamp',         url: '/mac-lamp.html' },
   // The lamp on the YellowRoom coffee table. There is NO 'Pivot_MacLamp_Table' key any
   // more because that node does not exist in the GLB: the exporter collapses the empty
   // and parents these six meshes directly to SpinPivot (verified in the glTF node tree).
   // The old key matched nothing, which is exactly why the table lamp silently stopped
   // being clickable. Keyed per MESH instead — the only naming that survives the export.
-  'Base_Orange_Table':          { title: 'Mac-Lamp', url: '/mac-lamp2d.html' },
-  'VerticalPlate_Orange_Table': { title: 'Mac-Lamp', url: '/mac-lamp2d.html' },
-  'KB_Grey_Panel_Table':        { title: 'Mac-Lamp', url: '/mac-lamp2d.html' },
-  'Back_Grey_Panel_Table':      { title: 'Mac-Lamp', url: '/mac-lamp2d.html' },
-  'Trackpad_Back_Grey_Table':   { title: 'Mac-Lamp', url: '/mac-lamp2d.html' },
-  'Trackpad_Front_Grey_Table':  { title: 'Mac-Lamp', url: '/mac-lamp2d.html' },
-  'Pivot_UNify':         { title: 'Unify',            url: '/unify2d.html' },
-  'Pivot_VRPanel':       { title: 'Virtual Cooking',  url: '/virtual_cooking2d.html' },
+  'Base_Orange_Table':          { title: 'Mac-Lamp', url: '/mac-lamp.html' },
+  'VerticalPlate_Orange_Table': { title: 'Mac-Lamp', url: '/mac-lamp.html' },
+  'KB_Grey_Panel_Table':        { title: 'Mac-Lamp', url: '/mac-lamp.html' },
+  'Back_Grey_Panel_Table':      { title: 'Mac-Lamp', url: '/mac-lamp.html' },
+  'Trackpad_Back_Grey_Table':   { title: 'Mac-Lamp', url: '/mac-lamp.html' },
+  'Trackpad_Front_Grey_Table':  { title: 'Mac-Lamp', url: '/mac-lamp.html' },
+  'Pivot_UNify':         { title: 'Unify',            url: '/unify.html' },
+  'Pivot_VRPanel':       { title: 'Virtual Cooking',  url: '/virtual-cooking.html' },
   // The two wall plaques between the mac-lamp and packaging doors (WallIcon_Mail,
   // WallIcon_Logo) are taken out of the scene at load — see removeContactPlaque.
 }
@@ -2717,14 +2717,14 @@ loadScene(
         if (IS_BAKED_GALLERY) {
           // Fourth gallery has independent project groups and return-state storage.
           const routes = {
-            'Unify': { title: 'Unify', url: '/unify2d.html' },
-            'Double Packaging': { title: 'Double Packaging', url: '/vaccine2d.html' },
-            'Mac-Lamp': { title: 'Mac-Lamp', url: '/mac-lamp2d.html' },
-            'Virtual Cooking': { title: 'Virtual Cooking', url: '/virtual_cooking2d.html' },
+            'Unify': { title: 'Unify', url: '/unify.html' },
+            'Double Packaging': { title: 'Double Packaging', url: '/double-packaging.html' },
+            'Mac-Lamp': { title: 'Mac-Lamp', url: '/mac-lamp.html' },
+            'Virtual Cooking': { title: 'Virtual Cooking', url: '/virtual-cooking.html' },
             // Cybercoffee is only in the full portfolio (public/js/portfolio-mode.js,
             // Lucas 16.12.2026); in the public version the egg stands unlinked.
-            ...(window.PORTFOLIO && window.PORTFOLIO.all ? { 'Cybercoffee': { title: 'Cybercoffee', url: '/kaffeemaschine2d.html' } } : {}),
-            'to.morrow': { title: 'to.morrow', url: '/to.morrow2d.html' },
+            ...(window.PORTFOLIO && window.PORTFOLIO.all ? { 'Cybercoffee': { title: 'Cybercoffee', url: '/cybercoffee.html' } } : {}),
+            'to.morrow': { title: 'to.morrow', url: '/to-morrow.html' },
           }
           const exhibits = []
           gltf.scene.traverse(mesh => { if (mesh.isMesh && mesh.userData.galleryRole === 'project') exhibits.push(mesh) })

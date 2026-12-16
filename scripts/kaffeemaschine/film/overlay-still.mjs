@@ -1,4 +1,4 @@
-// The still behind the "click me" overlay on kaffeemaschine2d.html: the machine page (3D
+// The still behind the "click me" overlay on cybercoffee.html: the machine page (3D
 // egg, home screen) rendered at the overlay's own box size (480 wide, 969/1344) at 2x, on a
 // transparent background. The page blurs it with CSS.
 import { capture } from './capture.mjs'

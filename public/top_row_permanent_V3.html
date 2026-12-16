@@ -592,8 +592,11 @@
   <script>
     const PARENT_PATH = window.top.location.pathname;
     const IS_COLOR_PREVIEW = PARENT_PATH === '/a.html';
-    // Include numbered 2D project drafts as well as published pages.
-    const IS_2D_VIEW = IS_COLOR_PREVIEW || /2d/i.test(PARENT_PATH) || PARENT_PATH.includes('sketches');
+    // Include numbered 2D project drafts as well as published pages. Project pages lost
+    // their "2d" suffix on 16.12.2026 (/unify.html ...); their list is in js/portfolio-mode.js.
+    const PROJECT_PAGES = (window.top.PORTFOLIO && window.top.PORTFOLIO.pages) || [];
+    const IS_2D_VIEW = IS_COLOR_PREVIEW || /2d/i.test(PARENT_PATH) || PARENT_PATH.includes('sketches')
+      || PROJECT_PAGES.includes(PARENT_PATH.replace(/\.html$/, '') + '.html');
 
     // The logo takes the host page's accent (--accent-orange), so it is purple on
     // Virtual Cooking, orange on Mac-Lamp, pink on Unify, the room colour in 3D… Pages on the default blue

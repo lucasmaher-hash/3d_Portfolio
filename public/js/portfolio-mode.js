@@ -10,13 +10,13 @@
 // from this order. Load it synchronously in <head>, so hidden rows never paint.
 (function () {
   var PROJECTS = [
-    { id: 'cabin-ready', title: 'Cabin Ready', url: '/cabin-ready2d.html', public: true },
-    { id: 'unify', title: 'Unify', url: '/unify2d.html', public: true },
-    { id: 'tomorrow', title: 'to.morrow', url: '/to.morrow2d.html', public: true },
-    { id: 'virtual-cooking', title: 'Virtual Cooking', url: '/virtual_cooking2d.html', public: true },
-    { id: 'cybercoffee', title: 'Cybercoffee', url: '/kaffeemaschine2d.html', public: false },
-    { id: 'mac-lamp', title: 'Mac-Lamp', url: '/mac-lamp2d.html', public: true },
-    { id: 'double-packaging', title: 'Double Packaging', url: '/vaccine2d.html', public: true },
+    { id: 'cabin-ready', title: 'Cabin Ready', url: '/cabin-ready.html', public: true },
+    { id: 'unify', title: 'Unify', url: '/unify.html', public: true },
+    { id: 'tomorrow', title: 'to.morrow', url: '/to-morrow.html', public: true },
+    { id: 'virtual-cooking', title: 'Virtual Cooking', url: '/virtual-cooking.html', public: true },
+    { id: 'cybercoffee', title: 'Cybercoffee', url: '/cybercoffee.html', public: false },
+    { id: 'mac-lamp', title: 'Mac-Lamp', url: '/mac-lamp.html', public: true },
+    { id: 'double-packaging', title: 'Double Packaging', url: '/double-packaging.html', public: true },
   ];
   var KEY = 'portfolioAll';
   var REVEAL_KEY = 'portfolioAllReveal';
@@ -74,7 +74,9 @@
   function layoutProjectNav() {
     if (!all) return;
     var here = -1;
-    shown.forEach(function (p, i) { if (p.url === location.pathname) here = i; });
+    // GitHub Pages also serves /unify for /unify.html.
+    var path = location.pathname.replace(/\.html$/, '') + '.html';
+    shown.forEach(function (p, i) { if (p.url === path) here = i; });
     if (here < 0) return;
     var items = document.querySelectorAll('.project-nav > .project-nav-item');
     [shown[here - 1], shown[here + 1]].forEach(function (p, side) {
@@ -122,6 +124,8 @@
   window.PORTFOLIO = {
     all: all,
     projects: shown,
+    // Every project page, hidden ones too: the nav iframe reads it to know it sits on a 2D page.
+    pages: PROJECTS.map(function (p) { return p.url; }),
     layoutHomepage: layoutHomepage,
   };
 })();

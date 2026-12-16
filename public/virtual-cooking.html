@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script>/* lang-detect (2026-11-22, Lucas): first visit only. No stored choice yet -> the first German or English entry in the browser's language list wins (de-DE, de-AT, de-CH -> de), anything else -> en. The de/en toggle overwrites localStorage.lang, so a manual choice always wins. Identical on every page: change all (grep lang-detect). */(function(){try{if(localStorage.getItem('lang'))return;var l=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''],r='en';for(var i=0;i<l.length;i++){var c=String(l[i]).toLowerCase().slice(0,2);if(c==='de'||c==='en'){r=c;break}}localStorage.setItem('lang',r)}catch(e){}})()</script>
+  <!-- DARK MODE DETACHED 2026-10-06 (Lucas): kept for a future return, see CLAUDE.md "Dark mode — detached". This pre-paint script no longer runs, so nothing sets
+       data-theme: no stored choice, no evening clock.
+  <script>/* dark mode before first paint. A stored choice wins; with none, 20:00-08:00 local time opens dark. Same rule as read() in /theme/theme.js — change both. See /theme/dark-mobile.css */(function(){try{var t=localStorage.getItem('theme'),h=new Date().getHours();if(t==='dark'||(t!=='light'&&(h>=20||h<8)))document.documentElement.setAttribute('data-theme','dark')}catch(e){}})()</script> -->
+  <script>/* MacBook-shaped screen (landscape, 1.45:1-1.7:1) -> html[data-screen="macbook"], read by --page-pad. Before first paint so the column never jumps. */(function(){try{var w=screen.width,h=screen.height,r=w/h;if(w>h&&r>=1.45&&r<1.7)document.documentElement.setAttribute('data-screen','macbook')}catch(e){}})()</script>
+  <link rel="icon" type="image/svg+xml" href="/images/site/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/site/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/images/site/favicon-180.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>lucasmaher.com</title>
+  <script src="/analytics.js"></script>
+  <script src="/js/portfolio-mode.js"></script>
+  <link href="/fonts/roboto-flex-ui.css" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: 'OCR-A-BT';
+      src: url('/OCR-A-BT-DE.ttf?v=20261019b') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    :root {
+      --bg-surface: #DCDCE3;
+      --text-primary: #1A1A1A;
+      --text-secondary: #8E8E93;
+      --text-tertiary: #c7c7cc;
+      --accent-orange: #809BBC;
+      --border-color: #6f6f6f;
+
+      --shadow-raised-sm: 5px 5px 12px rgba(174,174,192,0.65), -5px -5px 12px rgba(255,255,255,1);
+      --shadow-raised: 8px 8px 18px rgba(174,174,192,0.65), -8px -8px 18px rgba(255,255,255,1);
+      --shadow-pressed: inset 5px 5px 10px rgba(174,174,192,0.6), inset -5px -5px 10px rgba(255,255,255,1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      /* clip (not hidden): prevents horizontal scroll without becoming a
+         scroll container, which would break position:sticky descendants. */
+      overflow-x: clip;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: 'Roboto Flex', sans-serif; font-size-adjust: none;
+      line-height: 1.6;
+      /* Fluid outer padding: full clamp() ceiling (55px) at/above 1440px,
+         shrinks linearly to exactly 0 by 860px — matches the vertical
+         border-removal breakpoint below, so the disappearance is continuous
+         instead of jumping straight from ~25px to 0. */
+      padding: 0 clamp(0px, calc(9.483vw - 81.552px), 55px);
+    }
+
+    /* Desktop-only shrink cap: once the padded/bordered layout has fully
+       collapsed (below 860px), stop reflowing further — narrowing the real
+       browser window just clips the extra width (no horizontal scrollbar);
+       vertical scroll is unaffected. pointer:fine + hover:hover targets
+       mouse/trackpad devices specifically, so actual touchscreens (phones,
+       tablets) are excluded and keep reflowing normally down to their real
+       widths via the existing @media (max-width: 640px) rules below. */
+    @media (hover: hover) and (pointer: fine) {
+      html, body { min-width: 860px; }
+    }
+
+    #top-bar {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 140px;
+      border: none;
+      z-index: 10;
+      pointer-events: auto;
+      background: transparent;
+      overflow: visible;
+      transition: transform 300ms ease;
+    }
+
+    #top-bar.hide { transform: translateY(-220px); }
+
+    .page-wrapper {
+      padding-top: 0;
+      padding-bottom: 12px;
+      border: 1px solid var(--border-color);
+      margin: 12px auto;
+      /* Cap the content card on wide monitors; page bg fills the sides.
+         Only bites above ~1550px — 13"/14" MacBooks stay edge-to-edge. */
+      max-width: 1440px;
+      overflow: hidden;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero img {
+      position: absolute;
+      top: -1px; left: -1px;
+      width: calc(100% + 2px);
+      height: calc(100% + 2px);   /* explicit size, not inset alone — absolutely positioned replaced elements with auto width/height ignore inset and fall back to intrinsic size */
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+    }
+
+    /* Phones swap in vr_hero_mobile.webp via the <picture> in the markup, and the
+       box takes that image's OWN pixel ratio so it shows uncropped — per explicit
+       request ("exactly the new image's aspect ratio, no crop"). With box ratio ==
+       image ratio, the cover fit has nothing to cut; only the base rule's 1px
+       overscan is clipped, which exists to hide the sub-pixel seam. Desktop keeps
+       16/10. If the mobile image is ever re-exported at different dimensions,
+       update this ratio with it. */
+    @media (max-width: 640px) {
+      .hero { aspect-ratio: 3213 / 2790; }
+    }
+
+    /* ── Shared section padding ── */
+    .section {
+      border-bottom: 1px solid var(--border-color);
+      padding: clamp(32px, 5vw, 56px) clamp(40px, 8vw, 80px);
+    }
+
+    /* ── Header ── */
+    .project-header { display: flex; flex-direction: column; gap: 16px; }
+
+    .title-row { display: flex; align-items: baseline; gap: 12px; }
+
+    .project-title {
+      font-family: 'OCR-A-BT', monospace; font-size-adjust: none;
+      font-size: clamp(40px, 7vw, 96px);
+      line-height: 1.05;
+      color: var(--text-primary);
+      letter-spacing: -0.04em;
+    }
+
+    /* Sits ON the text baseline like a full stop. An empty flex item has no baseline
+       of its own, so one is synthesised from its bottom edge — with margin-bottom 0
+       that edge IS the dot's bottom, so it lands on the baseline at ANY heading size.
+       The old align-items: flex-end + margin-bottom: 12px aligned to the LINE BOX
+       bottom instead, and the gap from there down to the baseline is the font's
+       descent, which scales with font-size — so one fixed value could only ever be
+       right at one size. Measured: 7.8px BELOW the baseline on the 96px desktop
+       heading, 4.2px ABOVE it on the 35px mobile one. */
+
+    .dot-divider {
+      width: 100%; height: 4px;
+      background-image: radial-gradient(circle, var(--text-primary) 1.5px, transparent 1.5px);
+      background-size: 10px 4px;
+      background-repeat: space no-repeat;
+    }
+
+    /* ── Meta grid ── */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: clamp(16px, 3vw, 48px);
+    }
+
+    .meta-tile {
+      background: var(--bg-surface);
+      border-radius: 24px;
+      box-shadow: var(--shadow-raised);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 180px;
+    }
+
+    .meta-label {
+      font-family: 'Roboto Flex UI', 'Roboto Flex', sans-serif; font-size-adjust: 0.4;
+      font-size: 24px;
+      color: var(--accent-orange);
+      text-transform: uppercase;
+    }
+
+    .meta-inset {
+      flex: 1;
+      background: var(--bg-surface);
+      border-radius: 14px;
+      padding: 14px 18px;
+      box-shadow: var(--shadow-pressed);
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    /* ── Guide column ──────────────────────────────────────
+       No border of its own — the two vertical lines framing this
+       content are the existing .page-wrapper outer border. Content
+       uses the same horizontal padding as every other section on the
+       page (meta grid, header) so widths line up, as a single track
+       instead of the multi-column grids the other pages use. */
+    .guide-section {
+      padding: clamp(32px, 5vw, 56px) clamp(40px, 8vw, 80px);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(20px, 3vw, 28px);
+    }
+
+    .guide-section:last-child { border-bottom: none; }
+
+    .section-heading-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .section-title {
+      font-family: 'OCR-A-BT', monospace; font-size-adjust: none;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.05;
+      color: var(--text-primary);
+      letter-spacing: -0.04em;
+    }
+
+    .step-badge {
+      width: 38px; height: 38px;
+      background: var(--accent-orange);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Roboto Flex UI', 'Roboto Flex', sans-serif; font-size-adjust: 0.4;
+      font-size: 22px;
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+
+    .guide-text {
+      font-size: 14.4px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+    }
+
+    .guide-text + .guide-text { margin-top: -8px; }
+
+    /* ── Media block inside a guide section ── */
+    .guide-media {
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-pressed);
+      background: #111;
+    }
+
+    .guide-media img,
+    .guide-media video {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ── Mobile layout ─────────────────────────────────────── */
+    @media (max-width: 860px) {
+      .meta-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* Endpoint of the fluid shrink above: padding is already 0 by here via
+       the clamp(), but the page-wrapper's own border/margin need an explicit
+       cut — a 1px border can't fade gradually, so it's removed outright at
+       the exact width the padding hits zero, which reads as continuous. */
+    @media (max-width: 860px) {
+      html, body { padding: 0; }
+      .page-wrapper { margin: 0; border-left: none; border-right: none; }
+      /* Keep the wrapper's border-bottom off the document's LAST row. That
+         border is the final painted line in the document, and the document does
+         not end on a whole pixel, so its last fraction falls outside the
+         scrollable area. The pixel-snap script near the bottom of this file only
+         rounds where the border STARTS; it cannot stop it being the terminal
+         row, and WebKit drops that sliver outright (Chrome happens not to, which
+         is why this only showed on the phone). One pixel of sill beneath the
+         card demotes the border to an ordinary interior row. */
+      body { padding-bottom: 1px; }
+    }
+
+    @media (max-width: 640px) {
+      #top-bar { height: 140px; }
+      #top-bar.hide { transform: translateY(-90px); }
+      .section { padding: 24px 20px; }
+      .project-title { font-size: clamp(32px, 9vw, 56px); }
+      .meta-grid { grid-template-columns: 1fr 1fr; gap: 11px; }
+      .meta-tile { padding: 8px; gap: 8px; height: 155px; min-height: 0; }
+      .meta-inset { padding: 8px 10px; }
+      .guide-section { padding: 32px 20px; }
+    }
+
+    /* ── Project nav ──────────────────────────────────────── */
+    .project-nav {
+      display: flex;
+      border-top: 1px solid var(--border-color);
+      position: relative;
+      min-height: clamp(160px, 18vw, 220px);
+      margin-bottom: -12px;   /* cancels .page-wrapper padding-bottom so the real border below reaches the outer card edge */
+    }
+
+    .project-nav-item + .project-nav-item {
+      border-left: 1px solid var(--border-color);   /* real border on the flex item — always spans its full height, unlike an absolutely positioned divider */
+    }
+
+    .project-nav-item {
+      flex: 1;
+      padding: clamp(24px, 3vw, 40px) clamp(40px, 8vw, 80px);
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    /* Hover scale lives on this inner wrapper, not .project-nav-item itself —
+       .project-nav-item carries the real border-left divider (see rule above),
+       and scaling that element would visibly grow/shift the divider line too. */
+    .project-nav-item-inner {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      transition: transform 200ms ease;
+    }
+
+    .project-nav-item:hover .project-nav-item-inner { transform: translateY(-2px) scale(1.03); transition: transform 150ms ease; }
+
+    .project-nav-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .project-nav-number {
+      font-family: 'Roboto Flex UI', 'Roboto Flex', sans-serif; font-size-adjust: 0.4;
+      font-size: clamp(14px, 1.5vw, 18px);
+      color: var(--text-secondary);
+      letter-spacing: 1px;
+    }
+
+    .project-nav-label {
+      font-family: 'Roboto Flex UI', 'Roboto Flex', sans-serif; font-size-adjust: 0.4;
+      font-size: clamp(14px, 1.5vw, 18px);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-secondary);
+    }
+
+    .project-nav-title {
+      font-family: 'OCR-A-BT', monospace; font-size-adjust: none;
+      font-size: clamp(20px, 3vw, 36px);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: auto;
+    }
+
+    /* ── Mobile menu overlay ───────────────────────────────── */
+    .mobile-menu {
+      position: fixed; inset: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(0,0,0,0.55);
+      opacity: 0; pointer-events: none; transition: opacity 250ms ease;
+    }
+    .mobile-menu.open { opacity: 1; pointer-events: auto; }
+    .mobile-menu-panel {
+      width: 64%;
+      background: var(--bg-surface);
+      border-radius: 28px;
+      /* No outer shadow/highlight — a neumorphic glow would read as a halo
+         against the darkened backdrop. Depth lives on the buttons inside. */
+      padding: 20px; display: flex; flex-direction: column; gap: 24px;
+      transform: translateY(10px); transition: transform 250ms ease;
+    }
+    .mobile-menu.open .mobile-menu-panel { transform: translateY(0); }
+    .mobile-view-toggle {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5px;
+      background: var(--bg-surface); border-radius: 9999px;
+      box-shadow: var(--shadow-raised-sm);
+      padding: 5px;
+    }
+    /* No extra margin on any one control: every item in the burger menu is
+       separated by the panel's own uniform 24px gap (2026-09-15). The theme
+       toggle moved to the TOP of the panel, which silently handed it a
+       `:first-child { margin-bottom: 22px }` rule written for the 2D/3D toggle
+       that used to lead — so it alone sat further from its neighbour than
+       anything else. Removed rather than re-targeted: the menu reads better
+       evenly spaced, and a rule keyed on position breaks again the next time
+       the order changes. */
+
+    .mobile-mode-btn {
+      border: none; background: transparent; border-radius: 9999px;
+      padding: 11px 0; font-family: 'Roboto Flex UI', 'Roboto Flex', sans-serif; font-size-adjust: 0.4; /* Matched to .mobile-nav-btn: same 22px VT323 and the same inherited 1.6
+         line-height, so a segment's text box is identical to a nav button's. The
+         segment keeps 11px vertical padding, which is exactly what makes the TRACK
+         come out level with a nav button: the track adds its own 5px padding top and
+         bottom, so 5+11 and 11+5 sum to the nav button's 16px — the two pills end up
+         the same height without hardcoding one. line-height is stated explicitly
+         because these are <button>s, which do not reliably inherit it. */
+      font-size: 22px;
+      line-height: 1.6;
+      color: #555; cursor: pointer; text-align: center;
+      -webkit-tap-highlight-color: transparent;
+      transition: box-shadow 150ms ease, color 150ms ease, transform 150ms ease;
+    }
+    .mobile-mode-btn.is-active {
+      /* Shared by BOTH toggles: the selected segment is a recessed well. The inset is
+         --shadow-pressed's 5px offset / 10px blur reduced 35%, matching the desktop nav's
+         .pill__seg.is-active in top_row_permanent_V3.html. Scoped to the segments INSIDE
+         the toggle — .mobile-view-toggle's own raised track shadow is untouched, mirroring
+         the desktop .pill track.
+         background must be a real colour, NOT transparent: an inset shadow paints over the
+         element's own background, so without one the segment would read as a hole punched
+         through to the track rather than a well.
+         Deliberately sets NO color — selecting a segment must not darken its text, so both
+         toggles keep the base #555 and the inset alone marks the language selection. */
+      background: var(--bg-surface);
+      box-shadow: inset 3.25px 3.25px 6.5px rgba(174, 174, 192, 0.6), inset -3.25px -3.25px 6.5px rgba(255, 255, 255, 1);
+    }
+
+    .mobile-mode-btn:active:not(.is-active) {
+      /* Scale is the tap feedback both toggles share. */
+      transform: scale(0.96);
+    }
+
+    /* Press inset for the LANGUAGE toggle only. A tap should preview the state it lands
+       in: a language segment lands in an inset well, but a 2D/3D segment now lands in a
+       flat orange pill, so flashing an inset there would animate to something that no
+       longer exists in that control. Same reduced spread as the settled state. */
+    .mobile-mode-btn[data-lang]:active:not(.is-active) {
+      box-shadow: inset 3.25px 3.25px 6.5px rgba(174, 174, 192, 0.6), inset -3.25px -3.25px 6.5px rgba(255, 255, 255, 1);
+    }
+    .mobile-nav-btn {
+      display: block; background: var(--bg-surface); border-radius: 9999px;
+      box-shadow: var(--shadow-raised-sm);
+      padding: 16px 24px; font-family: 'Roboto Flex UI', 'Roboto Flex', sans-serif; font-size-adjust: 0.4; font-size: 22px;
+      color: #555; text-transform: none; text-decoration: none;
+      text-align: center; cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: box-shadow 150ms ease, transform 150ms ease;
+    }
+    .mobile-nav-btn:active {
+      transform: scale(0.98);
+      box-shadow: var(--shadow-pressed);
+    }
+
+    html { scrollbar-width: none; }
+    html::-webkit-scrollbar { display: none; }
+    #scroll-track {
+      position: fixed; right: 16px; top: 24px; bottom: 24px;
+      width: 6px; z-index: 999; pointer-events: none;
+      transform: translateZ(0); will-change: transform;
+    }
+    /* Mobile only: sit the scroll dots closer to the screen edge. Same
+       specificity as the rule above, so this wins purely on source order —
+       keep it immediately after. Desktop keeps right: 16px. */
+    @media (max-width: 640px) {
+      #scroll-track { right: 6px; }
+    }
+    #scroll-thumb {
+      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .scroll-dot {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: var(--accent-orange, #809BBC); display: block; flex-shrink: 0;
+    }
+    /* Desktop: the dot column doubles as a real scrollbar — drag the dots, or
+       click the strip to jump there (macOS behaviour). The grab area is
+       widened to 20px while the dots stay optically put: the extra width is
+       added on the left and `right` shrinks by the same amount, so the centre
+       line (19px from the edge) is unchanged.
+       Touch keeps the base `pointer-events: none` — a live 20px strip down the
+       screen edge would swallow swipe-scrolling on a phone. */
+    @media (hover: hover) and (pointer: fine) {
+      #scroll-track {
+        width: 20px;
+        right: 9px;            /* 16 + 6/2 = 19 centre; 19 − 20/2 = 9 */
+        pointer-events: auto;
+        cursor: pointer;
+      }
+      #scroll-thumb { cursor: grab; }
+      #scroll-track.is-dragging,
+      #scroll-track.is-dragging #scroll-thumb { cursor: grabbing; }
+      /* Affordance: dots swell while the strip is hovered or dragged. Transform
+         only — no layout shift, so the thumb's measured height never changes
+         (the scroll maths reads offsetHeight). */
+      .scroll-dot { transition: transform 160ms cubic-bezier(.2,.7,.2,1); }
+      #scroll-track:hover .scroll-dot,
+      #scroll-track.is-dragging .scroll-dot { transform: scale(1.3); }
+    }
+
+    /* ── At a glance lead paragraph (big, light) ── */
+    .glance-lead {
+      font-family: 'Roboto Flex', sans-serif; font-size-adjust: none;
+      font-weight: 300;
+      font-size: clamp(18px, 2.2vw, 24px);
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      color: var(--text-secondary);
+    }
+
+    /* ── Design-process: staggered 3D-panel renders + text ── */
+    .stagger-list {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(56px, 8vw, 120px);
+      margin-top: clamp(24px, 4vw, 48px);
+    }
+
+    .stagger-row {
+      display: flex;
+      align-items: center;
+      gap: clamp(28px, 5vw, 72px);
+      max-width: 860px;
+    }
+
+    /* image right, text left — pushed to the right side */
+    .stagger-row.right {
+      flex-direction: row-reverse;
+      margin-left: auto;
+    }
+
+    /* image left, text right — indented from the left edge */
+    .stagger-row.indent { margin-left: clamp(20px, 7vw, 110px); }
+
+    .stagger-figure {
+      flex: 0 0 auto;
+      width: clamp(220px, 32vw, 380px);
+    }
+
+    .stagger-figure img { width: 100%; height: auto; display: block; }
+
+    .stagger-copy {
+      font-size: 14.4px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+    }
+
+    /* Kicker + title + paragraph column inside a stagger row.
+       NOTE: the max-width lives HERE, not on .stagger-copy where it used to, so the
+       heading wraps on the same measure as the paragraph below it. Any responsive
+       override of this width must target .stagger-body too — see the 17/10 block. */
+    .stagger-body {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(10px, 1.2vw, 14px);
+      max-width: 440px;
+    }
+
+    /* Deliberately sized to match .result-subhead, NOT Unify's .feature-title
+       (clamp(22px, 3vw, 34px)). These are sub-items inside a section that already has a
+       .section-title at clamp(28px, 4vw, 44px), so they must stay clearly below it. */
+    .feature-title {
+      font-family: 'OCR-A-BT', monospace; font-size-adjust: none;
+      font-size: clamp(20px, 2.6vw, 26px);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    /* Process screenshots — constrained + staggered, caption above image */
+    .process-shot {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(14px, 1.6vw, 20px);
+    }
+
+    .process-shot.shift-right { width: 66%; margin-left: 27%; }
+    .process-shot.shift-left  { width: 80%; }
+
+    .result-subhead {
+      font-family: 'OCR-A-BT', monospace; font-size-adjust: none;
+      font-size: clamp(20px, 2.6vw, 26px);
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .result-image-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(20px, 3vw, 40px);
+    }
+
+    @media (min-width: 861px) {
+      .result-image-pair > div { display: contents; }
+    }
+
+    .result-image-pair img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 16px;
+      box-shadow: var(--shadow-pressed);
+    }
+
+    @media (max-width: 860px) {
+      .stagger-row,
+      .stagger-row.right,
+      .stagger-row.indent {
+        margin-left: 0; max-width: none; flex-direction: row;
+      }
+      .stagger-figure { width: clamp(160px, 34vw, 240px); }
+      .process-shot.shift-right,
+      .process-shot.shift-left { width: 100%; margin-left: 0; }
+    }
+
+    @media (max-width: 640px) {
+      .stagger-row,
+      .stagger-row.right,
+      .stagger-row.indent { flex-direction: column; align-items: flex-start; gap: 18px; }
+      .stagger-figure { width: clamp(180px, 60vw, 280px); }
+      .result-image-pair { grid-template-columns: 1fr; }
+    }
+
+    /* Wide-aspect external monitors (wider than the 16:10 MacBook screen):
+       pull the staggered rows into a centred column and enlarge the panels
+       so they don't read as small and far apart. MacBook (~1.55) is untouched. */
+    @media (min-width: 1600px) and (min-aspect-ratio: 17/10) {
+      .stagger-list { max-width: 1180px; margin-left: auto; margin-right: auto; }
+      .stagger-row { max-width: 980px; gap: clamp(48px, 5vw, 96px); }
+      .stagger-row.indent { margin-left: clamp(40px, 5vw, 110px); }
+      .stagger-figure { width: clamp(320px, 25vw, 460px); }
+      .stagger-body { max-width: 520px; }
+      .stagger-copy { font-size: 16px; }
+    }
+    /* ── Reduced motion (apple-design §14): drop non-essential movement,
+       keep layout + opacity cues. No effect unless the OS pref is set. */
+    @media (prefers-reduced-motion: reduce) {
+      .project-nav-item:hover .project-nav-item-inner,
+      .meta-tile:hover,
+      .tag:hover { transform: none !important; }
+    }
+
+    /* Wide-aspect monitors only (not the ~1.6 MacBook ratio): pull the card
+       in a bit more for extra breathing room. Nav keeps its own width.
+       17/10 not 1.7 — Safari ignores the decimal aspect form. */
+    @media (min-aspect-ratio: 17/10) {
+      .page-wrapper { max-width: 1390px; }
+    }
+
+    /* ── Mobile only: readable type scale ──────────────────────────────────
+       At 390px these all sat under the platform minimum — body copy was 14.4px,
+       the smallest text on the page despite carrying the most reading load
+       (iOS body default is 17px; Material's body-large is 16sp).
+       Tiers: 16px proportional body · 15px short-but-real content (meta values)
+       · 16px VT323 UI labels — VT323 has a small x-height and 1px strokes, so it
+       reads ~2-3px smaller than a proportional face at the same declared size.
+       MUST stay last in the stylesheet: several of these selectors already set
+       font-size in earlier max-width blocks and these overrides have equal
+       specificity, so they win on source order alone. */
+    @media (max-width: 640px) {
+      /* proportional body copy */
+      .guide-text,
+      .stagger-copy { font-size: 16px; }
+      /* short but real content, kept below body size */
+      .meta-inset { font-size: 15px; }
+
+      /* Project nav — mobile only. The project TITLE under the label is hidden, so
+         the footer reads just "NEXT >>" / "<< PREVIOUS" and the number. It is dropped
+         rather than shrunk because the destination is already named by the big title
+         at the top of the page you land on, and at 390px the OCR-A-BT title wrapped to
+         two lines inside a box that was mostly empty anyway.
+         With the title gone the label/number pair is the only content left, so it
+         takes the primary (near-black) text colour instead of the secondary grey and
+         a step up in size. It is NOT in the 16px VT323 group above any more: that
+         size was calibrated for a secondary label sitting BELOW a title, which is no
+         longer the relationship. min-height drops from clamp(160px, 18vw, 220px) —
+         160px at phone widths — to 84px, which is the ~70px the remaining content
+         actually occupies (24px padding x2 + one ~22px line) plus a little air. */
+      .project-nav-title { display: none; }
+      .project-nav-label,
+      .project-nav-number { font-size: 18px; color: var(--text-primary); }
+      .project-nav { min-height: 84px; }
+    }
+    /* Comma carriers inserted before each <br> in the meta values by the script at
+       the bottom of this file. Hidden by default so DESKTOP is untouched — it keeps
+       the <br> and its stacked values. The mobile block below swaps which of the two
+       is visible. They are inserted unconditionally rather than only under the media
+       query, which is what makes resizing across 640px work in both directions. */
+    .meta-sep { display: none; }
+
+    /* ── Mobile: meta tiles as a spec list ──────────────────────────────────────
+       Replaces the 2x2 tile grid, which struggles on a phone: every tile is locked
+       to height: 155px so a one-word value leaves most of its inset empty; a raised
+       tile wrapping a pressed inset puts two opposing shadow systems inside a
+       ~170px-wide box, which reads as noise at that size; and two columns leave each
+       value ~150px wide, so dates wrap mid-phrase.
+       One pressed card now holds four label/value rows, hairline-separated — same
+       tokens (VT323 orange labels, --text-secondary values), no nesting, height
+       driven by content.
+       Appended LAST on purpose: it beats the earlier mobile rules
+       (grid-template-columns + height: 155px) on source order alone, and deleting
+       this block restores the previous design exactly. No markup or data-i18n
+       changes are involved. */
+    @media (max-width: 640px) {
+      .meta-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        background: var(--bg-surface);
+        border-radius: 24px;
+        /* Pressed, not raised: the card reads as a recess holding the rows. Same
+           token the old per-tile .meta-inset panels used — the depth just moved from
+           four small insets to one big one. */
+        box-shadow: var(--shadow-pressed);
+        padding: 6px 18px;
+      }
+
+      .meta-tile {
+        display: grid;
+        /* 88px fits the widest label in either language — measured at 18px VT323 the
+           longest is "Fähigkeiten" at 80px. Fixed rather than auto because each tile
+           is its own grid, so an auto track would size per row and the values would
+           not line up with each other. */
+        grid-template-columns: 88px 1fr;
+        align-items: start;
+        gap: 14px;
+        height: auto;
+        min-height: 0;
+        padding: 14px 0;
+        background: none;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      /* A real border on a full-width row spans it exactly — no pseudo-element
+         offsets to get wrong, and no dotted-divider JS to wire up (the site's
+         .dot-divider needs a measured exact-divisor script to avoid half dots). */
+      .meta-tile + .meta-tile {
+        border-top: 1px solid rgba(111, 111, 111, 0.18);
+      }
+
+      .meta-label {
+        font-size: 18px;
+        line-height: 1.25;
+      }
+
+      /* Values run inline, comma-separated, instead of one per line. Hiding the <br>
+         un-breaks them; the comma itself is a real .meta-sep node inserted by the
+         script at the bottom of this file. That split is necessary, not incidental —
+         measured in Blink:
+           · br{display:none} / br{display:contents} -> one line, but the runs merge
+             into "FigmaPrototypingClaude Code" with nothing between them;
+           · br::after{content:", "}                 -> adds 0px, i.e. generated
+             content on a <br> never renders;
+           · <br> as a flex item                     -> still forces the break.
+         So CSS alone cannot supply the comma. */
+      .meta-inset {
+        flex: none;
+        padding: 0;
+        background: none;
+        border-radius: 0;
+        box-shadow: none;
+        line-height: 1.5;
+      }
+
+      .meta-inset br { display: none; }
+      .meta-sep { display: inline; }
+    }
+
+    /* ══ Mobile content pass ═══════════════════════════════════════════
+       PHONES ONLY — see the identical block on the other project pages.
+       Desktop is untouched: everything is inside max-width: 640px.
+
+       ONE COLUMN, ONE WIDTH. .stagger-figure was 234px on a 390px screen
+       while the .process-shot stills around it filled the full 350px
+       content column; that mix of edges is what made the page read as a
+       squeezed desktop layout. All media now shares the column's edges.
+       .result-image-pair is already single-column at this width. */
+    @media (max-width: 640px) {
+      .stagger-figure { width: 100%; }
+      .stagger-row,
+      .stagger-row.right,
+      .stagger-row.indent { gap: 20px; }
+      .process-shot,
+      .guide-media { width: 100%; margin-left: 0; margin-right: 0; }
+    }
+  
+    /* Keyword emphasis for skimming (Hanwha-style). Inert by default — the <b>
+       must not bold or recolor anything on desktop, which stays as designed;
+       the mobile block below is what turns the ink darker. */
+    b.kw { font-weight: inherit; color: inherit; }
+
+    /* ── Mobile breathing room (design pass, 2026-07-31) ─────────────────
+       Appended LAST so it wins every earlier ≤640px rule on source order.
+       References: tianqicraft.com (section rhythm: hairline dividers with
+       generous symmetric air), junhyungpark.com/hanwha (grey body text with
+       darker keywords for skimming; media never crowded by text).
+       Measured before: sections met their border with 32px each side, body
+       paragraphs sat 12px apart, divider→body 20px. */
+    @media (max-width: 640px) {
+      /* Section rhythm: 64px → 104px border-to-border. */
+      .guide-section { padding: 52px 20px; }
+      /* Header/glance/meta blocks: slighter bump, they are shorter units. */
+      .section { padding: 32px 20px; }
+
+      /* The heading + divider stay one tight unit (20px); the air goes below
+         the divider, before the body. */
+      .guide-section .dot-divider,
+      .section .dot-divider { margin-bottom: 12px; }
+
+      /* Paragraph gap 12px → 20px: the base sheet pulls consecutive
+         paragraphs together with -8px; on a phone that reads as one slab. */
+      .guide-text + .guide-text { margin-top: 0; }
+
+      /* Endergebnis: the two demo units separate more than their internals
+         (52px → 76px). Only subheads FOLLOWING content — the first subhead
+         after the divider keeps its existing 84px. */
+      .guide-text + .result-subhead { margin-top: 24px; }
+
+      /* Skim keywords: darker grey ink, weight unchanged (only wght 400 is
+         loaded here; synthetic bold renders muddy on this face). */
+      /* The At-a-Glance lead reads as the project's one-paragraph pitch — full
+         primary ink, no partial highlights (they were unwrapped from this key). */
+      .glance-lead { color: var(--text-primary); }
+
+      /* The three silver-panel renders: 65% width (35% smaller) and staggered —
+         first left, second right, third centred. This deliberately reverses the
+         earlier "one column, one width" rule that squared them off against the
+         text column: that rule exists to stop MIXED media edges reading as a
+         squeezed desktop layout, but these three are a set, and alternating which
+         edge each hangs off is how a single column expresses the desktop stagger.
+         The .process-shot stills below them still fill the column, so the two
+         groups stay visually distinct rather than merely inconsistent.
+         align-self, not margin: .stagger-row is a flex COLUMN at this width, so
+         cross-axis alignment is the honest lever — and it moves only the figure,
+         leaving each caption on the left where it reads from. */
+      .stagger-figure { width: 65%; }
+      .stagger-row .stagger-figure        { align-self: flex-start; }
+      .stagger-row.right .stagger-figure  { align-self: flex-end; }
+      .stagger-row.indent .stagger-figure { align-self: center; }
+    }
+    /* Mobile: neumorphic shadow spread/radius reduced 35% (offsets & blur ×0.65),
+       matching the nav's 2D/3D toggle segment. Redefining only the tokens keeps
+       desktop untouched; every var(--shadow-*) user inherits this automatically. */
+    @media (max-width: 640px) {
+      :root {
+        --shadow-raised-sm: 3.25px 3.25px 7.8px rgba(174,174,192,0.65), -3.25px -3.25px 7.8px rgba(255,255,255,1);
+        --shadow-raised: 5.2px 5.2px 11.7px rgba(174,174,192,0.65), -5.2px -5.2px 11.7px rgba(255,255,255,1);
+        --shadow-pressed: inset 3.25px 3.25px 6.5px rgba(174,174,192,0.6), inset -3.25px -3.25px 6.5px rgba(255,255,255,1);
+      }
+    }
+
+  
+    /* Former pixel-font labels that are buttons or carry weight: one step
+       heavier than body text so they still read as UI (Lucas, 2026-10-06). */
+    .meta-label,
+    .step-badge,
+    .project-nav-label,
+    .project-nav-number,
+    .mobile-nav-btn,
+    .mobile-mode-btn { font-weight: 500; }
+  
+    /* ── Inset content column from 1280px up (2026-10-06, Lucas) ───────────
+       The format from the Unify case study (unify.html): every
+       content section's side padding goes from 80px to --page-pad — 160px on
+       a wide monitor, 112px on a MacBook-shaped SCREEN (Lucas's dialled
+       value). "MacBook-shaped" is the screen's ratio, not the window's (a
+       MacBook browser window is as wide as a 16:9 monitor's): the inline
+       script at the top of <head> sets html[data-screen="macbook"] for a
+       landscape screen between 1.45:1 and 1.7:1. Full-bleed heroes, films
+       and the project nav are untouched; the scrollys carry their padding
+       on their sticky child. Below 1280px nothing changes. */
+    :root { --page-pad: 160px; }
+    html[data-screen="macbook"] { --page-pad: 112px; }
+    @media (min-width: 1280px) {
+      .page-wrapper > :is(.section, .guide-section, .process-section, .hero-top) { padding-inline: var(--page-pad); }
+    }
+  
+    /* ── Meta panel on desktop (2026-10-08, Lucas) ──
+       The phone's design — one pressed card, hairlines between its parts, flat
+       label/value pairs — carried up to desktop, but side by side: the four tiles
+       are columns of ONE panel with vertical dividers instead of rows with
+       horizontal ones. Same tokens as the ≤640 block above; values run inline
+       there too (the .meta-sep commas from the script near the end). */
+    @media (min-width: 641px) {
+      .meta-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0;
+        background: var(--bg-surface);
+        border-radius: 24px;
+        box-shadow: var(--shadow-pressed);
+        padding: 22px 0;
+      }
+      .meta-tile {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        height: auto;
+        min-height: 0;
+        padding: 4px clamp(18px, 2.4vw, 32px);
+        background: none;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .meta-tile + .meta-tile { border-left: 1px solid rgba(111, 111, 111, 0.18); }
+      .meta-label { font-size: 18px; line-height: 1.25; }
+      .meta-inset {
+        flex: none;
+        padding: 0;
+        background: none;
+        border-radius: 0;
+        box-shadow: none;
+        font-size: 15px;
+        line-height: 1.5;
+      }
+      .meta-inset br { display: none; }
+      .meta-sep { display: inline; }
+    }
+</style>
+  <!-- <link rel="stylesheet" href="/theme/dark-mobile.css" />  dark mode detached 2026-10-06 -->
+  <link rel="stylesheet" href="/theme/mobile-menu.css" />
+  <!-- <script src="/theme/theme.js" defer></script>  dark mode detached 2026-10-06 -->
+  <style>
+    /* Desktop type scale (Lucas, 2026-10-19): headings, project titles and the
+       At-a-Glance lead about 20% smaller from 861px up. Each rule restates the
+       page's own size above × 0.8, so phones and tablets are untouched. Keep this
+       the last <style> on the page and add a line here for any new heading size. */
+    @media (min-width: 861px) {
+      .project-title { font-size: calc(clamp(40px, 7vw, 96px) * 0.64); }  /* the project title another 20% down (Lucas, 2026-10-19) */
+      .section-title { font-size: calc(clamp(28px, 4vw, 44px) * 0.8); }
+      .project-nav-title { font-size: calc(clamp(20px, 3vw, 36px) * 0.8); }
+      .glance-lead { font-size: calc(clamp(18px, 2.2vw, 24px) * 0.8); }
+      .feature-title { font-size: calc(clamp(20px, 2.6vw, 26px) * 0.8); }
+      .result-subhead { font-size: calc(clamp(20px, 2.6vw, 26px) * 0.8); }
+    }
+  </style>
+  <link rel="stylesheet" href="/theme/content-ink.css" />
+  <link rel="stylesheet" href="/theme/media-corners.css" />
+</head>
+<body>
+  <iframe id="top-bar" src="/top_row_permanent_V3.html" allowtransparency="true" scrolling="no"></iframe>
+
+  <div id="mobile-menu" class="mobile-menu">
+    <div class="mobile-menu-panel">
+      <!-- DARK MODE DETACHED 2026-10-06 (Lucas): kept for a future return, see CLAUDE.md "Dark mode — detached". The burger menu's light/dark toggle — restore by
+     un-commenting it and re-linking the two /theme files in <head>.
+     Light/dark toggle, first in the panel above Craft, built from the
+           same two classes, so the pair always match. Mobile-only, like the menu.
+           The labels are 13x13 pixel-art glyphs (sun / moon), not text, so they carry
+           no data-i18n — /theme/theme.js sets the aria-label in the current language.
+      <div class="mobile-view-toggle mobile-theme-toggle">
+        <button class="mobile-mode-btn" data-theme-choice="light" aria-label="Hell"><svg class="theme-pix" viewBox="0 0 13 13" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="11" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="5" y="3" width="3" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="0" y="6" width="2" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="11" y="6" width="2" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="5" y="9" width="3" height="1"/><rect x="2" y="10" width="1" height="1"/><rect x="10" y="10" width="1" height="1"/><rect x="1" y="11" width="1" height="1"/><rect x="6" y="11" width="1" height="1"/><rect x="11" y="11" width="1" height="1"/><rect x="6" y="12" width="1" height="1"/></svg></button>
+        <button class="mobile-mode-btn" data-theme-choice="dark" aria-label="Dunkel"><svg class="theme-pix" viewBox="0 0 13 13" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="0" width="5" height="1"/><rect x="2" y="1" width="4" height="1"/><rect x="1" y="2" width="4" height="1"/><rect x="1" y="3" width="3" height="1"/><rect x="0" y="4" width="4" height="1"/><rect x="0" y="5" width="4" height="1"/><rect x="0" y="6" width="4" height="1"/><rect x="0" y="7" width="4" height="1"/><rect x="0" y="8" width="5" height="1"/><rect x="11" y="8" width="1" height="1"/><rect x="1" y="9" width="6" height="1"/><rect x="10" y="9" width="2" height="1"/><rect x="1" y="10" width="11" height="1"/><rect x="2" y="11" width="9" height="1"/><rect x="4" y="12" width="5" height="1"/></svg></button>
+      </div> -->
+      <a class="mobile-nav-btn" data-page="about" data-i18n="menu-about">About</a>
+      <!-- Language toggle. Deliberately the SAME component as the 2D/3D toggle
+           above — same two classes, no styling of its own — so the pair can
+           never drift apart. The nav bar's own de/en text is hidden below
+           640px; this replaces it. -->
+      <div class="mobile-view-toggle mobile-lang-toggle">
+        <button class="mobile-mode-btn" data-lang="de">Deutsch</button>
+        <button class="mobile-mode-btn" data-lang="en">English</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-wrapper">
+
+    <!-- Hero. The <picture> swaps in a different photo on phones only (kitchen shot
+         with the AR panels, vr_hero_mobile.webp): the <source> matches ≤640px, the
+         site's mobile tier, and every wider viewport falls through to the <img>,
+         which is byte-identical to what desktop always loaded. On mobile the .hero
+         box also switches to this image's own 3213/2790 ratio (see the ≤640px CSS
+         block) so it renders UNCROPPED — cover then scales without cutting anything,
+         per explicit request. Desktop keeps 16/10 + cover exactly as before. -->
+    <div class="hero">
+      <picture>
+        <source media="(max-width: 640px)" srcset="/images/vr-cookbook/vr_hero_mobile.webp" />
+        <img src="/images/vr-cookbook/side_v1_final_V1.webp" alt="Virtual Cooking hero" />
+      </picture>
+    </div>
+
+    <!-- Header -->
+    <div class="section" style="border-bottom: none;">
+      <div class="project-header">
+        <div class="title-row">
+          <h1 class="project-title">Virtual Cooking</h1>
+        </div>
+        <div class="dot-divider"></div>
+      </div>
+    </div>
+
+    <!-- At a Glance -->
+    <div class="section" style="border-bottom: none; padding-bottom: 0;">
+      <h2 class="section-title" data-i18n="section-glance">At a Glance</h2>
+      <p class="glance-lead" style="margin-top: clamp(20px, 3vw, 32px);" data-i18n-html="glance-lead">I love cooking, but I hate what pulls me away from it — checking my phone for a measurement, a step, or a timer. Virtual Cooking is a VR/AR concept that keeps the recipe, the ingredients, and the timer in view the whole time, so your hands never have to leave the food.</p>
+    </div>
+
+    <!-- Meta -->
+    <div class="section">
+      <div class="meta-grid">
+        <div class="meta-tile">
+          <div class="meta-label" data-i18n="label-timeline">Timeline</div>
+          <div class="meta-inset" data-i18n-html="val-timeline">May 2026 —<br>Jul 2026</div>
+        </div>
+        <div class="meta-tile">
+          <div class="meta-label" data-i18n="label-team">Team</div>
+          <div class="meta-inset" data-i18n="val-team">Lucas Maher</div>
+        </div>
+        <div class="meta-tile">
+          <div class="meta-label" data-i18n="label-role">Role</div>
+          <div class="meta-inset" data-i18n="val-role">Idea &amp; Concept Designer</div>
+        </div>
+        <div class="meta-tile">
+          <div class="meta-label" data-i18n="label-tools">Tools</div>
+          <div class="meta-inset" data-i18n-html="val-tools">Blender<br>Three.js<br>HTML / CSS / JS<br>Vibe Coding</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Identifying the problem -->
+    <div class="guide-section">
+      <div class="section-heading-row">
+        <h2 class="section-title" data-i18n="section-problem">Identifying the problem</h2>
+        <span class="step-badge">1</span>
+      </div>
+      <div class="dot-divider"></div>
+      <p class="guide-text" data-i18n-html="problem-text-1">Cooking is something I genuinely enjoy — but following a recipe rarely stays enjoyable for long. Every few minutes I'm wiping my hands to unlock my phone: checking an ingredient amount, scrolling back to the step I was on, glancing at a timer I forgot to start. Ingredients, instructions, and timing are the three things a recipe actually asks of you — and they're exactly the three things that keep interrupting the cooking itself.</p>
+      <p class="guide-text" data-i18n-html="problem-text-2">Virtual Cooking imagines a VR/AR headset that puts all three where you're already looking. The instruction manual sits in the upper left of your view, ingredients and a running timer on the right — nothing to unlock, nothing to wipe off, nothing to look away from the stove for.</p>
+      <p class="guide-text" data-i18n-html="problem-text-3">This is a concept, not a working product — today's VR/AR headsets are still too heavy and clunky to wear comfortably through an hour of cooking. But headsets keep getting lighter and less intrusive, and I think this becomes a genuinely viable idea once they do. It's also easy to imagine this mattering most somewhere other than a home kitchen: restaurants routinely cook for different numbers of people and switch between recipes all night — exactly the two things this concept is built to handle.</p>
+    </div>
+
+    <!-- Design process -->
+    <div class="guide-section">
+      <div class="section-heading-row">
+        <h2 class="section-title" data-i18n="section-process">Design process</h2>
+        <span class="step-badge">2</span>
+      </div>
+      <div class="dot-divider"></div>
+
+      <p class="guide-text" data-i18n-html="process-intro">Most VR interfaces are surprisingly flat — floating 2D windows dropped into a 3D space, using none of the depth VR actually offers. I wanted to actually build with the third dimension instead of ignoring it, and to give the whole interface a distinct visual identity: everything here is modeled with a brushed-metal look, echoing the pans, knives, and utensils already sitting on the counter. Every interaction is designed to work without a controller — clicks and simple hand gestures are the only input the whole concept ever asks for.</p>
+
+      <div class="stagger-list">
+        <div class="stagger-row">
+          <div class="stagger-figure portfolio-media-width">
+            <img width="1000" height="1039" decoding="async" loading="lazy" class="portfolio-media-rounded" src="/images/vr-cookbook/Panel_Left.webp" alt="Recipe panel render" />
+          </div>
+          <div class="stagger-body">
+            <h3 class="feature-title" data-i18n="panel-manual-title">Every Step in View</h3>
+            <p class="stagger-copy" data-i18n-html="panel-manual-text">The left panel is the instruction manual. A progress bar tracks which step of the recipe you're on, with the current step itself shown right beside it — always in view, never more than a glance away.</p>
+          </div>
+        </div>
+        <div class="stagger-row right">
+          <div class="stagger-figure portfolio-media-width">
+            <img width="1000" height="938" decoding="async" loading="lazy" class="portfolio-media-rounded" src="/images/vr-cookbook/Panel_Right.webp" alt="Ingredients panel render" />
+          </div>
+          <div class="stagger-body">
+            <h3 class="feature-title" data-i18n="panel-ingredients-title">Ingredients That Scale</h3>
+            <p class="stagger-copy" data-i18n-html="panel-ingredients-text">The right panel holds the ingredient list, with a control to adjust the serving size on the fly. Beside it, a running timer counts down visually — click it, and it opens into a full-screen timer view.</p>
+          </div>
+        </div>
+        <div class="stagger-row indent">
+          <div class="stagger-figure portfolio-media-width">
+            <img width="1000" height="926" decoding="async" loading="lazy" class="portfolio-media-rounded" src="/images/vr-cookbook/Stopwatch.webp" alt="Timer render" />
+          </div>
+          <div class="stagger-body">
+            <h3 class="feature-title" data-i18n="panel-timer-title">Set by Gesture</h3>
+            <p class="stagger-copy" data-i18n-html="panel-timer-text">Clicking the countdown on the right panel opens this full-screen timer, where the time can be set or adjusted with a simple gesture.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="process-shot shift-right portfolio-media-width" style="margin-top: clamp(84px, 12.6vw, 168px);">
+        <p class="guide-text" data-i18n-html="process-blender-text">Each panel started as a 3D model in Blender, shaped into that brushed-metal form language before being exported into Three.js.</p>
+        <div class="guide-media portfolio-media-rounded">
+          <img width="1105" height="784" decoding="async" loading="lazy" src="/images/vr-cookbook/blender-modeling.webp" alt="Modelling the panels in Blender" />
+        </div>
+      </div>
+
+      <div class="process-shot shift-left portfolio-media-width" style="margin-top: clamp(72px, 11vw, 96px); margin-bottom: clamp(72px, 11vw, 96px);">
+        <p class="guide-text" data-i18n-html="process-vscode-text">From there, the scene came together in VS Code with Claude Code — a real background video shot on a GoPro, with the 3D panels layered on top and wired up to respond to clicks.</p>
+        <div class="guide-media portfolio-media-rounded">
+          <img width="1917" height="1080" decoding="async" loading="lazy" src="/images/vr-cookbook/app-preview.webp" alt="The concept running in the browser" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Final result -->
+    <div class="guide-section portfolio-media-width" style="border-bottom: none;">
+      <div class="section-heading-row">
+        <h2 class="section-title" data-i18n="section-result">Final result</h2>
+        <span class="step-badge">3</span>
+      </div>
+      <div class="dot-divider"></div>
+
+      <h3 class="result-subhead" style="margin-top: clamp(64px, 9vw, 100px);" data-i18n="result-manual-heading">Instruction manual</h3>
+      <div class="guide-media portfolio-media-rounded">
+        <video poster="/videos/vr-cookbook/manual_click_V2-poster.webp" width="1516" height="980" loop muted playsinline preload="none" data-viewport-video><source src="/videos/vr-cookbook/manual_click_V2.mp4" media="(min-width: 641px)"><source src="/videos/vr-cookbook/manual_click_V2-mobile.mp4"></video>
+      </div>
+      <p class="guide-text" data-i18n-html="result-manual-text">A look at the finished instruction panel in action — flipping through recipe steps with a simple click, hands otherwise free the entire time.</p>
+
+      <h3 class="result-subhead" style="margin-top: clamp(32px, 5vw, 64px);" data-i18n-html="result-timer-heading">Timer &amp; ingredients</h3>
+      <div class="result-image-pair" style="margin-top: clamp(8px, 2vw, 16px);">
+        <div class="portfolio-media-width">
+          <img width="1188" height="849" decoding="async" loading="lazy" class="portfolio-media-rounded" src="/images/vr-cookbook/back_final_V2.jpg" alt="Final render — rear view" />
+        </div>
+        <div class="portfolio-media-width">
+          <img width="1188" height="849" decoding="async" loading="lazy" class="portfolio-media-rounded" src="/images/vr-cookbook/timer_click_V1.jpg" alt="Final render — timer interaction" />
+        </div>
+      </div>
+      <p class="guide-text" data-i18n-html="result-timer-text">The finished right-hand panel: ingredient quantities adjust to however many people you're cooking for, and the running timer opens into the full gesture-controlled view the moment you click it.</p>
+      <div class="guide-media portfolio-media-rounded">
+        <video poster="/videos/vr-cookbook/timer_V1-poster.webp" width="1516" height="980" loop muted playsinline preload="none" data-viewport-video><source src="/videos/vr-cookbook/timer_V1.mp4" media="(min-width: 641px)"><source src="/videos/vr-cookbook/timer_V1-mobile.mp4"></video>
+      </div>
+    </div>
+
+    <div class="project-nav">
+      <a href="/to-morrow.html" class="project-nav-item">
+        <div class="project-nav-item-inner">
+          <div class="project-nav-top">
+            <span class="project-nav-number">03</span>
+            <span class="project-nav-label" data-i18n="nav-prev">&lt;&lt; PREVIOUS</span>
+          </div>
+          <span class="project-nav-title">to.morrow</span>
+        </div>
+      </a>
+      <a href="/mac-lamp.html" class="project-nav-item" style="text-align: right;">
+        <div class="project-nav-item-inner">
+          <div class="project-nav-top">
+            <span class="project-nav-label" data-i18n="nav-next">NEXT &gt;&gt;</span>
+            <span class="project-nav-number">05</span>
+          </div>
+          <span class="project-nav-title">Mac-Lamp</span>
+        </div>
+      </a>
+    </div>
+
+  </div>
+
+  <script src="/js/site-nav.js"></script>
+  <script>
+
+    // ── i18n ─────────────────────────────────────────────────────
+    const TRANSLATIONS = {
+      en: {
+        'menu-about': 'About',
+        'label-timeline': 'Timeline', 'val-timeline': 'May 2026 —<br>Jul 2026',
+        'label-team': 'Team', 'val-team': 'Lucas Maher',
+        'label-role': 'Role', 'val-role': 'Idea & Concept Designer',
+        'label-tools': 'Tools', 'val-tools': 'Blender<br>Three.js<br>HTML / CSS / JS<br>Vibe Coding',
+        'section-glance': 'At a Glance',
+        'glance-lead': 'I love cooking, but I hate what pulls me away from it — checking my phone for a measurement, a step, or a timer. Virtual Cooking is a VR/AR concept that keeps the recipe, the ingredients, and the timer in view the whole time, so your hands never have to leave the food.',
+        'section-problem': 'Identifying the problem',
+        'problem-text-1': 'Cooking is something I genuinely enjoy — but following a recipe rarely stays enjoyable for long. Every few minutes I\'m wiping my hands to unlock my phone: checking an ingredient amount, scrolling back to the step I was on, glancing at a timer I forgot to start. <b class="kw">Ingredients, instructions, and timing</b> are the three things a recipe actually asks of you — and they\'re exactly the three things that keep interrupting the cooking itself.',
+        'problem-text-2': 'Virtual Cooking imagines a VR/AR headset that puts all three where you\'re already looking. The instruction manual sits in the upper left of your view, ingredients and a running timer on the right — nothing to unlock, nothing to wipe off, <b class="kw">nothing to look away from the stove for</b>.',
+        'problem-text-3': 'This is a <b class="kw">concept, not a working product</b> — today\'s VR/AR headsets are still too heavy and clunky to wear comfortably through an hour of cooking. But headsets keep getting lighter and less intrusive, and I think this becomes a genuinely viable idea once they do. It\'s also easy to imagine this mattering most somewhere other than a home kitchen: <b class="kw">restaurants</b> routinely cook for different numbers of people and switch between recipes all night — exactly the two things this concept is built to handle.',
+        'section-process': 'Design process',
+        'process-intro': 'Most VR interfaces are surprisingly flat — floating 2D windows dropped into a 3D space, using none of the depth VR actually offers. I wanted to actually <b class="kw">build with the third dimension</b> instead of ignoring it, and to give the whole interface a distinct visual identity: everything here is modeled with a <b class="kw">brushed-metal look</b>, echoing the pans, knives, and utensils already sitting on the counter. Every interaction is designed to work <b class="kw">without a controller</b> — clicks and simple hand gestures are the only input the whole concept ever asks for.',
+        'panel-manual-title': 'Every Step in View',
+        'panel-manual-text': 'The left panel is the <b class="kw">instruction manual</b>. A <b class="kw">progress bar</b> tracks which step of the recipe you\'re on, with the current step itself shown right beside it — always in view, <b class="kw">never more than a glance away</b>.',
+        'panel-ingredients-title': 'Ingredients That Scale',
+        'panel-ingredients-text': 'The right panel holds the <b class="kw">ingredient list</b>, with a control to adjust the <b class="kw">serving size</b> on the fly. Beside it, a <b class="kw">running timer</b> counts down visually — click it, and it opens into a full-screen timer view.',
+        'panel-timer-title': 'Set by Gesture',
+        'panel-timer-text': 'Clicking the countdown on the right panel opens this <b class="kw">full-screen timer</b>, where the time can be set or adjusted with a <b class="kw">simple gesture</b>.',
+        'process-blender-text': 'Each panel started as a <b class="kw">3D model in Blender</b>, shaped into that brushed-metal form language before being exported into <b class="kw">Three.js</b>.',
+        'process-vscode-text': 'From there, the scene came together in <b class="kw">VS Code with Claude Code</b> — a real background video shot on a <b class="kw">GoPro</b>, with the 3D panels layered on top and wired up to <b class="kw">respond to clicks</b>.',
+        'section-result': 'Final result',
+        'result-manual-heading': 'Instruction manual',
+        'result-manual-text': 'A look at the finished instruction panel in action — flipping through recipe steps with a <b class="kw">simple click</b>, <b class="kw">hands otherwise free</b> the entire time.',
+        'result-timer-heading': 'Timer &amp; ingredients',
+        'result-timer-text': 'The finished right-hand panel: ingredient quantities adjust to <b class="kw">however many people</b> you\'re cooking for, and the running timer opens into the full <b class="kw">gesture-controlled view</b> the moment you click it.',
+        'nav-prev': '<< PREVIOUS', 'nav-next': 'NEXT >>',
+      },
+      de: {
+        'menu-about': 'Über mich',
+        'label-timeline': 'Zeitraum', 'val-timeline': 'Mai 2026 —<br>Jul. 2026',
+        'label-team': 'Team', 'val-team': 'Lucas Maher',
+        'label-role': 'Rolle', 'val-role': 'Konzept & Design',
+        'label-tools': 'Werkzeuge', 'val-tools': 'Blender<br>Three.js<br>HTML / CSS / JS<br>Vibe-Coding',
+        'section-glance': 'Auf einen Blick',
+        'glance-lead': 'Ich liebe Kochen, hasse aber alles, was dabei ablenkt — aufs Handy schauen für eine Menge, einen Schritt oder einen Timer. Virtual Cooking ist ein VR/AR-Konzept, das Rezept, Zutaten und Timer dauerhaft im Sichtfeld hält, damit die Hände beim Essen bleiben können.',
+        'section-problem': 'Das Problem erkennen',
+        'problem-text-1': 'Kochen macht mir wirklich Spaß — aber einem Rezept zu folgen bleibt selten lange angenehm. Alle paar Minuten wische ich die Hände ab, um mein Handy zu entsperren: eine Menge nachschauen, zum aktuellen Schritt zurückscrollen, einen vergessenen Timer prüfen. <b class="kw">Zutaten, Anleitung und Timing</b> sind die drei Dinge, die ein Rezept verlangt — und genau die, die das Kochen ständig unterbrechen.',
+        'problem-text-2': 'Die Idee: ein VR/AR-Headset, das alle drei genau dorthin bringt, wo man ohnehin schon hinschaut. Die Anleitung sitzt oben links im Blickfeld, Zutaten und ein laufender Timer rechts — nichts zum Entsperren, nichts zum Abwischen, <b class="kw">kein Blick weg vom Herd</b>.',
+        'problem-text-3': 'Das hier ist ein <b class="kw">Konzept, kein fertiges Produkt</b> — heutige VR/AR-Headsets sind noch zu schwer und klobig, um sie eine Stunde lang beim Kochen bequem zu tragen. Aber sie werden stetig leichter, und sobald sie es sind, wird daraus eine echte Option. Außerhalb der heimischen Küche ergibt die Idee sogar noch mehr Sinn: <b class="kw">Restaurants</b> kochen ständig für unterschiedlich viele Gäste und wechseln die ganze Nacht zwischen Rezepten — genau dafür ist das Konzept gemacht.',
+        'section-process': 'Designprozess',
+        'process-intro': 'Die meisten VR-Oberflächen sind erstaunlich flach — schwebende 2D-Fenster in einem 3D-Raum, ohne dessen Tiefe zu nutzen. Ich wollte die <b class="kw">dritte Dimension wirklich einsetzen</b> und der Oberfläche eine eigene visuelle Identität geben: Alles ist im <b class="kw">gebürsteten Metall-Look</b> modelliert, angelehnt an Pfannen, Messer und Utensilien, die ohnehin auf der Arbeitsplatte liegen. Jede Interaktion funktioniert <b class="kw">ganz ohne Controller</b> — nur Klicks und einfache Handgesten.',
+        'panel-manual-title': 'Jeder Schritt im Blick',
+        'panel-manual-text': 'Das linke Panel ist die <b class="kw">Anleitung</b>. Ein <b class="kw">Fortschrittsbalken</b> zeigt, bei welchem Rezeptschritt du bist, der Schritt selbst steht direkt daneben — immer sichtbar, <b class="kw">nie mehr als einen Blick entfernt</b>.',
+        'panel-ingredients-title': 'Zutaten, die mitrechnen',
+        'panel-ingredients-text': 'Das rechte Panel zeigt die <b class="kw">Zutatenliste</b>, mit einer Steuerung für die <b class="kw">Portionsgröße</b>. Daneben zählt ein <b class="kw">laufender Timer</b> herunter — ein Klick öffnet die Vollbildansicht.',
+        'panel-timer-title': 'Per Geste gestellt',
+        'panel-timer-text': 'Ein Klick auf den Countdown öffnet diesen <b class="kw">Vollbild-Timer</b>, dessen Zeit sich per <b class="kw">einfacher Geste</b> einstellen lässt.',
+        'process-blender-text': 'Jedes Panel begann als <b class="kw">3D-Modell in Blender</b>, geformt in derselben gebürsteten Metall-Optik, bevor es nach <b class="kw">Three.js</b> exportiert wurde.',
+        'process-vscode-text': 'Von dort entstand die Szene in <b class="kw">VS Code mit Claude Code</b> — ein echtes Hintergrundvideo mit einer <b class="kw">GoPro</b> gefilmt, die 3D-Panels darübergelegt und so verknüpft, dass sie <b class="kw">auf Klicks reagieren</b>.',
+        'section-result': 'Endergebnis',
+        'result-manual-heading': 'Bedienungsanleitung',
+        'result-manual-text': 'Das fertige Anleitungs-Panel in Aktion — Rezeptschritte <b class="kw">per einfachem Klick</b> durchblättern, die Hände bleiben die <b class="kw">ganze Zeit frei</b>.',
+        'result-timer-heading': 'Timer &amp; Zutaten',
+        'result-timer-text': 'Das fertige rechte Panel: Die <b class="kw">Zutatenmengen passen sich der Personenzahl an</b>, und der laufende Timer öffnet mit einem Klick die vollständige, <b class="kw">gestengesteuerte Ansicht</b>.',
+        'nav-prev': '<< ZURÜCK', 'nav-next': 'WEITER >>',
+      }
+    };
+    function applyLang(lang) {
+      const t = TRANSLATIONS[lang] || TRANSLATIONS.en;
+      document.querySelectorAll('[data-i18n]').forEach(el => { if (t[el.dataset.i18n] !== undefined) el.textContent = t[el.dataset.i18n]; });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => { if (t[el.dataset.i18nHtml] !== undefined) el.innerHTML = t[el.dataset.i18nHtml]; });
+    }
+    applyLang(localStorage.getItem('lang') || 'de');
+
+    window.addEventListener('message', function(e) {
+      if (!e.data || !e.data.type) return;
+      if (e.data.type === 'lang-change') applyLang(e.data.lang);
+    });
+  </script>
+  <div id="scroll-track">
+    <div id="scroll-thumb">
+      <span class="scroll-dot"></span>
+      <span class="scroll-dot"></span>
+      <span class="scroll-dot"></span>
+      <span class="scroll-dot"></span>
+      <span class="scroll-dot"></span>
+    </div>
+  </div>
+  <script src="/js/page-chrome.js"></script>
+
+  <script src="/js/exit-3d.js?v=warm-v2"></script>
+
+  <script>
+    /* Insert a comma carrier before every <br> in the meta values.
+       Needed because CSS cannot supply that comma: a <br> can be un-broken with
+       display:none/contents, but generated content on a <br> renders nowhere in
+       Blink or WebKit (measured: br::after adds 0px), and as a flex item it still
+       forces the break. So the separator has to be a real node.
+       Deliberately NOT gated on the viewport: the nodes are always present and
+       `.meta-sep { display: none }` hides them on desktop, so resizing across 640px
+       works in both directions with no JS involvement.
+       The MutationObserver is required, not defensive — the i18n layer reassigns
+       innerHTML from TRANSLATIONS on every language switch, which drops the carriers
+       and restores the raw <br>s. It self-terminates: after a pass every <br>
+       already has a carrier, so the guard makes the next callback a no-op. */
+    (function () {
+      var insets = document.querySelectorAll('.meta-inset');
+      if (!insets.length) return;
+
+      function addSeps(el) {
+        el.querySelectorAll('br').forEach(function (br) {
+          var prev = br.previousSibling;
+          if (prev && prev.nodeType === 1 && prev.classList.contains('meta-sep')) return;
+          var before = (prev && prev.nodeType === 3) ? prev.textContent.replace(/\s+$/, '') : '';
+          var sep = document.createElement('span');
+          sep.className = 'meta-sep';
+          /* A comma is wrong where the text already ends in punctuation that joins
+             the two halves — Timeline reads "May 2026 —" / "Jul 2026", which a comma
+             turns into "May 2026 —, Jul 2026". Fall back to a plain space there. */
+          sep.textContent = /[—–,;:/-]$/.test(before) ? ' ' : ', ';
+          br.parentNode.insertBefore(sep, br);
+        });
+      }
+
+      insets.forEach(function (el) {
+        addSeps(el);
+        new MutationObserver(function () { addSeps(el); })
+          .observe(el, { childList: true });
+      });
+    })();
+  </script>
+
+
+  <script src="/js/video-replay.js" defer></script>
+  <script src="/js/viewport-media.js" defer></script>
+</body>
+</html>

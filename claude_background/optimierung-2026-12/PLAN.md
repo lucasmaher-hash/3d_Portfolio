@@ -52,7 +52,8 @@ pushen (Deploy läuft über GitHub Actions) und hier eintragen.
 | 10 | Aufräum-Kandidaten sammeln (siehe unten) → Fragen-Ordner | offen | |
 | 11 | Fragen-Ordner `~/Downloads/Portfolio-Fragen/` (Bild + Frage daneben) | offen | |
 | 12 | Abschlussmessung (`measure.mjs` live) + Bericht an Lucas | offen | |
-| 13 | Zwei Versionen bauen | wartet auf Lucas' klares Go | |
+| 13 | Zwei Versionen (Dreifachklick Footer, `?alle`) | erledigt, Chrome + WebKit | 89e2a69 |
+| 14 | Saubere Projekt-URLs, alte Namen leiten weiter | erledigt | siehe git log |
 
 Schritt 8, Befund (live, `tools/langflash.mjs`, Handy gedrosselt): Deutsche Besucher
 sehen auf allen 2D-Seiten 30–250 ms lang englischen Text, weil das HTML englisch ist
@@ -83,8 +84,8 @@ Eine Seite, kein Duplikat. Zentrale Projektliste mit `public: true/false`; Start
 Vor/Zurück und 3D-Galerie lesen sie. Unsichtbarer Modus (kein sichtbarer Schalter):
 Dreifachklick auf den Footer öffnet die volle Version, gilt per `sessionStorage` für
 den Tab (Home bleibt in der vollen Version), neuer Tab = öffentlich. Teilbarer Link
-z. B. `/?alle`. Lucas will KEINEN sichtbaren Hinweis/Knopf. Cybercoffee müsste dafür
-wieder in den Build (`LOCAL_ONLY` in `vite.config.js`), mit `noindex`.
+z. B. `/?alle`. Lucas will KEINEN sichtbaren Hinweis/Knopf. GEBAUT 16.12. (`js/portfolio-mode.js`),
+Cybercoffee wieder im Build mit `noindex`. Doku in CLAUDE.md, „Two versions“.
 
 ## Recherche (15.12.2026)
 

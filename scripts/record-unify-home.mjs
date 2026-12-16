@@ -1,5 +1,5 @@
 // Records the Unify page's three home-screen cards (.home-previews in
-// public/unify2d.html) as seamless loops, one frame at a time:
+// public/unify.html) as seamless loops, one frame at a time:
 //   desktop  1440-wide layout at 2x  -> public/videos/unify/home-previews.mp4
 //   mobile   390-wide phone layout at 3x -> public/videos/unify/home-previews-mobile.mp4
 // The cards are public/unify/app-home/home.html in iframes; this page must still
@@ -20,7 +20,7 @@ import { mkdirSync } from 'node:fs';
 
 const OUT = process.argv[2] || './frames';
 const LOOP = 24, FPS = 30, N = LOOP * FPS;
-const URL = 'http://localhost:5173/unify2d.html';
+const URL = 'http://localhost:5173/unify.html';
 
 const b = await chromium.launch({ executablePath: process.env.CHROMIUM });
 for (const cut of [

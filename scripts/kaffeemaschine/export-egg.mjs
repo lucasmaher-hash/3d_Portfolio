@@ -1,5 +1,5 @@
 // Pulls the Cybercoffee egg out of the old 3D scene (public/current🟢.glb) into a small
-// stand-alone GLB for the interactive machine on kaffeemaschine2d.html.
+// stand-alone GLB for the interactive machine on cybercoffee.html.
 // Source: egg-rig_staging (the row behind the building), because there every part is its
 // own node — egg-body, display-bezel, display-screen, logo-btn, logo-RLB, btn-L1..R3,
 // chev-L1..R3 — so the page can press each button on its own. (The in-room egg-rig is

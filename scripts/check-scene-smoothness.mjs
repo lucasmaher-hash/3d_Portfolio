@@ -170,7 +170,7 @@ async function check({ width, touch }) {
     assert(Math.hypot(after[0] - before[0], after[2] - before[2]) > .1, 'Touch joystick must resume after Exit')
     for (const w of [390, 430, 744, 768, 844, 859, 861]) {
       await page.setViewportSize({ width: w, height: 1000 })
-      await page.evaluate(() => _nav('/kaffeemaschine2d.html?from=3d&scene=default', 'left'))
+      await page.evaluate(() => _nav('/cybercoffee.html?from=3d&scene=default', 'left'))
       await page.frameLocator('#project-viewer').locator('.exit-3d-btn').waitFor()
       const box = await page.locator('#project-viewer').boundingBox()
       assert.equal(box.width, w); assert.equal(box.height, 1000)
@@ -179,7 +179,7 @@ async function check({ width, touch }) {
     }
   }
   // Direct/bookmarked case studies still have a working standalone Exit.
-  await page.goto(base + '/vaccine2d.html?from=3d&scene=default')
+  await page.goto(base + '/double-packaging.html?from=3d&scene=default')
   await page.locator('.exit-3d-btn').click()
   await page.waitForURL(base + '/')
   await page.waitForFunction(() => window._gallery?.ready, { timeout: 120000 })
