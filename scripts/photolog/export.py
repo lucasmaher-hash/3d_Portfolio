@@ -10,7 +10,8 @@ and prints the list the page uses (order, size, caption key).
 
 Bildkompetenz comes from the submitted PDF (the submission order). Left out on purpose:
 the Poor Images chapter (found film stills) and the Archive page (found archive material),
-both other people's images. The Concept typology is one slide, rebuilt as its 5x4 grid.
+both other people's images. The Concept typology is one slide, rebuilt as its 5x4 grid;
+the six Political wheels are one 3x2 collage.
 
 Usage: python3 scripts/photolog/export.py
 """
@@ -46,6 +47,17 @@ def typology():
             out.paste(cell, (round((x - ox) * s), round((y - oy) * s)))
     return out
 
+def grid(xrefs, cols, gap=40):
+    """Several pictures as one slide (Lucas, 17.12.2026: the political wheels as one collage).
+    Every cell takes the first picture's size; gaps are transparent."""
+    ims = [xref_image(x) for x in xrefs]
+    w, h = ims[0].size
+    rows = -(-len(ims) // cols)
+    out = Image.new("RGBA", (cols * w + (cols - 1) * gap, rows * h + (rows - 1) * gap), (0, 0, 0, 0))
+    for i, im in enumerate(ims):
+        out.paste(ImageOps.fit(im, (w, h), Image.LANCZOS), ((i % cols) * (w + gap), (i // cols) * (h + gap)))
+    return out
+
 # (file stem, image, caption key)
 ITEMS = [
     ("elevator", Image.open(LOG + "/26.02.06_Digital_Elevator/final.PNG").convert("RGB"), "elevator"),
@@ -71,12 +83,7 @@ ITEMS = [
     ("bk-20-performance", xref_image(152), "performance"),
     ("bk-21-performance", xref_image(155), "performance"),
     ("bk-22-performance", xref_image(158), "performance"),
-    ("bk-23-politisch", xref_image(164), "political"),
-    ("bk-24-politisch", xref_image(166), "political"),
-    ("bk-25-politisch", xref_image(168), "political"),
-    ("bk-26-politisch", xref_image(170), "political"),
-    ("bk-27-politisch", xref_image(172), "political"),
-    ("bk-28-politisch", xref_image(174), "political"),
+    ("bk-23-politisch", grid([164, 166, 168, 170, 172, 174], 3), "political"),
 ]
 
 def fit(im, long_side):
