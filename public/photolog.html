@@ -1015,10 +1015,9 @@
     /* Photolog (Lucas, 17.12.2026): a hidden page (public: false) that collects single images
        and small series. Hero = every image on the page as a mini cube, drawn by /js/photolog.js
        into one canvas (one element, so the nav's picture cut-outs see one box, not hundreds).
-       Below it each entry is a heading with its date, a short text and a gallery in the
-       Mac-Lamp look (frame, hover chevrons, thumbnail strip), built on native scroll-snap so a
-       trackpad swipe or a finger moves the pictures directly. Hero sizing is set by the script
-       in whole rows, so no cube is ever cut by the edge. */
+       Below it: the title, one short text and every picture as a tile (Lucas, 17.12.2026,
+       after bruce-cao.com); a click opens a picture to three quarters of the screen. Hero sizing
+       is set by the script in whole rows, so no cube is ever cut by the edge. */
     .hero.pl-hero {
       aspect-ratio: 16 / 9; display: block; padding: 0; border-top: 0; box-sizing: border-box;
       background: var(--bg-surface);
@@ -1030,96 +1029,48 @@
     .pl-collage.is-drawn { opacity: 1; }
     @media (prefers-reduced-motion: reduce) { .pl-collage { transition: none; } }
 
-    .pl-head { align-items: baseline; flex-wrap: wrap; row-gap: 6px; margin-bottom: clamp(20px, 3vw, 28px); }
-    .pl-date {
-      font-family: 'Roboto Flex UI', 'Roboto Flex', sans-serif; font-size-adjust: 0.4;
-      font-size: 22px; color: var(--accent-orange); text-transform: uppercase;
-      white-space: nowrap;
+    /* Tiles: every picture in balanced columns (photolog.js places each one in the shortest
+       column, so the reading order stays row by row). Collages stay one picture. */
+    .pl-section { border-bottom: none; padding-top: clamp(28px, 4vw, 44px); }
+    .pl-grid { display: flex; align-items: flex-start; gap: var(--pl-gap); --pl-gap: clamp(10px, 1.4vw, 20px); }
+    .pl-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: var(--pl-gap); }
+    .pl-grid:not(.is-laid) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pl-item {
+      display: block; width: 100%; padding: 0; border: 0; margin: 0;
+      background: var(--bg-surface); cursor: zoom-in; overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
     }
-    .pl-entry .dot-divider { margin-bottom: clamp(20px, 3vw, 28px); }
-    .pl-text { max-width: 760px; }
+    .pl-item img { display: block; width: 100%; height: auto; -webkit-user-drag: none; user-select: none; }
+    .pl-item.is-open { visibility: hidden; }
+    .pl-item:focus-visible { outline: 2px solid var(--accent-orange); outline-offset: 3px; }
 
-    .pl-gallery { margin-top: clamp(28px, 4vw, 44px); display: flex; flex-direction: column; gap: clamp(12px, 2vw, 20px); }
-    .pl-stage { position: relative; width: 100%; max-width: min(988px, 100%); }
-    .pl-track {
-      display: grid; grid-auto-flow: column; grid-auto-columns: 100%; grid-template-rows: 100%;
-      width: 100%; aspect-ratio: var(--pl-ratio, 3 / 2); max-height: 78svh;
-      overflow-x: auto; overflow-y: hidden;
-      scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
-      scrollbar-width: none; -webkit-overflow-scrolling: touch;
-      outline: none;
+    /* Opened picture: three quarters of the screen, the page dimmed behind it, a click anywhere closes. */
+    .pl-zoom {
+      position: fixed; inset: 0; z-index: 10002; cursor: zoom-out;
+      background: rgba(220, 220, 227, 0); transition: background-color 380ms ease;
+      -webkit-tap-highlight-color: transparent;
     }
-    .pl-track::-webkit-scrollbar { display: none; }
-    .pl-track:focus-visible { outline: 2px solid var(--accent-orange); outline-offset: 4px; border-radius: var(--portfolio-frame-radius); }
-    .pl-slide {
-      scroll-snap-align: center; scroll-snap-stop: always;
-      display: flex; align-items: center; justify-content: center;
-      min-width: 0; min-height: 0; overflow: hidden;
-    }
-    /* The picture keeps its own shape inside the frame and carries the 18px corners itself. */
-    .pl-slide img {
-      display: block; width: auto; height: auto; max-width: 100%; max-height: 100%;
+    .pl-zoom.is-in { background: rgba(220, 220, 227, 0.92); }
+    .pl-zoom img {
+      position: absolute; display: block; object-fit: cover;
       border-radius: var(--portfolio-frame-radius);
-      -webkit-user-drag: none; user-select: none;
+      transform-origin: 0 0; will-change: transform;
     }
-    .pl-gallery.is-single .gallery-nav-btn,
-    .pl-gallery.is-single .pl-meta,
-    .pl-gallery.is-single .pl-thumbs { display: none; }
-
-    /* Chevrons: the Mac-Lamp gallery's, revealed on hover (mouse/trackpad only). */
-    .pl-gallery .gallery-nav-btn {
-      position: absolute; top: 50%; transform: translateY(-50%);
-      width: 40px; height: 40px; border: none; background: none; box-shadow: none;
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer; opacity: 0; z-index: 2; padding: 0; color: #fff;
-      transition: opacity 200ms ease, transform 150ms ease;
-      filter: drop-shadow(0 1px 3px rgba(0,0,0,0.55)) drop-shadow(0 0 6px rgba(0,0,0,0.25));
-    }
-    .pl-gallery .gallery-nav-btn svg { width: 26px; height: 26px; display: block; }
-    .pl-gallery .gallery-nav-btn.prev { left: 10px; }
-    .pl-gallery .gallery-nav-btn.next { right: 10px; }
-    .pl-gallery .gallery-nav-btn:hover,
-    .pl-gallery .gallery-nav-btn:focus-visible { opacity: 1; }
-    .pl-gallery .gallery-nav-btn.prev:hover { transform: translateY(-50%) translateX(-2px); }
-    .pl-gallery .gallery-nav-btn.next:hover { transform: translateY(-50%) translateX(2px); }
-    @media (hover: hover) and (pointer: fine) {
-      .pl-stage:hover .gallery-nav-btn { opacity: 1; }
-    }
-    @media (pointer: coarse) {
-      .pl-gallery .gallery-nav-btn { display: none; }
-    }
-
-    .pl-meta {
-      display: flex; justify-content: space-between; gap: 16px;
-      max-width: min(988px, 100%);
+    .pl-zoom-cap {
+      position: absolute; left: 0; right: 0; text-align: center;
       font-family: 'Roboto Flex UI', 'Roboto Flex', sans-serif; font-size-adjust: 0.4;
       font-size: 18px; color: var(--text-secondary); text-transform: uppercase;
+      opacity: 0; transition: opacity 260ms ease;
     }
-    .pl-count { font-variant-numeric: tabular-nums; }
-
-    /* Thumbnail strip: squares cut from the same sprite the hero draws from. It scrolls
-       sideways when a series is longer than the frame; the active one stays in view. */
-    .pl-thumbs {
-      display: flex; gap: clamp(10px, 1.6vw, 18px);
-      max-width: min(988px, 100%);
-      overflow-x: auto; scrollbar-width: none; padding: 6px 4px;
+    .pl-zoom.is-in .pl-zoom-cap { opacity: 1; transition-delay: 180ms; }
+    @media (prefers-reduced-motion: reduce) {
+      .pl-zoom, .pl-zoom-cap { transition: none; }
     }
-    .pl-thumbs::-webkit-scrollbar { display: none; }
-    .pl-thumb {
-      width: clamp(37px, 4.9vw, 52px); aspect-ratio: 1; flex-shrink: 0;
-      border: none; padding: 0; border-radius: 8px; cursor: pointer;
-      background-color: var(--bg-surface); background-repeat: no-repeat;
-      opacity: 0.3; transition: transform 150ms ease, opacity 150ms ease;
-    }
-    .pl-thumb.active { opacity: 1; transform: scale(1.12); }
-    .pl-thumb:hover:not(.active) { opacity: 0.55; transform: scale(1.03); }
 
     @media (max-width: 640px) {
       .hero.pl-hero { aspect-ratio: 4 / 5; border-top: 0; padding: 0; }
-      .pl-date { font-size: 18px; }
-      .pl-meta { font-size: 15px; }
-      /* Phones swipe the frame itself; 28 thumbnails at 40px would only compete with it. */
-      .pl-thumbs { display: none; }
+      .pl-grid:not(.is-laid) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pl-zoom-cap { font-size: 15px; }
     }
   </style>
 
@@ -1168,62 +1119,27 @@
       </div>
     </div>
 
-    <!-- At a Glance -->
-    <div class="guide-section" style="border-bottom: none; padding-bottom: 0;">
-      <h2 class="section-title" data-i18n="section-glance">At a Glance</h2>
-      <p class="glance-lead" style="margin-top: clamp(20px, 3vw, 32px);" data-i18n="glance-lead">A collection of single images and small series that are not projects of their own: study work, experiments and pictures I made for myself. Every entry has a date, and the newest comes first.</p>
+    <!-- Short text -->
+    <div class="guide-section" style="border-bottom: none; padding-top: 0; padding-bottom: 0;">
+      <p class="glance-lead" data-i18n="glance-lead">A collection of single images and small series that are not projects of their own: study work, experiments and pictures I made for myself, newest first.</p>
     </div>
 
-    <!-- Digital Elevator -->
-    <div class="section pl-entry" id="digital-elevator">
-      <div class="section-heading-row pl-head">
-        <h2 class="section-title" data-i18n="elevator-title">Digital Elevator</h2>
-        <span class="pl-date" data-i18n="elevator-date">February 2026</span>
-      </div>
-      <div class="dot-divider"></div>
-      <p class="guide-text pl-text" data-i18n="elevator-text">A self-portrait made in Photoshop: my silhouette as a pixelated cut-out in a wireframe lift, above a card titled Digital_Footprint.</p>
-      <div class="pl-gallery" style="--pl-ratio: 4 / 3;">
-        <div class="pl-stage portfolio-media-width">
-          <div class="pl-track" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Digital Elevator">
-          <div class="pl-slide" data-cap="elevator" data-sprite="0"><img src="/images/photolog/elevator.webp" srcset="/images/photolog/elevator-800.webp 593w, /images/photolog/elevator.webp 1074w" sizes="(max-width: 640px) 100vw, 988px" width="1074" height="1450" decoding="async" alt="Pixelated black silhouette of Lucas standing in a blue wireframe lift, above a card that reads Digital_Footprint" /></div>
-          </div>
-          <button type="button" class="gallery-nav-btn prev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <button type="button" class="gallery-nav-btn next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        </div>
-        <div class="pl-meta"><span class="pl-cap"></span><span class="pl-count"></span></div>
-        <div class="pl-thumbs" aria-hidden="true"></div>
-      </div>
-    </div>
-
-    <!-- Bildkompetenz -->
-    <div class="section pl-entry" id="bildkompetenz">
-      <div class="section-heading-row pl-head">
-        <h2 class="section-title" data-i18n="bk-title">Bildkompetenz</h2>
-        <span class="pl-date" data-i18n="bk-date">Oct 2025 – Jan 2026</span>
-      </div>
-      <div class="dot-divider"></div>
-      <p class="guide-text pl-text" data-i18n="bk-text">The photography course of my first semester at Hochschule München, one assignment after another: technique, composition, portrait, reproduction and a typology. The pictures follow the order of my submission.</p>
-      <div class="pl-gallery" style="--pl-ratio: 3 / 2;">
-        <div class="pl-stage portfolio-media-width">
-          <div class="pl-track" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Bildkompetenz">
-          <div class="pl-slide" data-cap="technique" data-sprite="1"><img src="/images/photolog/bk-01-technik.webp" srcset="/images/photolog/bk-01-technik-800.webp 800w, /images/photolog/bk-01-technik.webp 1600w" sizes="(max-width: 640px) 100vw, 988px" width="1600" height="530" decoding="async" alt="Black-and-white night portrait of a woman smoking in front of a lit facade, shown twice as a mirrored pair" /></div>
-          <div class="pl-slide" data-cap="composition" data-sprite="2"><img src="/images/photolog/bk-08-komposition.webp" srcset="/images/photolog/bk-08-komposition-800.webp 531w, /images/photolog/bk-08-komposition.webp 1063w" sizes="(max-width: 640px) 100vw, 988px" width="1063" height="1600" loading="lazy" decoding="async" alt="A high-rise facade seen straight up, a study in verticals" /></div>
-          <div class="pl-slide" data-cap="composition" data-sprite="3"><img src="/images/photolog/bk-09-komposition.webp" srcset="/images/photolog/bk-09-komposition-800.webp 800w, /images/photolog/bk-09-komposition.webp 1600w" sizes="(max-width: 640px) 100vw, 988px" width="1600" height="1194" loading="lazy" decoding="async" alt="Wooden blinds with a lit window behind them, a study in diagonals" /></div>
-          <div class="pl-slide" data-cap="composition" data-sprite="4"><img src="/images/photolog/bk-10-komposition.webp" srcset="/images/photolog/bk-10-komposition-800.webp 800w, /images/photolog/bk-10-komposition.webp 1600w" sizes="(max-width: 640px) 100vw, 988px" width="1600" height="1200" loading="lazy" decoding="async" alt="Green fluorescent tubes behind hanging nets, a study in horizontals" /></div>
-          <div class="pl-slide" data-cap="composition" data-sprite="5"><img src="/images/photolog/bk-11-komposition.webp" srcset="/images/photolog/bk-11-komposition-800.webp 800w, /images/photolog/bk-11-komposition.webp 1600w" sizes="(max-width: 640px) 100vw, 988px" width="1600" height="1063" loading="lazy" decoding="async" alt="A metal post lying on asphalt, a study in complexity" /></div>
-          <div class="pl-slide" data-cap="portrait" data-sprite="6"><img src="/images/photolog/bk-12-portraet.webp" srcset="/images/photolog/bk-12-portraet-800.webp 600w, /images/photolog/bk-12-portraet.webp 1200w" sizes="(max-width: 640px) 100vw, 988px" width="1200" height="1600" loading="lazy" decoding="async" alt="A man in a suit brushing his teeth, seen next to his mirror image" /></div>
-          <div class="pl-slide" data-cap="portrait" data-sprite="7"><img src="/images/photolog/bk-13-portraet.webp" srcset="/images/photolog/bk-13-portraet-800.webp 600w, /images/photolog/bk-13-portraet.webp 1200w" sizes="(max-width: 640px) 100vw, 988px" width="1200" height="1600" loading="lazy" decoding="async" alt="The same man in a dark coat stepping through a door" /></div>
-          <div class="pl-slide" data-cap="portrait" data-sprite="8"><img src="/images/photolog/bk-14-portraet.webp" srcset="/images/photolog/bk-14-portraet-800.webp 800w, /images/photolog/bk-14-portraet.webp 1600w" sizes="(max-width: 640px) 100vw, 988px" width="1600" height="1200" loading="lazy" decoding="async" alt="The same man asleep on a striped pillow, holding a tablet" /></div>
-          <div class="pl-slide" data-cap="reproduction" data-sprite="9"><img src="/images/photolog/bk-15-reproduktion.webp" srcset="/images/photolog/bk-15-reproduktion-800.webp 800w, /images/photolog/bk-15-reproduktion.webp 1600w" sizes="(max-width: 640px) 100vw, 988px" width="1600" height="1126" loading="lazy" decoding="async" alt="Black-and-white reproduction: two young women in front of an apartment building" /></div>
-          <div class="pl-slide" data-cap="reproduction" data-sprite="10"><img src="/images/photolog/bk-16-reproduktion.webp" srcset="/images/photolog/bk-16-reproduktion-800.webp 800w, /images/photolog/bk-16-reproduktion.webp 1600w" sizes="(max-width: 640px) 100vw, 988px" width="1600" height="978" loading="lazy" decoding="async" alt="Black-and-white reproduction: a woman in a fur hat close to the lens on a street" /></div>
-          <div class="pl-slide" data-cap="reproduction" data-sprite="11"><img src="/images/photolog/bk-17-reproduktion.webp" srcset="/images/photolog/bk-17-reproduktion-800.webp 800w, /images/photolog/bk-17-reproduktion.webp 1600w" sizes="(max-width: 640px) 100vw, 988px" width="1600" height="1054" loading="lazy" decoding="async" alt="Colour reproduction: a woman in a pink jacket with crossed arms in front of a dark door" /></div>
-          <div class="pl-slide" data-cap="concept" data-sprite="12"><img src="/images/photolog/bk-18-konzept.webp" srcset="/images/photolog/bk-18-konzept-800.webp 764w, /images/photolog/bk-18-konzept.webp 1528w" sizes="(max-width: 640px) 100vw, 988px" width="1528" height="1600" loading="lazy" decoding="async" alt="Typology of twenty cigarette butts from my ashtray, each photographed on the same surface" /></div>
-          </div>
-          <button type="button" class="gallery-nav-btn prev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <button type="button" class="gallery-nav-btn next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        </div>
-        <div class="pl-meta"><span class="pl-cap"></span><span class="pl-count"></span></div>
-        <div class="pl-thumbs" aria-hidden="true"></div>
+    <!-- Every picture as a tile, in columns like bruce-cao.com; a click opens it to three quarters of the screen (photolog.js) -->
+    <div class="section pl-section">
+      <div class="pl-grid">
+        <button type="button" class="pl-item portfolio-media-rounded" data-entry="elevator" data-cap="elevator"><img src="/images/photolog/elevator.webp" srcset="/images/photolog/elevator-800.webp 593w, /images/photolog/elevator.webp 1074w" sizes="(max-width: 640px) 50vw, (max-width: 860px) 50vw, 33vw" width="1074" height="1450" decoding="async" alt="Pixelated black silhouette of Lucas standing in a blue wireframe lift, above a card that reads Digital_Footprint" /></button>
+        <button type="button" class="pl-item portfolio-media-rounded" data-entry="bk" data-cap="technique"><img src="/images/photolog/bk-01-technik.webp" srcset="/images/photolog/bk-01-technik-800.webp 800w, /images/photolog/bk-01-technik.webp 1600w" sizes="(max-width: 640px) 50vw, (max-width: 860px) 50vw, 33vw" width="1600" height="530" decoding="async" alt="Black-and-white night portrait of a woman smoking in front of a lit facade, shown twice as a mirrored pair" /></button>
+        <button type="button" class="pl-item portfolio-media-rounded" data-entry="bk" data-cap="composition"><img src="/images/photolog/bk-08-komposition.webp" srcset="/images/photolog/bk-08-komposition-800.webp 531w, /images/photolog/bk-08-komposition.webp 1063w" sizes="(max-width: 640px) 50vw, (max-width: 860px) 50vw, 33vw" width="1063" height="1600" decoding="async" alt="A high-rise facade seen straight up, a study in verticals" /></button>
+        <button type="button" class="pl-item portfolio-media-rounded" data-entry="bk" data-cap="composition"><img src="/images/photolog/bk-09-komposition.webp" srcset="/images/photolog/bk-09-komposition-800.webp 800w, /images/photolog/bk-09-komposition.webp 1600w" sizes="(max-width: 640px) 50vw, (max-width: 860px) 50vw, 33vw" width="1600" height="1194" loading="lazy" decoding="async" alt="Wooden blinds with a lit window behind them, a study in diagonals" /></button>
+        <button type="button" class="pl-item portfolio-media-rounded" data-entry="bk" data-cap="composition"><img src="/images/photolog/bk-10-komposition.webp" srcset="/images/photolog/bk-10-komposition-800.webp 800w, /images/photolog/bk-10-komposition.webp 1600w" sizes="(max-width: 640px) 50vw, (max-width: 860px) 50vw, 33vw" width="1600" height="1200" loading="lazy" decoding="async" alt="Green fluorescent tubes behind hanging nets, a study in horizontals" /></button>
+        <button type="button" class="pl-item portfolio-media-rounded" data-entry="bk" data-cap="composition"><img src="/images/photolog/bk-11-komposition.webp" srcset="/images/photolog/bk-11-komposition-800.webp 800w, /images/photolog/bk-11-komposition.webp 1600w" sizes="(max-width: 640px) 50vw, (max-width: 860px) 50vw, 33vw" width="1600" height="1063" loading="lazy" decoding="async" alt="A metal post lying on asphalt, a study in complexity" /></button>
+        <button type="button" class="pl-item portfolio-media-rounded" data-entry="bk" data-cap="portrait"><img src="/images/photolog/bk-12-portraet.webp" srcset="/images/photolog/bk-12-portraet-800.webp 600w, /images/photolog/bk-12-portraet.webp 1200w" sizes="(max-width: 640px) 50vw, (max-width: 860px) 50vw, 33vw" width="1200" height="1600" loading="lazy" decoding="async" alt="A man in a suit brushing his teeth, seen next to his mirror image" /></button>
+        <button type="button" class="pl-item portfolio-media-rounded" data-entry="bk" data-cap="portrait"><img src="/images/photolog/bk-13-portraet.webp" srcset="/images/photolog/bk-13-portraet-800.webp 600w, /images/photolog/bk-13-portraet.webp 1200w" sizes="(max-width: 640px) 50vw, (max-width: 860px) 50vw, 33vw" width="1200" height="1600" loading="lazy" decoding="async" alt="The same man in a dark coat stepping through a door" /></button>
+        <button type="button" class="pl-item portfolio-media-rounded" data-entry="bk" data-cap="portrait"><img src="/images/photolog/bk-14-portraet.webp" srcset="/images/photolog/bk-14-portraet-800.webp 800w, /images/photolog/bk-14-portraet.webp 1600w" sizes="(max-width: 640px) 50vw, (max-width: 860px) 50vw, 33vw" width="1600" height="1200" loading="lazy" decoding="async" alt="The same man asleep on a striped pillow, holding a tablet" /></button>
+        <button type="button" class="pl-item portfolio-media-rounded" data-entry="bk" data-cap="reproduction"><img src="/images/photolog/bk-15-reproduktion.webp" srcset="/images/photolog/bk-15-reproduktion-800.webp 800w, /images/photolog/bk-15-reproduktion.webp 1600w" sizes="(max-width: 640px) 50vw, (max-width: 860px) 50vw, 33vw" width="1600" height="1126" loading="lazy" decoding="async" alt="Black-and-white reproduction: two young women in front of an apartment building" /></button>
+        <button type="button" class="pl-item portfolio-media-rounded" data-entry="bk" data-cap="reproduction"><img src="/images/photolog/bk-16-reproduktion.webp" srcset="/images/photolog/bk-16-reproduktion-800.webp 800w, /images/photolog/bk-16-reproduktion.webp 1600w" sizes="(max-width: 640px) 50vw, (max-width: 860px) 50vw, 33vw" width="1600" height="978" loading="lazy" decoding="async" alt="Black-and-white reproduction: a woman in a fur hat close to the lens on a street" /></button>
+        <button type="button" class="pl-item portfolio-media-rounded" data-entry="bk" data-cap="reproduction"><img src="/images/photolog/bk-17-reproduktion.webp" srcset="/images/photolog/bk-17-reproduktion-800.webp 800w, /images/photolog/bk-17-reproduktion.webp 1600w" sizes="(max-width: 640px) 50vw, (max-width: 860px) 50vw, 33vw" width="1600" height="1054" loading="lazy" decoding="async" alt="Colour reproduction: a woman in a pink jacket with crossed arms in front of a dark door" /></button>
+        <button type="button" class="pl-item portfolio-media-rounded" data-entry="bk" data-cap="concept"><img src="/images/photolog/bk-18-konzept.webp" srcset="/images/photolog/bk-18-konzept-800.webp 764w, /images/photolog/bk-18-konzept.webp 1528w" sizes="(max-width: 640px) 50vw, (max-width: 860px) 50vw, 33vw" width="1528" height="1600" loading="lazy" decoding="async" alt="Typology of twenty cigarette butts from my ashtray, each photographed on the same surface" /></button>
       </div>
     </div>
 
@@ -1247,15 +1163,12 @@
     const TRANSLATIONS = {
       en: {
         "menu-about": "About",
-        "section-glance": "At a Glance",
         "nav-prev": "<< PREVIOUS",
-        "glance-lead": "A collection of single images and small series that are not projects of their own: study work, experiments and pictures I made for myself. Every entry has a date, and the newest comes first.",
+        "glance-lead": "A collection of single images and small series that are not projects of their own: study work, experiments and pictures I made for myself, newest first.",
         "elevator-title": "Digital Elevator",
         "elevator-date": "February 2026",
-        "elevator-text": "A self-portrait made in Photoshop: my silhouette as a pixelated cut-out in a wireframe lift, above a card titled Digital_Footprint.",
         "bk-title": "Bildkompetenz",
         "bk-date": "Oct 2025 – Jan 2026",
-        "bk-text": "The photography course of my first semester at Hochschule München, one assignment after another: technique, composition, portrait, reproduction and a typology. The pictures follow the order of my submission.",
         "cap-technique": "Technical intro",
         "cap-composition": "Composition",
         "cap-portrait": "Portrait",
@@ -1263,20 +1176,15 @@
         "cap-concept": "Concept: typology",
         "cap-performance": "Performance",
         "cap-political": "Political",
-        "img-prev": "Previous image",
-        "img-next": "Next image"
       },
       de: {
         "menu-about": "Über mich",
-        "section-glance": "Auf einen Blick",
         "nav-prev": "<< ZURÜCK",
-        "glance-lead": "Eine Sammlung einzelner Bilder und kleiner Serien, die kein eigenes Projekt sind: Studienarbeiten, Experimente und Bilder, die ich für mich gemacht habe. Jeder Eintrag hat ein Datum, der neueste steht oben.",
+        "glance-lead": "Eine Sammlung einzelner Bilder und kleiner Serien, die kein eigenes Projekt sind: Studienarbeiten, Experimente und Bilder, die ich für mich gemacht habe, das neueste zuerst.",
         "elevator-title": "Digital Elevator",
         "elevator-date": "Februar 2026",
-        "elevator-text": "Ein Selbstporträt aus Photoshop: meine Silhouette als verpixelter Ausschnitt in einem Aufzug aus Drahtgitter, darunter eine Karte mit dem Titel Digital_Footprint.",
         "bk-title": "Bildkompetenz",
         "bk-date": "Okt. 2025 – Jan. 2026",
-        "bk-text": "Der Fotografiekurs aus meinem ersten Semester an der Hochschule München, eine Aufgabe nach der anderen: Technik, Komposition, Porträt, Reproduktion und eine Typologie. Die Bilder folgen der Reihenfolge meiner Abgabe.",
         "cap-technique": "Technisches Intro",
         "cap-composition": "Komposition",
         "cap-portrait": "Porträt",
@@ -1284,8 +1192,6 @@
         "cap-concept": "Konzept: Typologie",
         "cap-performance": "Performance",
         "cap-political": "Politisch",
-        "img-prev": "Vorheriges Bild",
-        "img-next": "Nächstes Bild"
       }
     };
     function applyLang(lang) {
