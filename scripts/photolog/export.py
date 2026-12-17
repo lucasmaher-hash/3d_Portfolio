@@ -11,7 +11,8 @@ and prints the list the page uses (order, size, caption key).
 Bildkompetenz comes from the submitted PDF (the submission order). Left out on purpose:
 the Poor Images chapter (found film stills) and the Archive page (found archive material),
 both other people's images. The Concept typology is one slide, rebuilt as its 5x4 grid;
-the six Political wheels are one 3x2 collage.
+Performance and Political removed (Lucas, 17.12.2026). Technical intro keeps only the mirrored
+night portrait (Lucas, 17.12.2026: the long-lens/wide-angle pair and the four red taps removed).
 
 Usage: python3 scripts/photolog/export.py
 """
@@ -62,28 +63,17 @@ def grid(xrefs, cols, gap=40):
 ITEMS = [
     ("elevator", Image.open(LOG + "/26.02.06_Digital_Elevator/final.PNG").convert("RGB"), "elevator"),
     ("bk-01-technik", clip(4, (0, 181, 1191, 575), dpi=200), "technique"),
-    ("bk-02-technik", xref_image(17), "technique"),
-    ("bk-03-technik", xref_image(18), "technique"),
-    ("bk-04-technik", xref_image(23), "technique"),
-    ("bk-05-technik", xref_image(25), "technique"),
-    ("bk-06-technik", xref_image(27), "technique"),
-    ("bk-07-technik", xref_image(29), "technique"),
     ("bk-08-komposition", xref_image(35), "composition"),
     ("bk-09-komposition", xref_image(39), "composition"),
     ("bk-10-komposition", xref_image(44), "composition"),
     ("bk-11-komposition", xref_image(47), "composition"),
     ("bk-12-portraet", xref_image(53), "portrait"),
     ("bk-13-portraet", xref_image(55), "portrait"),
-    ("bk-14-portraet", xref_image(59), "portrait"),
+    ("bk-14-portraet", xref_image(59).rotate(90, expand=True), "portrait"),  # turned sideways (Lucas, 17.12.2026)
     ("bk-15-reproduktion", xref_image(85), "reproduction"),
     ("bk-16-reproduktion", xref_image(86), "reproduction"),
     ("bk-17-reproduktion", xref_image(89), "reproduction"),
     ("bk-18-konzept", typology(), "concept"),
-    ("bk-19-performance", xref_image(149), "performance"),
-    ("bk-20-performance", xref_image(152), "performance"),
-    ("bk-21-performance", xref_image(155), "performance"),
-    ("bk-22-performance", xref_image(158), "performance"),
-    ("bk-23-politisch", grid([164, 166, 168, 170, 172, 174], 3), "political"),
 ]
 
 def fit(im, long_side):
@@ -110,6 +100,17 @@ for i, c in enumerate(cells):
     sprite.paste(c, ((i % cols) * 96, (i // cols) * 96))
 sprite.save(f"{OUT}/sprite.webp", quality=78, method=6)
 
+# Hero collage sprite (Lucas, 17.12.2026: "keep this collage"): every gallery picture plus
+# the Bildkompetenz pictures taken out of the gallery, so the hero keeps all of them.
+HERO_EXTRA = [17, 18, 23, 25, 27, 29, 149, 152, 155, 158, 164, 166, 168, 170, 172, 174]
+hero_cells = cells + [ImageOps.fit(xref_image(x), (96, 96), Image.LANCZOS) for x in HERO_EXTRA]
+hrows = -(-len(hero_cells) // cols)
+hsprite = Image.new("RGB", (cols * 96, hrows * 96), (220, 220, 227))
+for i, c in enumerate(hero_cells):
+    hsprite.paste(c, ((i % cols) * 96, (i // cols) * 96))
+hsprite.save(f"{OUT}/collage.webp", quality=78, method=6)
+print("hero cells", len(hero_cells), file=__import__("sys").stderr)
+
 # Homepage tile: the collage as a 3:2 still, same rules as the hero (no cell next to its
 # own image on the left or above). Transparent gaps, so the page surface shows between cubes.
 def collage(cols, rows, cell, gap, seed=7):
@@ -124,11 +125,11 @@ def collage(cols, rows, cell, gap, seed=7):
         row = []
         for c in range(cols):
             bad = {row[c - 1] if c else -1, grid[r - 1][c] if r else -1}
-            k = rnd.randrange(len(cells))
+            k = rnd.randrange(len(hero_cells))
             while k in bad:
-                k = rnd.randrange(len(cells))
+                k = rnd.randrange(len(hero_cells))
             row.append(k)
-            out.paste(cells[k].resize((cell, cell), Image.LANCZOS), (gap + c * (cell + gap), gap + r * (cell + gap)), mask)
+            out.paste(hero_cells[k].resize((cell, cell), Image.LANCZOS), (gap + c * (cell + gap), gap + r * (cell + gap)), mask)
         grid.append(row)
     return out
 

@@ -17,7 +17,10 @@
   // ── Hero collage ──────────────────────────────────────────────
   var hero = document.querySelector('.pl-hero');
   var canvas = hero && hero.querySelector('.pl-collage');
-  var count = document.querySelectorAll('.pl-slide[data-sprite]').length || 1;
+  // The hero draws from its own sprite: every gallery picture plus the ones taken out of the
+  // galleries (Lucas, 17.12.2026). Its cell count is the canvas's data-count.
+  var HERO_SPRITE = '/images/photolog/collage.webp';
+  var count = (canvas && +canvas.dataset.count) || document.querySelectorAll('.pl-slide[data-sprite]').length || 1;
   var sprite = new Image();
   var lastW = 0;
 
@@ -86,7 +89,7 @@
   if (hero && canvas) {
     layoutHero();   // reserve the snapped height before the sprite arrives
     sprite.onload = drawHero;
-    sprite.src = SPRITE;
+    sprite.src = HERO_SPRITE;
     if (window.ResizeObserver) {
       new ResizeObserver(function () {
         var w = hero.clientWidth;
