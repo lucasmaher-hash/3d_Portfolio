@@ -262,6 +262,10 @@
        screenshot has its own round corners, and 18px would cut only the outer ones. */
     .project-tile.portfolio-media-rounded.nd-tile,
     .project-tile.portfolio-media-rounded.nd-tile > img { aspect-ratio: 1872 / 1304; border-radius: 0 !important; }
+    /* Photolog: the mini-cube collage of the page's hero as a still. Each cube has its own
+       corners and the gaps are transparent, so the tile gets no frame radius (Lucas, 17.12.2026). */
+    .project-tile.portfolio-media-rounded.pl-tile,
+    .project-tile.portfolio-media-rounded.pl-tile > img { aspect-ratio: 1626 / 1086; border-radius: 0 !important; }
     .project-tile.unify-video-tile {
       position: relative;
       aspect-ratio: 3 / 2;
@@ -1438,6 +1442,29 @@
       </div>
     </div>
 
+    <div class="project-section" data-project="photolog" style="align-items: stretch;">
+      <!-- Position 10 in the full version: text left, tile right. -->
+      <div class="project-content">
+        <div class="project-title-block">
+          <p class="project-label" style="font-family: 'Roboto Flex UI', 'Roboto Flex', sans-serif; font-size-adjust: 0.4; font-size: 20px;" data-i18n="label-project-10">Project 10</p>
+          <h2 class="project-title">Photolog</h2>
+        </div>
+        <div class="project-tags">
+          <div class="tag">2025–2026</div>
+          <div class="tag" data-i18n="tag-photography">Photography</div>
+          <div class="tag">Photoshop</div>
+        </div>
+        <a href="/photolog.html" class="btn-view-work" data-i18n="btn-view-work" style="margin-top: auto; align-self: flex-start;">View Work</a>
+      </div>
+      <a href="/photolog.html" class="portfolio-media-width" style="display:block;">
+        <div class="project-tile pl-tile portfolio-media-rounded" style="box-shadow: none; overflow: hidden; cursor: pointer;">
+          <img src="/images/photolog/tile.webp" width="1626" height="1086" loading="lazy" decoding="async"
+               alt="Collage of small square crops of every image in the Photolog"
+               style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+        </div>
+      </a>
+    </div>
+
     <script>window.PORTFOLIO && PORTFOLIO.layoutHomepage();</script>
 
     <!-- Footer -->
@@ -1523,7 +1550,7 @@
         'menu-about': 'About',
         'label-project-01': 'Project 01', 'label-project-02': 'Project 02',
         'label-project-03': 'Project 03', 'label-project-04': 'Project 04',
-        'label-project-05': 'Project 05', 'label-project-06': 'Project 06', 'label-project-07': 'Project 07', 'label-project-08': 'Project 08', 'label-project-09': 'Project 09',
+        'label-project-05': 'Project 05', 'label-project-06': 'Project 06', 'label-project-07': 'Project 07', 'label-project-08': 'Project 08', 'label-project-09': 'Project 09', 'label-project-10': 'Project 10', 'tag-photography': 'Photography',
         'tag-industrial': 'Industrial', 'tag-fabrication': 'Fabrication',
         'tag-lighting': 'Lighting', 'tag-texturing': 'Texturing',
         'footer-top': 'top',
@@ -1539,7 +1566,7 @@
         'menu-about': 'Über mich',
         'label-project-01': 'Projekt 01', 'label-project-02': 'Projekt 02',
         'label-project-03': 'Projekt 03', 'label-project-04': 'Projekt 04',
-        'label-project-05': 'Projekt 05', 'label-project-06': 'Projekt 06', 'label-project-07': 'Projekt 07', 'label-project-08': 'Projekt 08', 'label-project-09': 'Projekt 09',
+        'label-project-05': 'Projekt 05', 'label-project-06': 'Projekt 06', 'label-project-07': 'Projekt 07', 'label-project-08': 'Projekt 08', 'label-project-09': 'Projekt 09', 'label-project-10': 'Projekt 10', 'tag-photography': 'Fotografie',
         'tag-industrial': 'Industrie', 'tag-fabrication': 'Fertigung',
         'tag-lighting': 'Beleuchtung', 'tag-texturing': 'Texturierung',
         'footer-top': 'hoch',

@@ -20,6 +20,7 @@
     { id: 'cybercoffee', title: 'Cybercoffee', url: '/cybercoffee.html', public: false },
     { id: 'tausend-taschen', title: 'Tausend Taschen', url: '/tausend-taschen.html', public: false },
     { id: 'newton-dynamics', title: 'Newton Dynamics', url: '/newton-dynamics.html', public: false },
+    { id: 'photolog', title: 'Photolog', url: '/photolog.html', public: false },
   ];
   var KEY = 'portfolioAll';
   var ALLE = /[?&]alle(=|&|$)/;
