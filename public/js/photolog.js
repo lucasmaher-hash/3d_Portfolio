@@ -122,7 +122,7 @@
       var ratio = (+img.getAttribute('height') || 1) / (+img.getAttribute('width') || 1);
       var k = heights.indexOf(Math.min.apply(null, heights));
       colEls[k].appendChild(it);
-      heights[k] += ratio + 0.05;   // + the gap, in column widths
+      heights[k] += ratio + 0.025;   // + the gap, in column widths
     });
     grid.textContent = '';
     colEls.forEach(function (c) { grid.appendChild(c); });
