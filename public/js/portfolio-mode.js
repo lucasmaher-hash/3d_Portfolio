@@ -20,7 +20,8 @@
     { id: 'cybercoffee', title: 'Cybercoffee', url: '/cybercoffee.html', public: false },
     { id: 'tausend-taschen', title: 'Tausend Taschen', url: '/tausend-taschen.html', public: false },
     { id: 'newton-dynamics', title: 'Newton Dynamics', url: '/newton-dynamics.html', public: false },
-    { id: 'photolog', title: 'Photolog', url: '/photolog.html', public: false },
+    // off: in neither version (Lucas, 20.12.2026). Page, row and code stay; delete the flag to bring it back.
+    { id: 'photolog', title: 'Photolog', url: '/photolog.html', public: false, off: true },
   ];
   var KEY = 'portfolioAll';
   var ALLE = /[?&]alle(=|&|$)/;
@@ -43,11 +44,11 @@
   };
 
   function applyMode() {
-    shown = PROJECTS.filter(function (p) { return all || p.public; });
+    shown = PROJECTS.filter(function (p) { return !p.off && (all || p.public); });
     api.all = all;
     api.projects = shown;
     document.documentElement.classList.toggle('all-projects', all);
-    hideStyle.textContent = PROJECTS.filter(function (p) { return !all && !p.public; })
+    hideStyle.textContent = PROJECTS.filter(function (p) { return shown.indexOf(p) < 0; })
       .map(function (p) { return '[data-project="' + p.id + '"]{display:none!important}'; }).join('');
   }
   applyMode();
