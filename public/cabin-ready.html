@@ -2988,12 +2988,12 @@
       }
     }
     /* sketch collage (Lucas 21.12.): six scanned pages, original paper, small, overlapping */
-    .cr-sketches { position: relative; width: min(100%, 900px); margin-inline: auto; aspect-ratio: 16 / 9.4; }
-    .cr-sk { position: absolute; width: 31%; transform: rotate(var(--r, 0deg)); }
-    .cr-sk img { display: block; width: 100%; height: auto; border-radius: var(--portfolio-frame-radius, 18px); box-shadow: 0 2px 4px rgba(40, 50, 70, 0.12), 0 10px 24px rgba(40, 50, 70, 0.16); }
+    .cr-sketches { position: relative; width: min(100%, 900px); margin-inline: auto; aspect-ratio: var(--ar, 16 / 9.4); }
+    .cr-sk { position: absolute; width: var(--w, 31%); transform: rotate(var(--r, 0deg)); }
+    .cr-sk img { display: block; width: 100%; height: auto; box-shadow: 0 2px 4px rgba(40, 50, 70, 0.12), 0 10px 24px rgba(40, 50, 70, 0.16); }
     @media (max-width: 640px) {
-      .cr-sketches { aspect-ratio: 4 / 4.6; }
-      .cr-sk { width: 52%; }
+      .cr-sketches { aspect-ratio: var(--mar, 4 / 4.6); }
+      .cr-sk { width: var(--mw, 52%); }
       .cr-sk img { box-shadow: 0 1px 3px rgba(40, 50, 70, 0.12), 0 6px 14px rgba(40, 50, 70, 0.16); }
     }
     .cr-sk { left: var(--l); top: var(--t); }
@@ -3575,7 +3575,7 @@
 
       <!-- sketch collage (Lucas 21.12.): six scanned pages from "Gescanntes Dokument 7", paper as scanned -->
       <div class="cr-block">
-        <div class="cr-sketches" role="group" aria-label="Hand sketches from the design process" data-i18n-aria="cr-sk-group">
+        <div class="cr-sketches" data-arrange="cr-sketches" role="group" aria-label="Hand sketches from the design process" data-i18n-aria="cr-sk-group">
           <div class="cr-sk" style="--l:2%;--t:6%;--r:-3deg;--ml:0%;--mt:1%;--mr:-3deg;z-index:1"><img src="/images/cabin-ready/cr-sketch-01.webp?v=2" width="1300" height="895" loading="lazy" decoding="async" alt="Hand sketch of the first flow: pick the running aircraft, tap seats, order covers" data-i18n-alt="cr-sk-1-alt" /></div>
           <div class="cr-sk" style="--l:34%;--t:0%;--r:2deg;--ml:47%;--mt:6%;--mr:3deg;z-index:2"><img src="/images/cabin-ready/cr-sketch-02.webp?v=2" width="1300" height="870" loading="lazy" decoding="async" alt="Hand sketch of a personal and team toggle with plane selection in settings" data-i18n-alt="cr-sk-2-alt" /></div>
           <div class="cr-sk" style="--l:66%;--t:7%;--r:-1.5deg;--ml:3%;--mt:30%;--mr:2deg;z-index:3"><img src="/images/cabin-ready/cr-sketch-03.webp?v=2" width="1300" height="883" loading="lazy" decoding="async" alt="Hand sketch of the seat detail with a 3D seat and an order button" data-i18n-alt="cr-sk-3-alt" /></div>
@@ -4622,5 +4622,6 @@
     })();
   </script>
 <script src="/js/dot-lines.js"></script>
+<script src="/js/arrange.js" defer></script>
 </body>
 </html>
