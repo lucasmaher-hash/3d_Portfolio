@@ -2987,6 +2987,17 @@
         color: var(--text-secondary);
       }
     }
+    /* sketch collage (Lucas 21.12.): six scanned pages, original paper, small, overlapping */
+    .cr-sketches { position: relative; width: min(100%, 900px); margin-inline: auto; aspect-ratio: 16 / 9.4; }
+    .cr-sk { position: absolute; width: 31%; transform: rotate(var(--r, 0deg)); }
+    .cr-sk img { display: block; width: 100%; height: auto; border-radius: var(--portfolio-frame-radius, 18px); box-shadow: 0 2px 4px rgba(40, 50, 70, 0.12), 0 10px 24px rgba(40, 50, 70, 0.16); }
+    @media (max-width: 640px) {
+      .cr-sketches { aspect-ratio: 4 / 4.6; }
+      .cr-sk { width: 52%; }
+      .cr-sk img { box-shadow: 0 1px 3px rgba(40, 50, 70, 0.12), 0 6px 14px rgba(40, 50, 70, 0.16); }
+    }
+    .cr-sk { left: var(--l); top: var(--t); }
+    @media (max-width: 640px) { .cr-sk { left: var(--ml); top: var(--mt); --r: var(--mr); } }
     /* process before/after (13.12., Lucas: square cards like sketch 5, short text) */
     .cr-proc { --pc: 156px; display: grid; grid-template-columns: repeat(2, var(--pc)); justify-content: center; column-gap: 170px; row-gap: 44px; padding: clamp(24px, 3.4vw, 44px) 20px; border-radius: 24px; background: var(--accent-orange); margin-top: clamp(28px, 3.4vw, 44px); align-items: start; }
     .cr-proc-col { display: flex; flex-direction: column; align-items: center; gap: 14px; min-width: 0; }
@@ -3562,6 +3573,18 @@
       <div class="dot-divider"></div>
       <p class="editorial-copy cr-eval-intro" data-i18n="cr-proto-intro">We started the app design by sketching several iterations and user flows on paper. Once the core flow was set, I moved into Claude Code and built a web prototype on a small PocketBase server so multiple phones could share one live session per aircraft. Every order appears across all connected devices right away, pulling cover part numbers directly from a seat table for the A350 and A380.</p>
 
+      <!-- sketch collage (Lucas 21.12.): six scanned pages from "Gescanntes Dokument 7", paper as scanned -->
+      <div class="cr-block">
+        <div class="cr-sketches" role="group" aria-label="Hand sketches from the design process" data-i18n-aria="cr-sk-group">
+          <div class="cr-sk" style="--l:2%;--t:6%;--r:-3deg;--ml:0%;--mt:1%;--mr:-3deg;z-index:1"><img src="/images/cabin-ready/cr-sketch-01.webp?v=2" width="1300" height="895" loading="lazy" decoding="async" alt="Hand sketch of the first flow: pick the running aircraft, tap seats, order covers" data-i18n-alt="cr-sk-1-alt" /></div>
+          <div class="cr-sk" style="--l:34%;--t:0%;--r:2deg;--ml:47%;--mt:6%;--mr:3deg;z-index:2"><img src="/images/cabin-ready/cr-sketch-02.webp?v=2" width="1300" height="870" loading="lazy" decoding="async" alt="Hand sketch of a personal and team toggle with plane selection in settings" data-i18n-alt="cr-sk-2-alt" /></div>
+          <div class="cr-sk" style="--l:66%;--t:7%;--r:-1.5deg;--ml:3%;--mt:30%;--mr:2deg;z-index:3"><img src="/images/cabin-ready/cr-sketch-03.webp?v=2" width="1300" height="883" loading="lazy" decoding="async" alt="Hand sketch of the seat detail with a 3D seat and an order button" data-i18n-alt="cr-sk-3-alt" /></div>
+          <div class="cr-sk" style="--l:5%;--t:47%;--r:2.5deg;--ml:46%;--mt:37%;--mr:-2.5deg;z-index:4"><img src="/images/cabin-ready/cr-sketch-04.webp?v=2" width="1300" height="875" loading="lazy" decoding="async" alt="Handwritten notes on the analysis after testing and open questions" data-i18n-alt="cr-sk-4-alt" /></div>
+          <div class="cr-sk" style="--l:37%;--t:52%;--r:-2deg;--ml:1%;--mt:62%;--mr:-1.5deg;z-index:5"><img src="/images/cabin-ready/cr-sketch-05.webp?v=2" width="1300" height="887" loading="lazy" decoding="async" alt="Hand sketch of feedback notes with screens for names, online status and closing a session" data-i18n-alt="cr-sk-5-alt" /></div>
+          <div class="cr-sk" style="--l:68%;--t:45%;--r:3deg;--ml:47%;--mt:68%;--mr:2.5deg;z-index:6"><img src="/images/cabin-ready/cr-sketch-06.webp?v=2" width="1300" height="884" loading="lazy" decoding="async" alt="Handwritten list of changes after the MVP" data-i18n-alt="cr-sk-6-alt" /></div>
+        </div>
+      </div>
+
       <!-- design decisions (Lucas 13.12., after junhyungpark.com/hanwha): heading, visuals, takeaway -->
       <div class="cr-block cr-dec-head">
         <h3 class="editorial-head" data-i18n="cr-dec-title">Design decisions</h3>
@@ -4027,6 +4050,13 @@
         "cr-test-img-alt": "A team member pulls a worn seat cover off a seat back in an A350 cabin and reads the label.",
         "cr-sec-proto": "The prototype",
         "cr-proto-intro": "We started the app design by sketching several iterations and user flows on paper. Once the core flow was set, I moved into Claude Code and built a web prototype on a small PocketBase server so multiple phones could share one live session per aircraft. Every order appears across all connected devices right away, pulling cover part numbers directly from a seat table for the A350 and A380.",
+        "cr-sk-group": "Hand sketches from the design process",
+        "cr-sk-1-alt": "Hand sketch of the first flow: pick the running aircraft, tap seats, order covers",
+        "cr-sk-2-alt": "Hand sketch of a personal and team toggle with plane selection in settings",
+        "cr-sk-3-alt": "Hand sketch of the seat detail with a 3D seat and an order button",
+        "cr-sk-4-alt": "Handwritten notes on the analysis after testing and open questions",
+        "cr-sk-5-alt": "Hand sketch of feedback notes with screens for names, online status and closing a session",
+        "cr-sk-6-alt": "Handwritten list of changes after the MVP",
         "cr-wf-scroll": "Four tabs, from Aircraft to Session.",
         "cr-sec-eval": "Test and evaluation",
         "cr-test-title": "Tried on the aircraft",
@@ -4176,6 +4206,13 @@
         "cr-test-img-alt": "Ein Teammitglied zieht in einer A350-Kabine einen abgenutzten Sitzbezug von der Rückenlehne und liest das Etikett.",
         "cr-sec-proto": "Der Prototyp",
         "cr-proto-intro": "Wir haben auf Papier mehrere Iterationen und User Flows skizziert. Als der Kernablauf stand, habe ich in Claude Code einen Web-Prototyp auf einem kleinen PocketBase-Server gebaut, damit mehrere Handys eine Live-Sitzung pro Flugzeug teilen. Jede Bestellung erscheint sofort auf allen verbundenen Geräten, die Teilenummern kommen direkt aus einer Sitztabelle für A350 und A380.",
+        "cr-sk-group": "Handskizzen aus dem Designprozess",
+        "cr-sk-1-alt": "Handskizze des ersten Ablaufs: laufendes Flugzeug wählen, Sitze antippen, Bezüge bestellen",
+        "cr-sk-2-alt": "Handskizze eines Umschalters Persönlich und Team mit Flugzeugwahl in den Einstellungen",
+        "cr-sk-3-alt": "Handskizze der Sitzansicht mit 3D-Sitz und Bestell-Button",
+        "cr-sk-4-alt": "Handschriftliche Notizen zur Analyse nach den Tests und offene Fragen",
+        "cr-sk-5-alt": "Handskizze mit Feedback-Notizen und Screens für Namen, Online-Status und Sitzung abschließen",
+        "cr-sk-6-alt": "Handschriftliche Liste der Änderungen nach dem MVP",
         "cr-wf-scroll": "Vier Tabs, von Flugzeug bis Sitzung.",
         "cr-sec-eval": "Test und Auswertung",
         "cr-test-title": "Am Flugzeug ausprobiert",
