@@ -92,8 +92,6 @@
     layoutHomepage();
     window.scrollTo(0, window.scrollY + footer.getBoundingClientRect().top - before);
     requestAnimationFrame(function () { root.style.overflowAnchor = ''; });
-    // The nav icon (/js/full-mode-icon.js, inside the nav frame) listens for this.
-    window.dispatchEvent(new Event('portfolio-mode'));
     // The page got taller or shorter: scroll dots and the nav light re-measure on resize.
     window.dispatchEvent(new Event('resize'));
   }

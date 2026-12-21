@@ -252,8 +252,8 @@
       transition: transform 260ms var(--ease), box-shadow 260ms var(--ease);
     }
 
-    /* Morphing SVG icon (2026-12-14, Lucas): replaces logo-lm.png. Inherits the
-       page accent colour (--logo-color / --logo-hover) via currentColor. */
+    /* House icon, the only nav icon (Lucas, 2026-12-22). Takes the page accent
+       colour (--logo-color / --logo-hover) via currentColor. */
     .logo-mark {
       width: 28px;
       height: 28px;
@@ -552,7 +552,7 @@
 
       <!-- Left: lang toggle + logo -->
       <div class="nav-left">
-        <a href="#" class="logo" aria-label="Lucas Maher home" id="logo-btn"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path id="logo-morph-path" d="M16 5.2a10.8 10.8 0 1 1 0 21.6a10.8 10.8 0 1 1 0-21.6Z" /></svg></a>
+        <a href="#" class="logo" aria-label="Lucas Maher home" id="logo-btn"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.00 5.40C18.62 7.33 21.25 9.25 23.87 11.18C24.76 11.83 25.40 13.10 25.40 14.20C25.40 15.90 25.40 17.60 25.40 19.30C25.40 20.90 25.40 22.50 25.40 24.10C25.40 25.15 24.55 26.00 23.50 26.00C21.00 26.00 18.50 26.00 16.00 26.00C13.50 26.00 11.00 26.00 8.50 26.00C7.45 26.00 6.60 25.15 6.60 24.10C6.60 22.50 6.60 20.90 6.60 19.30C6.60 17.60 6.60 15.90 6.60 14.20C6.60 13.10 7.24 11.83 8.13 11.18C10.75 9.25 13.38 7.33 16.00 5.40Z"/></svg></a>
         <!-- Deliberately still "de / en", NOT the "Deutsch / English" used in the mobile
              menu: .lang-toggle is hidden below 640px (see the @media block above), so this
              is the DESKTOP control and the bar's width budget is tight here — it has been
@@ -588,7 +588,7 @@
     </div>
   </header>
 
-  <script defer src="/js/nav-logo.js?v=4"></script>
+  <script defer src="/js/nav-logo.js?v=5"></script>
   <script>
     // Which kind of page is hosting this nav: every 2D page is listed here, the
     // 3D scene (index.html, at "/") is not. The one place to add a new 2D page.
@@ -989,7 +989,6 @@
       setTimeout(recollect, 2000);   // late content (lazy media, scripted sections)
     })();
   </script>
-  <script defer src="/js/full-mode-icon.js?v=1"></script>
 </body>
 
 </html>
