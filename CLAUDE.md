@@ -58,6 +58,10 @@ Lucas asked many times: a dot in a dotted line is either fully drawn or not draw
 
 For every project page. A visual's text section sits above it or below it, never both, unless Lucas says otherwise (a paragraph left under a block's last visual moves up). A page hero is never a flat band: use the shape of the other pages (`1920 / 1276` desktop, `1080 / 1530` phones, as to.morrow and Unify), also for a logo or still. Terminal commands and code sit in a box with the facts panel's recessed frame; the copy control is the copy icon alone (the Adaska app's), no fill, slightly darker on hover, a check after copying. Also in the `case-study` skill.
 
+## Spacing on project pages (Lucas, 24.12.2026, third time) — measure it
+
+Too little air between sections keeps coming back (5.10., 12.12., 24.12.) because pages were built from CSS values and never measured. Judge the visible gap. Minima at 1440 / 1280 / 390: before a chapter 340 / 320 / 190 px, before a sub-section 180 / 170 / 100 px. A new or changed case-study page is only done when `~/.claude/skills/case-study/scripts/check-spacing.mjs <url>` prints `spacing ok`. Older spacing numbers in this file are history; live pages keep theirs unless Lucas asks.
+
 ## One divider between sections, never two (Lucas, 2026-12-16)
 
 A line between two sections belongs to exactly ONE of them. If a section has `border-bottom` and the next one `border-top` (typically the last section and `.project-nav`), the two 1px lines stack into one thick line (Lucas: "this happens real often", seen on tausend-taschen.html). It kept coming back because new pages are copied from older ones whose last section switched its line off with an inline `border-bottom: none`. Now handled centrally: `/theme/content-ink.css` removes the border-bottom of whatever sits directly above `.project-nav` (before first paint), and `/js/page-chrome.js` checks every pair of `.page-wrapper` children at load, removes the upper line when two meet, and logs `page-chrome: stacked divider removed` in the console. If that warning appears, fix the markup too. Do not add a second line to a section boundary that already has one.
