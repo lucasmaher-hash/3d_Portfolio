@@ -58,9 +58,9 @@ Lucas asked many times: a dot in a dotted line is either fully drawn or not draw
 
 For every project page. A visual's text section sits above it or below it, never both, unless Lucas says otherwise (a paragraph left under a block's last visual moves up). A page hero is never a flat band: use the shape of the other pages (`1920 / 1276` desktop, `1080 / 1530` phones, as to.morrow and Unify), also for a logo or still. Terminal commands and code sit in a box with the facts panel's recessed frame; the copy control is the copy icon alone (the Adaska app's), no fill, slightly darker on hover, a check after copying. Also in the `case-study` skill.
 
-## Spacing on project pages (Lucas, 24.12.2026, third time) — measure it
+## Spacing on project pages = Cabin Ready (Lucas, 24.12.2026) — measure it
 
-Too little air between sections keeps coming back (5.10., 12.12., 24.12.) because pages were built from CSS values and never measured. Judge the visible gap. Minima at 1440 / 1280 / 390: before a chapter 340 / 320 / 190 px, before a sub-section 180 / 170 / 100 px. A new or changed case-study page is only done when `~/.claude/skills/case-study/scripts/check-spacing.mjs <url>` prints `spacing ok`. Older spacing numbers in this file are history; live pages keep theirs unless Lucas asks.
+New project pages take the rhythm of `cabin-ready.html`: chapter padding `clamp(64px, 8vw, 112px)`, sub-section margin `clamp(48px, 6.6vw, 96px)`, text to its visual 20 to 36 px. Too tight and too loose are both wrong (a pass with 340 px before chapters was "way too much"). Judge the visible gap at 1440 / 1280 / 390: before a chapter 165-275 / 155-255 / 95-160 px, before a sub-section 88-150 / 86-140 / 55-95 px. A new or changed case-study page is only done when `~/.claude/skills/case-study/scripts/check-spacing.mjs <url>` prints `spacing ok`. Older spacing numbers in this file are history; live pages keep theirs unless Lucas asks.
 
 ## One divider between sections, never two (Lucas, 2026-12-16)
 
