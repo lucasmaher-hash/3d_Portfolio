@@ -170,6 +170,18 @@
     .hero-title a:focus-visible { outline: 2px solid var(--accent-orange); outline-offset: 8px; }
     @media (hover: none) { .hero-title a:hover { transform: none; } }
     @media (prefers-reduced-motion: reduce) { .hero-title a { transition: none; } }
+    /* Open arrow on hover, drawn to the name's own measures (faux-bold OCR-A:
+       cap height .687em, stem .112em, round ends). Absolute, so the name stays centred. */
+    .hero-title a { position: relative; }
+    .hero-title-open {
+      position: absolute; left: 100%; top: .212em;
+      width: .687em; height: .687em; padding-left: .24em; box-sizing: content-box;
+      fill: none; stroke: currentColor; stroke-width: 112; stroke-linecap: round; stroke-linejoin: round;
+      opacity: 0; transition: opacity 150ms ease;
+    }
+    .hero-title a:hover .hero-title-open, .hero-title a:focus-visible .hero-title-open { opacity: 1; }
+    @media (hover: none) { .hero-title-open { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .hero-title-open { transition: none; } }
 
     /* The to.morrow tile is the promo loop (2026-10-04) — the 16:9 cut of the
        to-morrow.html hero (that page uses a taller cut) — flat, with the
@@ -1167,7 +1179,7 @@
     <div class="hero-section">
       <iframe class="hero-blob" src="/blob_morph_bouncy.html" allowtransparency="true" scrolling="no" aria-hidden="true"></iframe>
       <div class="hero-title-block">
-        <h1 class="hero-title"><a href="/about.html">Lucas Maher</a></h1>
+        <h1 class="hero-title"><a href="/about.html">Lucas Maher<svg class="hero-title-open" viewBox="0 0 687 687" aria-hidden="true"><path d="M56 631 631 56M190 56H631V497"/></svg></a></h1>
       </div>
       <p class="hero-subtitle">Digital Product Designer</p>
     </div>
