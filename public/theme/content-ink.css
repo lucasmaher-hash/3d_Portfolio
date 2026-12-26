@@ -48,3 +48,6 @@ video:not([controls])::-webkit-media-controls-start-playback-button {
 video:not([controls])::-webkit-media-controls {
   display: none !important;
 }
+
+/* Prev/next without numbers: the right slot keeps its label on the right. */
+.project-nav-item + .project-nav-item .project-nav-top { justify-content: flex-end; }

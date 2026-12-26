@@ -7,7 +7,7 @@
 // reload, and the footer stays where it is on screen (Lucas: no jump either way).
 //
 // This list is the one place that decides which projects are public. The homepage
-// marks each row with data-project="<id>"; project pages renumber their prev/next
+// marks each row with data-project="<id>"; project pages re-point their prev/next
 // from this order. Load it synchronously in <head>, so hidden rows never paint.
 (function () {
   var PROJECTS = [
@@ -35,7 +35,6 @@
   var shown = [];
   var hideStyle = document.createElement('style');
   document.head.appendChild(hideStyle);
-  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
 
   var api = window.PORTFOLIO = {
     // Every project page, hidden ones too: the nav iframe reads it to know it sits on a 2D page.
@@ -53,24 +52,15 @@
   }
   applyMode();
 
-  // Homepage: number the rows in the current version and keep the sides
-  // alternating. Rows are authored for the public order, so the public version
+  // Homepage: keep the sides alternating in the current version. Rows are authored for the public order, so the public version
   // changes nothing. Call it right after the last row, before the page's applyLang().
   function layoutHomepage() {
-    var lang = 'en';
-    try { lang = localStorage.getItem('lang') || 'de'; } catch (e) {}
-    var word = lang === 'de' ? 'Projekt ' : 'Project ';
     var rows = document.querySelectorAll('.project-section[data-project]');
     var publicPos = 0;
     shown.forEach(function (p, i) {
       var row = null;
       for (var r = 0; r < rows.length; r++) if (rows[r].dataset.project === p.id) row = rows[r];
       if (!row) return;
-      var label = row.querySelector('.project-label');
-      if (label && label.getAttribute('data-i18n') !== 'label-project-' + pad(i + 1)) {
-        label.setAttribute('data-i18n', 'label-project-' + pad(i + 1));
-        label.textContent = word + pad(i + 1);
-      }
       // Flip the rows whose position changed parity because a hidden project now sits above them.
       if (p.public) { row.toggleAttribute('data-flip', publicPos % 2 !== i % 2); publicPos++; }
     });
@@ -107,7 +97,7 @@
     var isShown = function (p) { return shown.indexOf(p) >= 0; };
     if (isShown(PROJECTS[at]) && !all) return;
     // A page outside this version (Cybercoffee opened by its own link in the public
-    // version) links the nearest shown projects, numbered as on the homepage.
+    // version) links the nearest shown projects.
     var neighbours = [PROJECTS.slice(0, at).filter(isShown).pop(), PROJECTS.slice(at + 1).filter(isShown)[0]];
     var items = document.querySelectorAll('.project-nav > .project-nav-item');
     neighbours.forEach(function (p, side) {
@@ -119,18 +109,15 @@
         if (item.children.length) return;
         var de = (function () { try { return localStorage.getItem('lang') !== 'en'; } catch (e) { return true; } })();
         var label = '<span class="project-nav-label" data-i18n="' + (side ? 'nav-next">' + (de ? 'WEITER &gt;&gt;' : 'NEXT &gt;&gt;') : 'nav-prev">' + (de ? '&lt;&lt; ZURÜCK' : '&lt;&lt; PREVIOUS')) + '</span>';
-        var num = '<span class="project-nav-number"></span>';
         var link = document.createElement('a');
         link.className = 'project-nav-item';
         if (side) link.style.textAlign = 'right';
-        link.innerHTML = '<div class="project-nav-item-inner"><div class="project-nav-top">' + (side ? label + num : num + label) +
+        link.innerHTML = '<div class="project-nav-item-inner"><div class="project-nav-top">' + label +
           '</div><span class="project-nav-title"></span></div>';
         item.replaceWith(link);
         item = link;
       }
       item.setAttribute('href', p.url);
-      var number = item.querySelector('.project-nav-number');
-      if (number) number.textContent = pad(shown.indexOf(p) + 1);
       var title = item.querySelector('.project-nav-title');
       if (title && title.textContent.trim() !== p.title) {
         title.removeAttribute('data-i18n');

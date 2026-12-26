@@ -4402,3 +4402,7 @@ The six scanned sketch pages (`cr-sketch-01..06.webp`, original paper tone, neve
 **Paper tint (Lucas, 2026-12-21):** the scans stay untouched; a `.cr-sk::after` overlay `#f7f2ea` (was `#e5d4b9`, 70% weaker on Lucas's request) with `mix-blend-mode: multiply` makes the paper beige/brown (the rotated `.cr-sk` isolates the blend, so only its own image is tinted). Remove that one rule for the original tone.
 **Stacking (2026-12-21):** `.cr-sketches` has `isolation: isolate`, so the items' inline z-index (28–37) stays inside the collage. Without it they beat the nav iframe (`#top-bar`, z-index 10 on project pages) and the sketches drew over the nav bar. Any new group with z-indexed items needs the same.
 **Applied 2026-12-21:** Lucas's desktop layout (`--ar: 900 / 498` inline on the container), then the whole panel shrunk 20% (`width: min(80%, 720px)`, phones `80%`); every item value is a percentage, so scaling the container scales the collage. Phone positions are still the first draft (no phone save yet). Standing rule (Lucas): whenever he wants to rearrange something, use this mode, not Figma or screenshots.
+
+## No project numbers (Lucas, 2026-12-26)
+
+No "Project 0X" label on the homepage rows and no number in the prev/next bar. Do not add either to a new page or row. Older notes mentioning them are history.

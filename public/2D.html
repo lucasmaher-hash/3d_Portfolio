@@ -359,14 +359,6 @@
       gap: 16px;
     }
 
-    .project-label {
-      font-family: 'OCR-A-BT', monospace; font-size-adjust: none;
-      font-size: 40px;
-      line-height: 1;
-      color: var(--text-secondary);
-      text-transform: uppercase;
-    }
-
     .project-title {
       font-family: 'OCR-A-BT', monospace; font-size-adjust: none;
       font-size: clamp(22px, 3.8vw, 64px);
@@ -456,7 +448,6 @@
 
       /* Scale down project info text */
       .project-title { font-size: clamp(19px, 3.2vw, 52px); }
-      .project-label { font-size: clamp(14px, 1.6vw, 18px) !important; }
       .tag { font-size: clamp(11px, 1.3vw, 15px); padding: clamp(3px, 0.45vw, 5px) clamp(7px, 1vw, 11px); }
       .btn-view-work { font-size: clamp(14px, 1.5vw, 18px); padding: clamp(9px, 1.1vw, 15px) clamp(20px, 3vw, 40px); }
     }
@@ -549,13 +540,6 @@
       .tag { flex: 1; text-align: center; font-size: 14px; padding: 6px 4px; }
       .project-title { font-size: 29px; }
 
-      /* No "Project 01" kicker on mobile — the numbering is redundant next to the
-         title once the section is a single stacked column. Hidden rather than
-         deleted from the markup so desktop keeps it, and so the data-i18n keys
-         (label-project-01..07) stay wired for both languages.
-         display is safe to set here: the element's inline style only pins
-         font-family and font-size, so there is nothing to fight. */
-      .project-label { display: none; }
 
     }
 
@@ -1200,7 +1184,6 @@
       </a>
       <div class="project-content">
         <div class="project-title-block">
-          <p class="project-label" style="font-family: 'Roboto Flex UI', 'Roboto Flex', sans-serif; font-size-adjust: 0.4; font-size: 20px;" data-i18n="label-project-01">Project 01</p>
           <h2 class="project-title">Cabin Ready</h2>
         </div>
         <div class="project-tags">
@@ -1216,7 +1199,6 @@
     <div class="project-section" data-project="unify" style="align-items: stretch;">
       <div class="project-content">
         <div class="project-title-block">
-          <p class="project-label" style="font-family: 'Roboto Flex UI', 'Roboto Flex', sans-serif; font-size-adjust: 0.4; font-size: 20px;" data-i18n="label-project-02">Project 02</p>
           <h2 class="project-title">Unify</h2>
         </div>
         <div class="project-tags">
@@ -1253,7 +1235,6 @@
       </a>
       <div class="project-content">
         <div class="project-title-block">
-          <p class="project-label" style="font-family: 'Roboto Flex UI', 'Roboto Flex', sans-serif; font-size-adjust: 0.4; font-size: 20px;" data-i18n="label-project-03">Project 03</p>
           <h2 class="project-title">to.morrow</h2>
         </div>
         <div class="project-tags">
@@ -1269,7 +1250,6 @@
     <div class="project-section" data-project="virtual-cooking" style="align-items: stretch;">
       <div class="project-content">
         <div class="project-title-block">
-          <p class="project-label" style="font-family: 'Roboto Flex UI', 'Roboto Flex', sans-serif; font-size-adjust: 0.4; font-size: 20px;" data-i18n="label-project-04">Project 04</p>
           <h2 class="project-title">Virtual Cooking</h2>
         </div>
         <div class="project-tags">
@@ -1302,7 +1282,6 @@
       </div>
       <div class="project-content">
         <div class="project-title-block">
-          <p class="project-label" style="font-family: 'Roboto Flex UI', 'Roboto Flex', sans-serif; font-size-adjust: 0.4; font-size: 20px;" data-i18n="label-project-05">Project 05</p>
           <h2 class="project-title">Mac-Lamp</h2>
         </div>
         <div class="project-tags">
@@ -1318,7 +1297,6 @@
     <div class="project-section" data-project="double-packaging" style="align-items: stretch;">
       <div class="project-content">
         <div class="project-title-block">
-          <p class="project-label" style="font-family: 'Roboto Flex UI', 'Roboto Flex', sans-serif; font-size-adjust: 0.4; font-size: 20px;" data-i18n="label-project-06">Project 06</p>
           <h2 class="project-title">Double Packaging</h2>
         </div>
         <div class="project-tags">
@@ -1345,7 +1323,6 @@
       </a>
       <div class="project-content">
         <div class="project-title-block">
-          <p class="project-label" style="font-family: 'Roboto Flex UI', 'Roboto Flex', sans-serif; font-size-adjust: 0.4; font-size: 20px;" data-i18n="label-project-07">Project 07</p>
           <h2 class="project-title">Cybercoffee</h2>
         </div>
         <div class="project-tags">
@@ -1362,7 +1339,6 @@
       <!-- Position 8 in the full version: text left, tile right. -->
       <div class="project-content">
         <div class="project-title-block">
-          <p class="project-label" style="font-family: 'Roboto Flex UI', 'Roboto Flex', sans-serif; font-size-adjust: 0.4; font-size: 20px;" data-i18n="label-project-08">Project 08</p>
           <h2 class="project-title">Tausend Taschen</h2>
         </div>
         <div class="project-tags">
@@ -1391,7 +1367,6 @@
       </a>
       <div class="project-content">
         <div class="project-title-block">
-          <p class="project-label" style="font-family: 'Roboto Flex UI', 'Roboto Flex', sans-serif; font-size-adjust: 0.4; font-size: 20px;" data-i18n="label-project-09">Project 09</p>
           <h2 class="project-title">Newton Dynamics</h2>
         </div>
         <div class="project-tags">
@@ -1408,7 +1383,6 @@
       <!-- Position 10 in the full version: text left, tile right. -->
       <div class="project-content">
         <div class="project-title-block">
-          <p class="project-label" style="font-family: 'Roboto Flex UI', 'Roboto Flex', sans-serif; font-size-adjust: 0.4; font-size: 20px;" data-i18n="label-project-10">Project 10</p>
           <h2 class="project-title">Photolog</h2>
         </div>
         <div class="project-tags">
@@ -1471,9 +1445,8 @@
     const TRANSLATIONS = {
       en: {
         'menu-about': 'About',
-        'label-project-01': 'Project 01', 'label-project-02': 'Project 02',
-        'label-project-03': 'Project 03', 'label-project-04': 'Project 04',
-        'label-project-05': 'Project 05', 'label-project-06': 'Project 06', 'label-project-07': 'Project 07', 'label-project-08': 'Project 08', 'label-project-09': 'Project 09', 'label-project-10': 'Project 10', 'tag-photography': 'Photography',
+        
+        'tag-photography': 'Photography',
         'tag-industrial': 'Industrial', 'tag-fabrication': 'Fabrication',
         'tag-lighting': 'Lighting', 'tag-texturing': 'Texturing',
         'footer-top': 'top',
@@ -1486,9 +1459,8 @@
       },
       de: {
         'menu-about': 'Über mich',
-        'label-project-01': 'Projekt 01', 'label-project-02': 'Projekt 02',
-        'label-project-03': 'Projekt 03', 'label-project-04': 'Projekt 04',
-        'label-project-05': 'Projekt 05', 'label-project-06': 'Projekt 06', 'label-project-07': 'Projekt 07', 'label-project-08': 'Projekt 08', 'label-project-09': 'Projekt 09', 'label-project-10': 'Projekt 10', 'tag-photography': 'Fotografie',
+        
+        'tag-photography': 'Fotografie',
         'tag-industrial': 'Industrie', 'tag-fabrication': 'Fertigung',
         'tag-lighting': 'Beleuchtung', 'tag-texturing': 'Texturierung',
         'footer-top': 'hoch',
