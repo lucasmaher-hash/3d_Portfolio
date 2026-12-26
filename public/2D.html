@@ -1479,45 +1479,17 @@
   </div>
 
   <script>
-    const TITLES_BY_LANG = {
-      en: ['Interaction Designer...','Interface Designer...','Digital Product Designer...','Design Engineer...'],
-      de: ['Interaction Designer...','Interface Designer...','Digitaler Produktdesigner...','Design Engineer...'],
-    };
-    let currentTitles = TITLES_BY_LANG[localStorage.getItem('lang') || 'de'];
+    /* One title, typed once; the same in EN and DE (Lucas, 2026-12-26). */
+    const TITLE = 'Digital Product Designer';
     const typeEl = document.getElementById('typewriter');
-    let titleIdx = 0, charIdx = 0, deleting = false, typeTimer = null;
+    let charIdx = 0;
 
     function tick() {
-      const current = currentTitles[titleIdx];
-      if (!deleting) {
-        charIdx++;
-        typeEl.textContent = current.slice(0, charIdx);
-        if (charIdx === current.length) {
-          typeTimer = setTimeout(() => { deleting = true; tick(); }, 3000);
-          return;
-        }
-        typeTimer = setTimeout(tick, 80);
-      } else {
-        charIdx--;
-        typeEl.textContent = current.slice(0, charIdx);
-        if (charIdx === 0) {
-          deleting = false;
-          titleIdx = (titleIdx + 1) % currentTitles.length;
-          typeTimer = setTimeout(tick, 350);
-          return;
-        }
-        typeTimer = setTimeout(tick, 45);
-      }
+      charIdx++;
+      typeEl.textContent = TITLE.slice(0, charIdx);
+      if (charIdx < TITLE.length) setTimeout(tick, 80);
     }
-    typeTimer = setTimeout(tick, 600);
-
-    function restartTypewriter(lang) {
-      currentTitles = TITLES_BY_LANG[lang] || TITLES_BY_LANG.en;
-      if (typeTimer) clearTimeout(typeTimer);
-      titleIdx = 0; charIdx = 0; deleting = false;
-      typeEl.textContent = '';
-      typeTimer = setTimeout(tick, 400);
-    }
+    setTimeout(tick, 600);
 
     /* Footer email: href assembled at runtime so the raw HTML never contains the address (as on About). */
     (function () {
@@ -1583,7 +1555,6 @@
       const t = TRANSLATIONS[lang] || TRANSLATIONS.en;
       document.querySelectorAll('[data-i18n]').forEach(el => { if (t[el.dataset.i18n] !== undefined) el.textContent = t[el.dataset.i18n]; });
       document.querySelectorAll('[data-i18n-html]').forEach(el => { if (t[el.dataset.i18nHtml] !== undefined) el.innerHTML = t[el.dataset.i18nHtml]; });
-      restartTypewriter(lang);
     }
     applyLang(localStorage.getItem('lang') || 'de');
 
