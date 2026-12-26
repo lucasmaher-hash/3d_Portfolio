@@ -131,7 +131,6 @@
       pointer-events: none;
     }
 
-    #typewriter::after { content: "\200b"; }
 
     .hero-title-block {
       display: flex;
@@ -1209,7 +1208,7 @@
     <!-- Hero -->
     <div class="hero-section">
       <iframe class="hero-blob" src="/blob_morph_bouncy.html" allowtransparency="true" scrolling="no" aria-hidden="true"></iframe>
-      <p class="hero-subtitle"><span id="typewriter"></span></p>
+      <p class="hero-subtitle">Digital Product Designer</p>
       <div class="hero-title-block">
         <h1 class="hero-title">Lucas Maher</h1>
       </div>
@@ -1475,17 +1474,6 @@
   </div>
 
   <script>
-    /* One title, typed once; the same in EN and DE (Lucas, 2026-12-26). */
-    const TITLE = 'Digital Product Designer';
-    const typeEl = document.getElementById('typewriter');
-    let charIdx = 0;
-
-    function tick() {
-      charIdx++;
-      typeEl.textContent = TITLE.slice(0, charIdx);
-      if (charIdx < TITLE.length) setTimeout(tick, 80);
-    }
-    setTimeout(tick, 600);
 
     /* Footer email: href assembled at runtime so the raw HTML never contains the address (as on About). */
     (function () {
