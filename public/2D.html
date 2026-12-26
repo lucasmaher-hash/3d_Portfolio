@@ -387,6 +387,9 @@
       color: var(--text-primary);
       text-transform: uppercase;
       white-space: nowrap;
+      /* Never a circle (Lucas, 26.12.2026): short labels like AI or UI stretch into a pill. */
+      min-width: 3.6em;
+      text-align: center;
     }
 
     /* The site's accent is blue now (2026-10-08, Lucas): #809BBC = oklch(0.68 0.058 254.2),
@@ -537,7 +540,7 @@
       .tile-crop-sides img,
       .tile-crop-sides video { transform: none !important; }
 
-      .tag { flex: 1; text-align: center; font-size: 14px; padding: 6px 4px; }
+      .tag { flex: 1; min-width: max-content; font-size: 14px; padding: 6px 4px; }
       .project-title { font-size: 29px; }
 
 

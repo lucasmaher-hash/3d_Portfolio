@@ -74,6 +74,10 @@ iOS Safari paints its own play button over an inline video when autoplay is refu
 
 The nav's top-left button shows the house on every page, in every nav frame (top_row_permanent_V3, gallery-default/1/4/baked-nav), in 2D, 3D and the full version, and in the 3D controls RESET card. It is one static inline SVG. The circle, up arrow, left arrow, chip (`full-mode-icon.js`) and LM-logo variants are deleted: do not bring them back. `/js/nav-logo.js` only holds the click: homepage scrolls to top, other 2D pages (incl. sketches, which has its own back arrow) go to `/2D.html`, 3D resets the view. The full version therefore has no visible marker in the nav.
 
+## Tag pills are never circles (Lucas, 26.12.2026)
+
+A tag or label pill is always wider than tall, also for two letters ("AI", "UI"): `.tag` in `2D.html` has `min-width: 3.6em`. Apply the same to any new text pill. Icon buttons and numbered step badges stay round.
+
 ## to.morrow data status · confirmed by Lucas, 2026-10-26
 
 The published case study is `public/to.morrow2d.html`. Lucas explicitly confirms that its
