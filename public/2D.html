@@ -157,57 +157,19 @@
       50%, 100% { opacity: 0; }
     }
 
-    .tagline-block {
-      position: absolute;
-      bottom: clamp(24px, 5vw, 80px);
-      right: clamp(24px, 5vw, 80px);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-family: 'Roboto Flex', sans-serif; font-size-adjust: none;
-      font-size: clamp(13px, 1.2vw, 15px);
-      pointer-events: none;
-    }
-
-    .tagline-block p:first-child {
-      color: var(--text-primary);
-    }
-
-    /* No underline at rest; on hover a 1px line grows left -> right, same as About's
-       .about-links (background-size 0 -> 100% over 320ms). Lucas, 2026-10-19. */
-    .tagline-block p:last-child {
-      color: var(--text-secondary);
+    /* The name is the About link (Lucas, 2026-12-26). The block around it lets
+       pointers through to the blob, the link itself takes them back. */
+    .hero-title a {
+      display: inline-block;
+      color: inherit;
       text-decoration: none;
-      background: linear-gradient(currentColor, currentColor) left bottom / 0% 1px no-repeat;
-      padding-bottom: 2px;
       pointer-events: auto;
-      cursor: pointer;
-      display: inline-block;
-      transition: color 150ms ease, transform 150ms ease, background-size 320ms cubic-bezier(.4, 0, .2, 1);
-      transform-origin: left center;
+      transition: transform 150ms ease;
     }
-
-    .tagline-block p:last-child:hover {
-      color: var(--text-primary);
-      transform: scale(1.1);
-      background-size: 100% 1px;
-    }
-    /* The arrow is drawn, not typed: Roboto Flex's → is hairline next to the
-       text. A 1.5/16 stroke at 0.95em lands on the face's own stem (~1.4px at
-       15px). It is a CSS mask so it follows currentColor on hover. */
-    .tagline-block p:last-child::after {
-      content: '';
-      display: inline-block;
-      width: 0.95em; height: 0.95em;
-      margin-left: 0.35em;
-      vertical-align: -0.12em;
-      background: currentColor;
-      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 8h12M9 3l5 5-5 5'/%3E%3C/svg%3E") center / contain no-repeat;
-      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 8h12M9 3l5 5-5 5'/%3E%3C/svg%3E") center / contain no-repeat;
-    }
-    @media (prefers-reduced-motion: reduce) { .tagline-block p:last-child { transition: color 150ms ease; } }
-    /* No hover on touch screens: no sliding underline (2026-11-06). */
-    @media (hover: none) { .tagline-block p:last-child { background-size: 0 0 !important; transform: none !important; } }
+    .hero-title a:hover { transform: scale(1.03); }
+    .hero-title a:focus-visible { outline: 2px solid var(--accent-orange); outline-offset: 8px; }
+    @media (hover: none) { .hero-title a:hover { transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .hero-title a { transition: none; } }
 
     /* The to.morrow tile is the promo loop (2026-10-04) — the 16:9 cut of the
        to-morrow.html hero (that page uses a taller cut) — flat, with the
@@ -881,9 +843,7 @@
        At 390px these sat under the platform minimum (iOS body default is 17px;
        Material's body-large is 16sp). 16px for VT323 UI labels — VT323 has a
        small x-height and 1px strokes, so it reads ~2-3px smaller than a
-       proportional face at the same declared size. 15px for the hero tagline:
-       real content rather than a label, so above the 14px secondary floor.
-       .copyright stays 14px — genuinely incidental.
+       proportional face at the same declared size. .copyright stays 14px — genuinely incidental.
        MUST stay last in the stylesheet: .tag and .btn-view-work already set
        font-size in the earlier max-width blocks and these overrides have equal
        specificity, so they win on source order alone. */
@@ -891,8 +851,6 @@
       /* VT323 UI labels */
       .tag,
       .btn-view-work { font-size: 16px; }
-      /* hero tagline block (the About link; "Von Material zu Pixel." removed 2026-10-06) */
-      .tagline-block { font-size: 15px; }
     }
     /* ── Site entrance loader (moved here from index.html 2026-08-14) ──
        The orange liquid ball is the WEBSITE's intro animation: it plays on the
@@ -1208,13 +1166,10 @@
     <!-- Hero -->
     <div class="hero-section">
       <iframe class="hero-blob" src="/blob_morph_bouncy.html" allowtransparency="true" scrolling="no" aria-hidden="true"></iframe>
-      <p class="hero-subtitle">Digital Product Designer</p>
       <div class="hero-title-block">
-        <h1 class="hero-title">Lucas Maher</h1>
+        <h1 class="hero-title"><a href="/about.html">Lucas Maher</a></h1>
       </div>
-      <div class="tagline-block">
-        <p data-i18n="tagline2" onclick="window.location.href='/about.html'">More about me</p>
-      </div>
+      <p class="hero-subtitle">Digital Product Designer</p>
     </div>
 
     <!-- Craft Header -->
@@ -1510,7 +1465,6 @@
         'tag-industrial': 'Industrial', 'tag-fabrication': 'Fabrication',
         'tag-lighting': 'Lighting', 'tag-texturing': 'Texturing',
         'footer-top': 'top',
-        'tagline2': 'More about me',
         'craft-title': 'Craft',
         'btn-view-work': 'View Work',
         'footer-copyright': '© 2026 Lucas Maher. All Rights Reserved.',
@@ -1526,7 +1480,6 @@
         'tag-industrial': 'Industrie', 'tag-fabrication': 'Fertigung',
         'tag-lighting': 'Beleuchtung', 'tag-texturing': 'Texturierung',
         'footer-top': 'hoch',
-        'tagline2': 'Mehr über mich',
         'craft-title': 'Projekte',
         'btn-view-work': 'Ansehen',
         'footer-copyright': '© 2026 Lucas Maher. Alle Rechte vorbehalten.',

@@ -265,7 +265,7 @@ The blinking accent dot beside every project title (`<span class="accent-dot">`)
 on all six project pages incl. the Unify draft (to.morrow never had either). Markup only: the
 `.accent-dot` / `.hero-accent` / `.breadcrumb` CSS and the `breadcrumb` `TRANSLATIONS` keys are
 still in the files, now inert. Do not re-add them. Older notes below that describe the dot or the
-breadcrumb are history. The landing title is no longer typed and has no cursor (Lucas, 2026-12-26).
+breadcrumb are history. The landing title is no longer typed and has no cursor (Lucas, 2026-12-26). It sits UNDER the name, the name itself is the About link, and the "More about me" link is removed (Lucas, 2026-12-26).
 
 ## No pixel font (2026-10-06, Lucas) — ONE commit, revertible
 
