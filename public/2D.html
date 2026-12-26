@@ -131,11 +131,7 @@
       pointer-events: none;
     }
 
-    .typewriter-cursor {
-      display: inline-block;
-      animation: blink 1s step-end infinite;
-      margin-left: 1px;
-    }
+    #typewriter::after { content: "\200b"; }
 
     .hero-title-block {
       display: flex;
@@ -1213,7 +1209,7 @@
     <!-- Hero -->
     <div class="hero-section">
       <iframe class="hero-blob" src="/blob_morph_bouncy.html" allowtransparency="true" scrolling="no" aria-hidden="true"></iframe>
-      <p class="hero-subtitle"><span id="typewriter"></span><span class="typewriter-cursor">|</span></p>
+      <p class="hero-subtitle"><span id="typewriter"></span></p>
       <div class="hero-title-block">
         <h1 class="hero-title">Lucas Maher</h1>
       </div>
