@@ -58,6 +58,10 @@ Lucas asked many times: a dot in a dotted line is either fully drawn or not draw
 
 For every project page. A visual's text section sits above it or below it, never both, unless Lucas says otherwise (a paragraph left under a block's last visual moves up). A page hero is never a flat band: use the shape of the other pages (`1920 / 1276` desktop, `1080 / 1530` phones, as to.morrow and Unify), also for a logo or still. Terminal commands and code sit in a box with the facts panel's recessed frame; the copy control is the copy icon alone (the Adaska app's), no fill, slightly darker on hover, a check after copying. Also in the `case-study` skill.
 
+## No note lines under texts (Lucas, 28.12.2026)
+
+Text blocks on project pages end with their own paragraph. No small line under it that explains a source, a survey base or a limit ("Survey: regular users who ...", "Not part of my survey ..."). A survey number goes into the headline, to its right, in the accent colour, same font and size. The survey base is stated once, in the section's intro. Picture-over-text rows are left-aligned, never centred.
+
 ## Spacing on project pages = Cabin Ready (Lucas, 24.12.2026) — measure it
 
 New project pages take the rhythm of `cabin-ready.html`: chapter padding `clamp(64px, 8vw, 112px)`, sub-section margin `clamp(48px, 6.6vw, 96px)`, text to its visual 20 to 36 px. Too tight and too loose are both wrong (a pass with 340 px before chapters was "way too much"). Judge the visible gap at 1440 / 1280 / 390: before a chapter 165-275 / 155-255 / 95-160 px, before a sub-section 88-150 / 86-140 / 55-95 px. A new or changed case-study page is only done when `~/.claude/skills/case-study/scripts/check-spacing.mjs <url>` prints `spacing ok`. Older spacing numbers in this file are history; live pages keep theirs unless Lucas asks.
