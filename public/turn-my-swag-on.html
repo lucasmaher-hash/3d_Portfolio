@@ -1220,7 +1220,11 @@
         setPlayer(document.fullscreenElement === mvVideo, mvVideo.paused && !mvVideo.ended));
     } else {   // iPhone pauses by itself when its player closes, so the page always resumes
       mvVideo.addEventListener('webkitbeginfullscreen', () => setPlayer(true));
-      mvVideo.addEventListener('webkitendfullscreen', () => setPlayer(false, false));
+      mvVideo.addEventListener('webkitendfullscreen', () => {
+        setPlayer(false, false);
+        // iOS pauses only after this event, so ask once more when it is done.
+        setTimeout(() => { if (!mvHeld) mvVideo.play().catch(() => {}); }, 600);
+      });
     }
     // Off screen the clip pauses, unless the visitor is listening to it.
     new IntersectionObserver(es => es.forEach(e => {
