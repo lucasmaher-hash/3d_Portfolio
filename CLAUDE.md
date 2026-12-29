@@ -22,6 +22,10 @@ Use a brief fade through black when playback hands off between consecutive app r
 
 The RESET card in `controls_open3d.html` and `controls_fullscreen3d.html` shows the nav's house icon (inline SVG, `currentColor`), not the LM logo. `controls_open3d.html` scrolls only when the frame is too short for its cards: by default it has no scrollbar.
 
+## No thin lines on media edges (Lucas, 2026-12-29)
+
+No video or picture may have a thin line at its edge, on phones and on desktop. Two causes: a 1px border on the media or its frame (`.hero` inherits `border-bottom: 1px` from the page template: set it to 0 when the picture fills the hero), and a fractional pixel size that lets the frame's background show through (let the media run 1px past every edge, `calc(100% + 2px)` with the frame on `overflow: hidden`, and match the background to the picture). In SVGs cut real shapes instead of stacking clip masks. Check all four edges zoomed in at 390px and 1440px before pushing. Borders that are part of the design (cards, wireframe frames) are not affected.
+
 ## Mobile media corners (Lucas, 2026-12-15)
 
 Every frame that shows an image, video, wireframe or screenshot on the 2D portfolio uses an 18px corner radius at every width (Lucas 15.12.2026; it replaces the earlier 1.2%-of-width mobile rule). The value lives in `public/theme/media-corners.css` (`--portfolio-frame-radius`). Put `.portfolio-media-rounded` on the image, video or its clipping element, or list the frame class there. Exceptions: hero sections (desktop) and the hero videos and images at the top of the product pages (mobile), and device mockups, which keep the phone's shape. The to.morrow paper scan is rounded too (Lucas, 15.12.2026).

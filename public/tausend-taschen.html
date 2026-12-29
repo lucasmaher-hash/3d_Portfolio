@@ -1013,7 +1013,8 @@
   <style>
     /* Tausend Taschen (Lucas, 16.12.2026): the hero is a seamless loop of the shop's own hero,
        recorded frame by frame (one full turn of the 8 Blender bags), white like the shop. */
-    .hero { aspect-ratio: 16 / 9; background: #fff; }
+    /* No border on the picture (Lucas, 29.12.2026): it showed as a thin line at the media edge. */
+    .hero { aspect-ratio: 16 / 9; border-bottom: 0; background: #fff; }
     .hero video { width: 100%; height: 100%; max-width: none; object-fit: cover; }
     @media (max-width: 640px) {
       .hero { aspect-ratio: 1080 / 1592; box-sizing: border-box; border-top: 0; padding-bottom: 0; }

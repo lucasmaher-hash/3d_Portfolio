@@ -1012,8 +1012,10 @@
   <link rel="stylesheet" href="/theme/media-corners.css" />
   <style>
     /* Turn My Swag On (Lucas, 29.12.2026): the whole music video is the hero, never cropped (16:9 at every width). */
-    .hero { aspect-ratio: 16 / 9; background: #000; --mv-inset: clamp(10px, 1.6vw, 20px); }
-    .hero video { width: 100%; height: 100%; max-width: none; object-fit: cover; }
+    /* No border on the picture: the frame's 1px divider showed as a thin line under the video (Lucas, 29.12.2026). */
+    .hero { aspect-ratio: 16 / 9; border-bottom: 0; background: #000; --mv-inset: clamp(10px, 1.6vw, 20px); }
+    /* 1px past every edge, clipped by the hero: a fractional height would let the black ground show as a line. */
+    .hero video { flex: none; width: calc(100% + 2px); height: calc(100% + 2px); max-width: none; object-fit: cover; }
     /* Same button as the Cabin Ready trailer, here on phones too: the song is the point of the clip. */
     .mv-btn {
       position: absolute; right: var(--mv-inset); bottom: var(--mv-inset);
@@ -1035,7 +1037,7 @@
        below the video) keeps the nav bar raised over the gap. */
     @media (max-width: 860px) {
       .hero { aspect-ratio: 16 / 9; box-sizing: border-box; border-top: 0; padding: 0; margin-top: 104px; }
-      .hero video { width: 100%; height: 100%; }
+      .hero video { width: calc(100% + 2px); height: calc(100% + 2px); }
     }
   </style>
 
