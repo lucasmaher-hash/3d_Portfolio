@@ -229,9 +229,17 @@
     /* Newton Dynamics: three store screenshots in the image's own shape, so the row is exactly as
        wide as the other tiles' videos at every width (Lucas, 16.12.2026). No frame radius: each
        screenshot has its own round corners, and 18px would cut only the outer ones. */
-    .project-tile.portfolio-media-rounded.mv-tile { aspect-ratio: 3 / 2; }
+    /* 3:2 above phones (Lucas, 29.12.2026): Virtual Cooking loses a strip at the top, Mac-Lamp and
+       Double Packaging show their whole picture with black left and right. */
+    @media (min-width: 641px) {
+      [data-project="virtual-cooking"] .project-tile img { object-position: 50% 100%; }
+      [data-project="mac-lamp"] .project-tile > a { background: #060203; }
+      [data-project="mac-lamp"] .project-tile img,
+      [data-project="double-packaging"] .project-tile video { object-fit: contain !important; }
+      [data-project="double-packaging"] .project-tile video { transform: none !important; }
+    }
     .project-tile.portfolio-media-rounded.nd-tile,
-    .project-tile.portfolio-media-rounded.nd-tile > img { aspect-ratio: 1872 / 1304; border-radius: 0 !important; }
+    .project-tile.portfolio-media-rounded.nd-tile > img { aspect-ratio: 3 / 2; border-radius: 0 !important; }
     /* Photolog: the mini-cube collage of the page's hero as a still. Each cube has its own
        corners and the gaps are transparent, so the tile gets no frame radius (Lucas, 17.12.2026). */
     .project-tile.portfolio-media-rounded.pl-tile,
@@ -334,7 +342,7 @@
     .project-tile {
       width: 100%;
       min-width: 0;
-      aspect-ratio: 680 / 560;
+      aspect-ratio: 3 / 2;   /* one shape for every preview (Lucas, 29.12.2026) */
       background: var(--bg-surface);
       border-radius: 13.44px;   /* 84% of the old 16px (Lucas, 2026-10-23, from the corner dial) */
       box-shadow: none;   /* no raised plate round the project media, desktop or phone (Lucas, 2026-10-08) */
@@ -502,7 +510,7 @@
          and leave the other three unchanged. */
       .project-title-block { order: 1; }
       .project-tags        { order: 2; gap: 5px; }
-      .project-tile        { order: 0; width: 100%; aspect-ratio: 16/10; }
+      .project-tile        { order: 0; width: 100%; aspect-ratio: 3 / 2; }
 
       /* No "View Work" button on mobile — every tile is already wrapped in an <a> to the
          same project page, so the button was a second affordance for the same tap target.
@@ -1320,9 +1328,9 @@
 
     <div class="project-section reverse" data-project="cybercoffee" style="align-items: stretch;">
       <a href="/cybercoffee.html" class="portfolio-media-width" style="display:block;">
-        <!-- The mobile cut extends the navy backdrop to 3:2, keeping the whole machine visible. -->
+        <!-- The cut with the navy backdrop extended to 3:2, at every width: the whole machine stays visible. -->
         <div class="project-tile tile-tall-media portfolio-media-rounded" style="box-shadow: none; overflow: hidden; cursor: pointer;">
-          <video class="cc-loop" loop muted playsinline preload="none" style="width: 100%; height: 100%; object-fit: cover; display: block;" data-preview-src="/videos/kaffeemaschine/cybercoffee-loop.mp4?v=2" data-preview-mobile="/videos/kaffeemaschine/cybercoffee-loop-mobile.mp4?v=3" data-preview-poster="/images/cybercoffee/loop-poster.webp?v=20261023b" data-poster-mobile="/images/cybercoffee/loop-poster-mobile.webp?v=3" width="920" height="758"></video>
+          <video class="cc-loop" loop muted playsinline preload="none" style="width: 100%; height: 100%; object-fit: cover; display: block;" data-preview-src="/videos/kaffeemaschine/cybercoffee-loop-mobile.mp4?v=3" data-preview-mobile="/videos/kaffeemaschine/cybercoffee-loop-mobile.mp4?v=3" data-preview-poster="/images/cybercoffee/loop-poster-mobile.webp?v=3" data-poster-mobile="/images/cybercoffee/loop-poster-mobile.webp?v=3" width="920" height="758"></video>
         </div>
       </a>
       <div class="project-content">
@@ -1364,7 +1372,7 @@
       <!-- Position 9 in the full version: tile left. Three of the five store screenshots (V7, daylight). -->
       <a href="/newton-dynamics.html" class="portfolio-media-width" style="display:block;">
         <div class="project-tile nd-tile portfolio-media-rounded" style="box-shadow: none; overflow: hidden; cursor: pointer;">
-          <img src="/images/newton-dynamics/tile.webp" width="1872" height="1304" loading="lazy" decoding="async"
+          <img src="/images/newton-dynamics/tile-3x2.webp" width="1872" height="1248" loading="lazy" decoding="async"
                alt="Three store screenshots of the Newton drone delivery app side by side"
                style="width: 100%; height: 100%; object-fit: contain; display: block;" />
         </div>
