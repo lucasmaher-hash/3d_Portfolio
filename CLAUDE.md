@@ -84,7 +84,7 @@ iOS Safari paints its own play button over an inline video when autoplay is refu
 
 ## Nav icon: house, chip in the full version (Lucas, 2026-12-22, chip back 2026-12-29)
 
-The nav's top-left button shows the house on every page, in every nav frame (top_row_permanent_V3, gallery-default/1/4/baked-nav), in 2D and 3D, and in the 3D controls RESET card. It is one static inline SVG. Only the full version shows a chip instead, in the same places (`/js/full-mode-icon.js`, laid over the house): it is how Lucas sees which version he is in, do not remove it. The circle, up arrow, left arrow and LM-logo variants are deleted: do not bring them back. `/js/nav-logo.js` only holds the click: homepage scrolls to top, other 2D pages (incl. sketches, which has its own back arrow) go to `/2D.html`, 3D resets the view.
+The nav's top-left button shows the house on every page, in every nav frame (top_row_permanent_V3, gallery-default/1/4/baked-nav), in 2D and 3D, and in the 3D controls RESET card. It is one static inline SVG. Only the full version shows a chip instead, in the same places (`/js/full-mode-icon.js`, laid over the house): it is how Lucas sees which version he is in, do not remove it. After any change to `top_row_permanent_V3.html` or `/js/portfolio-mode.js`, raise their `?v=` on every page: GitHub Pages lets phones keep the old copy for 10 minutes, so without it the phone still shows the old nav (29.12.2026). The circle, up arrow, left arrow and LM-logo variants are deleted: do not bring them back. `/js/nav-logo.js` only holds the click: homepage scrolls to top, other 2D pages (incl. sketches, which has its own back arrow) go to `/2D.html`, 3D resets the view.
 
 ## Experiments on unpublished pages go on the page itself (Lucas, 28.12.2026)
 
