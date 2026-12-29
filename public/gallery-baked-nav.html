@@ -252,7 +252,7 @@
       transition: transform 260ms var(--ease), box-shadow 260ms var(--ease);
     }
 
-    /* House icon, the only nav icon (Lucas, 2026-12-22). Takes the page accent
+    /* House icon; the full version shows a chip instead, /js/full-mode-icon.js (Lucas, 2026-12-29). Takes the page accent
        colour (--logo-color / --logo-hover) via currentColor. */
     .logo-mark {
       width: 28px;
@@ -989,6 +989,7 @@
       setTimeout(recollect, 2000);   // late content (lazy media, scripted sections)
     })();
   </script>
+  <script defer src="/js/full-mode-icon.js?v=2"></script>
 </body>
 
 </html>
