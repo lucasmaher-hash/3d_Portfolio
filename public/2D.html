@@ -1328,9 +1328,10 @@
 
     <div class="project-section reverse" data-project="cybercoffee" style="align-items: stretch;">
       <a href="/cybercoffee.html" class="portfolio-media-width" style="display:block;">
-        <!-- The cut with the navy backdrop extended to 3:2, at every width: the whole machine stays visible. -->
-        <div class="project-tile tile-tall-media portfolio-media-rounded" style="box-shadow: none; overflow: hidden; cursor: pointer;">
-          <video class="cc-loop" loop muted playsinline preload="none" style="width: 100%; height: 100%; object-fit: cover; display: block;" data-preview-src="/videos/kaffeemaschine/cybercoffee-loop-mobile.mp4?v=3" data-preview-mobile="/videos/kaffeemaschine/cybercoffee-loop-mobile.mp4?v=3" data-preview-poster="/images/cybercoffee/loop-poster-mobile.webp?v=3" data-poster-mobile="/images/cybercoffee/loop-poster-mobile.webp?v=3" width="920" height="758"></video>
+        <!-- The cut with the navy backdrop extended to 3:2, at every width: the whole machine stays visible.
+             The tile itself carries the navy and the poster, so nothing light shows before the first video frame. -->
+        <div class="project-tile tile-tall-media portfolio-media-rounded" style="box-shadow: none; overflow: hidden; cursor: pointer; background: #111A2E url(/images/cybercoffee/loop-poster-mobile.webp?v=3) center / cover no-repeat;">
+          <video class="cc-loop" loop muted playsinline preload="none" style="width: 100%; height: 100%; object-fit: cover; display: block;" data-preview-src="/videos/kaffeemaschine/cybercoffee-loop-mobile.mp4?v=4" data-preview-mobile="/videos/kaffeemaschine/cybercoffee-loop-mobile.mp4?v=4" data-preview-poster="/images/cybercoffee/loop-poster-mobile.webp?v=3" data-poster-mobile="/images/cybercoffee/loop-poster-mobile.webp?v=3" width="920" height="758"></video>
         </div>
       </a>
       <div class="project-content">
