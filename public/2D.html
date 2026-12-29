@@ -229,6 +229,7 @@
     /* Newton Dynamics: three store screenshots in the image's own shape, so the row is exactly as
        wide as the other tiles' videos at every width (Lucas, 16.12.2026). No frame radius: each
        screenshot has its own round corners, and 18px would cut only the outer ones. */
+    .project-tile.portfolio-media-rounded.mv-tile { aspect-ratio: 3 / 2; }
     .project-tile.portfolio-media-rounded.nd-tile,
     .project-tile.portfolio-media-rounded.nd-tile > img { aspect-ratio: 1872 / 1304; border-radius: 0 !important; }
     /* Photolog: the mini-cube collage of the page's hero as a still. Each cube has its own
@@ -1382,6 +1383,28 @@
       </div>
     </div>
 
+    <div class="project-section" data-project="turn-my-swag-on" style="align-items: stretch;">
+      <!-- After Newton Dynamics in the full version: text left, tile right. -->
+      <div class="project-content">
+        <div class="project-title-block">
+          <h2 class="project-title">Turn My Swag On</h2>
+        </div>
+        <div class="project-tags">
+          <div class="tag">2026</div>
+          <div class="tag" data-i18n="tag-music-video">Music Video</div>
+          <div class="tag">iPhone</div>
+          <div class="tag">Remotion</div>
+        </div>
+        <a href="/turn-my-swag-on.html" class="btn-view-work" data-i18n="btn-view-work" style="margin-top: auto; align-self: flex-start;">View Work</a>
+      </div>
+      <a href="/turn-my-swag-on.html" class="portfolio-media-width" style="display:block;">
+        <div class="project-tile mv-tile portfolio-media-rounded" style="box-shadow: none; overflow: hidden; cursor: pointer;">
+          <!-- Lettering instead of the video (Lucas, 29.12.2026): the clip is too long for the homepage. -->
+          <img src="/images/turn-my-swag-on/title.svg?v=1" alt="Soulja Boy in large striped letters, like a computer logo of the nineties" width="1200" height="800" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+        </div>
+      </a>
+    </div>
+
     <div class="project-section" data-project="photolog" style="align-items: stretch;">
       <!-- Position 10 in the full version: text left, tile right. -->
       <div class="project-content">
@@ -1449,6 +1472,7 @@
       en: {
         'menu-about': 'About',
         
+        'tag-music-video': 'Music Video',
         'tag-photography': 'Photography',
         'tag-industrial': 'Industrial', 'tag-fabrication': 'Fabrication',
         'tag-lighting': 'Lighting', 'tag-texturing': 'Texturing',
@@ -1463,6 +1487,7 @@
       de: {
         'menu-about': 'Über mich',
         
+        'tag-music-video': 'Musikvideo',
         'tag-photography': 'Fotografie',
         'tag-industrial': 'Industrie', 'tag-fabrication': 'Fertigung',
         'tag-lighting': 'Beleuchtung', 'tag-texturing': 'Texturierung',

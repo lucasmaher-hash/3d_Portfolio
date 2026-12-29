@@ -20,6 +20,7 @@
     { id: 'cybercoffee', title: 'Cybercoffee', url: '/cybercoffee.html', public: false },
     { id: 'tausend-taschen', title: 'Tausend Taschen', url: '/tausend-taschen.html', public: false },
     { id: 'newton-dynamics', title: 'Newton Dynamics', url: '/newton-dynamics.html', public: false },
+    { id: 'turn-my-swag-on', title: 'Turn My Swag On', url: '/turn-my-swag-on.html', public: false },
     // off: in neither version (Lucas, 20.12.2026). Page, row and code stay; delete the flag to bring it back.
     { id: 'photolog', title: 'Photolog', url: '/photolog.html', public: false, off: true },
   ];
