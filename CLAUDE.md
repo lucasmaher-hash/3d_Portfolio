@@ -24,7 +24,7 @@ The RESET card in `controls_open3d.html` and `controls_fullscreen3d.html` shows 
 
 ## No thin lines on media edges (Lucas, 2026-12-29)
 
-No video or picture may have a thin line at its edge, on phones and on desktop. Two causes: a 1px border on the media or its frame (`.hero` inherits `border-bottom: 1px` from the page template: set it to 0 when the picture fills the hero), and a fractional pixel size that lets the frame's background show through (let the media run 1px past every edge, `calc(100% + 2px)` with the frame on `overflow: hidden`, and match the background to the picture). In SVGs cut real shapes instead of stacking clip masks. Check all four edges zoomed in at 390px and 1440px before pushing. Borders that are part of the design (cards, wireframe frames) are not affected.
+No video or picture may have a thin line at its edge, on phones and on desktop. Two causes: a 1px border on the media or its frame (`.hero` inherits `border-bottom: 1px` from the page template: set it to 0 when the picture fills the hero), and a fractional pixel size that lets the frame's background show through (let the media run 1px past every edge, `calc(100% + 2px)` with the frame on `overflow: hidden`, and match the background to the picture). In SVGs cut real shapes instead of stacking clip masks. Check all four edges zoomed in at 390px and 1440px before pushing. Borders that are part of the design (cards, wireframe frames) are not affected. The site frame's grey line at the very top of every page (`.page-wrapper` `border-top`) stays, also where it touches a hero on phones (Lucas, 29.12.2026).
 
 ## Mobile media corners (Lucas, 2026-12-15)
 
