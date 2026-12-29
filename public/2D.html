@@ -190,9 +190,7 @@
        the tiles here are 680/560, which would cut ~16% off each side and clip
        the outer wells and the Live caption. So this tile is 3:2 instead, and
        cover crops just ~8% off each side — nothing the loop shows is in that
-       margin (wells at 14–86% of the width, captions from 15%). Below 640px
-       it is 16/10 like every tile there, ~5% a side (restated in the last
-       640px block). */
+       margin (wells at 14–86% of the width, captions from 15%). */
     .project-tile.morrow-video-tile {
       position: relative;
       aspect-ratio: 3 / 2;
@@ -213,9 +211,7 @@
     /* The Unify tile is its promo loop too (2026-10-05), flat like the to.morrow
        one and at its 3:2 — but NOT a crop of the 16:9 film, whose captions run to
        ~95% of the frame: its own TILE cut (UnifyPromoTile, 1620x1080), the film
-       re-framed at 0.9 so nothing is cut (see CLAUDE.md "Unify promo loop").
-       Below 640px it plays the VERTICAL cut (UnifyPromoV, 4:5) at exactly its
-       own shape, restated in the last 640px block as the to.morrow tile's is. */
+       re-framed at 0.9 so nothing is cut (see CLAUDE.md "Unify promo loop"). */
     .project-tile.cabin-video-tile { position: relative; aspect-ratio: 3 / 2; overflow: hidden; box-shadow: none; background: #100E27; }
     .project-tile.cabin-video-tile > video {
       position: absolute;
@@ -919,13 +915,8 @@
         --shadow-pressed: inset 3.25px 3.25px 6.5px rgba(174,174,192,0.6), inset -3.25px -3.25px 6.5px rgba(255,255,255,1);
       }
 
-      /* On a phone the to.morrow tile plays the VERTICAL cut (4:5, re-laid for a
-         phone; picked by the <source media> in the markup) at exactly its own
-         shape, so nothing is cropped. Restated at the tile's own specificity —
-         the base .morrow-video-tile rule is (0,2,0) and would otherwise keep 3:2. */
-      .project-tile.morrow-video-tile { aspect-ratio: 4 / 5; }
-      /* ...and the Unify tile likewise: the vertical cut (UnifyPromoV), 4:5. */
-      .project-tile.unify-video-tile { aspect-ratio: 4 / 5; }
+      /* Unify and to.morrow play their landscape cuts on phones too: every preview is 3:2 at every
+         width (Lucas, 29.12.2026). */
       /* ...but Tausend Taschen is landscape like Cabin Ready (Lucas, 16.12.2026, later the same day): the 16:9 hero in 3:2. */
       .project-tile.tt-video-tile { aspect-ratio: 3 / 2; }
 
@@ -1223,14 +1214,9 @@
       </div>
       <a href="/unify.html" class="portfolio-media-width" style="display:block;">
         <div class="project-tile unify-video-tile portfolio-media-rounded" style="cursor: pointer;">
-          <!-- The Unify promo loop (2026-10-05): its own 3:2 tile cut above 640px
-               (the film re-framed for this shape, not a crop), the vertical (4:5)
-               cut on a phone. Tile cut FIRST, so a browser that ignores `media`
-               falls back to it everywhere. -->
+          <!-- The Unify promo loop: its own 3:2 tile cut (the film re-framed, not a crop), at every width. -->
           <video preload="none" muted loop playsinline
-                 aria-label="Animation: a group chat drowning in timetable screenshots collapses into Unify's shared timetable, then the connect now card, character customisation, and the campus map with friends and course rooms" data-preview-src="/videos/unify/unify-promo-tile.mp4?v=2" data-preview-mobile="/videos/unify/unify-promo-mobile.mp4?v=2" data-preview-poster="/images/unify/promo-poster-tile.webp?v=20261005i" data-poster-mobile="/images/unify/promo-poster-mobile.webp?v=20261005i" width="960" height="640"></video>
-          <!-- a phone gets the vertical cut's own first frame as its poster: the tile
-               cut's, cover-cropped to 4:5, would cut the opening bubble off -->
+                 aria-label="Animation: a group chat drowning in timetable screenshots collapses into Unify's shared timetable, then the connect now card, character customisation, and the campus map with friends and course rooms" data-preview-src="/videos/unify/unify-promo-tile.mp4?v=2" data-preview-poster="/images/unify/promo-poster-tile.webp?v=20261005i" width="960" height="640"></video>
         </div>
       </a>
     </div>
@@ -1238,11 +1224,9 @@
     <div class="project-section reverse" data-project="tomorrow" style="align-items: stretch;">
       <a href="/to-morrow.html" class="portfolio-media-width" style="display:block;">
         <div class="project-tile morrow-video-tile portfolio-media-rounded" style="cursor: pointer;">
-          <!-- The promo loop: the landscape cut above 640px, the vertical (4:5) one
-               on a phone. Landscape FIRST, so a browser that ignores `media`
-               (pre-2023 Chrome) falls back to it everywhere. -->
+          <!-- The promo loop: the landscape cut at every width. -->
           <video preload="none" muted loop playsinline
-                 aria-label="Animation: Aufgaben werden zwischen Heute, Morgen und Demnächst verschoben, dann wird eine Aufgabe live geschaltet" data-preview-src="/videos/to.morrow/tomorrow-promo.mp4?v=2" data-preview-mobile="/videos/to.morrow/tomorrow-promo-mobile.mp4?v=2" data-preview-poster="/images/to.morrow/promo-poster.webp?v=20261102j" width="960" height="540"></video>
+                 aria-label="Animation: Aufgaben werden zwischen Heute, Morgen und Demnächst verschoben, dann wird eine Aufgabe live geschaltet" data-preview-src="/videos/to.morrow/tomorrow-promo.mp4?v=2" data-preview-poster="/images/to.morrow/promo-poster.webp?v=20261102j" width="960" height="540"></video>
         </div>
       </a>
       <div class="project-content">

@@ -44,7 +44,7 @@ One site, no duplicate. `public/js/portfolio-mode.js` holds the one list of proj
 
 ## Homepage previews: one shape (Lucas, 2026-12-29)
 
-Every preview on `2D.html` is 3:2 on desktop; the older 680/560 shape is gone. Virtual Cooking is cut at the top, Mac-Lamp and Double Packaging are zoomed out with black left and right, Cybercoffee uses the wider navy cut (`cybercoffee-loop-mobile.mp4`) at every width, Tausend Taschen sits in more white, Newton Dynamics uses `tile-3x2.webp`. On phones only Unify and to.morrow stay 4:5, because they play their own vertical cuts. New previews: 3:2.
+Every preview on `2D.html` is 3:2 at every width; the older 680/560 shape is gone. Virtual Cooking is cut at the top, Mac-Lamp and Double Packaging are zoomed out with black left and right, Cybercoffee uses the wider navy cut (`cybercoffee-loop-mobile.mp4`) at every width, Tausend Taschen sits in more white, Newton Dynamics uses `tile-3x2.webp`. Unify and to.morrow play their landscape cuts on phones too (Lucas, 29.12.2026); their vertical 4:5 cuts are no longer used on the homepage, older notes below about that are history. New previews: 3:2.
 
 ## Turn My Swag On page (Lucas, 2026-12-29)
 
